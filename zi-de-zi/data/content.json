@@ -6,6 +6,7 @@
    "name": "Primii pași în pilates",
    "summary": "Înveți mișcările de bază, fără grabă. Ai nevoie doar de o saltea.",
    "level": "Începători",
+   "photo": "centru",
    "weeks": 4,
    "days": {
     "1": {
@@ -153,6 +154,7 @@
    "name": "Spate liniștit",
    "summary": "Câteva minute pe zi, pentru cine stă mult pe scaun.",
    "level": "Toate nivelurile",
+   "photo": "spate",
    "weeks": 6,
    "days": {
     "1": {
@@ -324,6 +326,7 @@
    "name": "Forță acasă",
    "summary": "Pilates și fitness împreună, pentru un corp mai puternic.",
    "level": "Mediu",
+   "photo": "forta",
    "weeks": 6,
    "days": {
     "2": {

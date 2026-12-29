@@ -1,12 +1,13 @@
 // Zi de zi — screens and interactions. The rules live in logic.js, the figure in figure.js.
 import {
-  STORAGE_KEY, REST_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES,
+  STORAGE_KEY, REST_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES, PHOTOS,
   toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, totalSessions,
   workoutMinutes, workoutSteps, normalizeProgram, validateProgram, isSafeLink, mergePrograms, createState, deserializeState,
   startProgram, sessionsDone, settle, describeWeek, nextTraining, completeWorkout, setFeeling, completeBreathing,
-  weeklyMinutes, reminderFor, buildCalendar, shoppingList, buildDemoState,
+  weeklyMinutes, recentDays, reminderFor, buildCalendar, shoppingList, buildDemoState,
 } from "./logic.js";
 import { MOVES, figureSvg, animateFigure } from "./figure.js";
+import { dial, steps, ruler, ticks } from "./charts.js";
 
 const view = document.getElementById("view");
 const tabs = document.getElementById("tabs");
@@ -16,7 +17,7 @@ const demo = new URLSearchParams(location.search).get("demo"); // "" or "sarit":
 
 let content;
 let state;
-const ui = { player: null, result: null, draft: null, problems: [], mealDay: null, month: null, openDay: null };
+const ui = { player: null, result: null, draft: null, problems: [], mealDay: null, day: null, month: null, openDay: null };
 
 const now = () => new Date();
 const today = () => toDateKey(now());
@@ -59,11 +60,15 @@ const ICONS = {
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   play: '<path d="M8 5.500v13l10.500-6.500L8 5.500Z"/>',
+  again: '<path d="M8 5 4 9l4 4M4 9h10.5a5 5 0 0 1 0 10H8"/>',
+  flag: '<path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/>',
   up: '<path d="m6 14.500 6-6 6 6"/>',
 };
 const icon = (name) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 const button = (label, action, { kind = "", data = "", iconName } = {}) =>
   `<button type="button" class="button ${kind}" data-action="${action}" ${data}>${iconName ? icon(iconName) : ""}${label}</button>`;
+const photo = (name) => `<img class="photo" src="photos/${name}.webp" alt="" />`;
+const photoOf = (program) => (PHOTOS.includes(program.photo) ? program.photo : PHOTOS[0]);
 const topbar = (title, back) => `<header class="topbar">
     <a class="icon-button" href="#${back}" aria-label="Înapoi">${icon("back")}</a><h1>${title}</h1></header>`;
 
@@ -88,86 +93,77 @@ function confirmSheet({ title, body, yes, no = "Renunță", onYes, danger = fals
 // ---------- first visit ----------
 
 function welcomeView() {
-  return `<section class="welcome">
-    <div class="welcome__figure">${figureSvg("teaser")}</div>
-    <h1>Mișcare, zi de zi</h1>
+  return `<section class="welcome">${photo("start")}
+    <div class="welcome__body"><h1>Mișcare, zi de zi</h1>
     <p>Alegi un program de la ${h(trainer())}, iar aplicația îți spune ce ai de făcut în fiecare zi.</p>
     <form data-form="welcome">
       <label class="field"><span>Cum te cheamă?</span>
         <input name="name" autocomplete="given-name" maxlength="30" required /></label>
-      <button class="button">Alege un program</button>
+      <button class="button button--orange">Alege un program</button>
     </form>
-    <a class="text-link" href="#studio">Sunt antrenor</a>
+    <a class="text-link" href="#studio">Sunt antrenor</a></div>
   </section>`;
 }
 
 // ---------- today ----------
 
-const STATUS_TEXT = {
-  done: "Terminat", planned: "", rest: "Odihnă", before: "Înainte de start",
-  missed: "Sărit. Atinge ca să recuperezi", saved: "Sărit, seria a rămas. Atinge ca să recuperezi",
+const DAY_LABEL = {
+  done: "terminat", planned: "planificat", today: "de făcut azi", rest: "odihnă", before: "înainte de start", missed: "sărit", saved: "sărit, serie salvată",
 };
 
-function statsBar() {
-  return `<ul class="stats">
-    <li><button type="button" data-action="explain-streak" class="stat stat--streak ${state.streak ? "" : "is-empty"}">${icon("flame")}<b>${state.streak}</b><span>Serie</span></button></li>
-    <li><button type="button" data-action="explain-reserve" class="stat">${icon("reserve")}<b>${state.reserves}</b><span>${state.reserves === 1 ? "Rezervă" : "Rezerve"}</span></button></li>
-    <li><a href="#progres" class="stat">${icon("points")}<b>${state.points}</b><span>Puncte</span></a></li>
-  </ul>`;
-}
+const weekStrip = (week, selected) => `<div class="strip" role="group" aria-label="Săptămâna ta">${week.map((d) =>
+  `<button type="button" class="strip__day strip__day--${d.status}" data-action="show-day" data-date="${d.date}" aria-pressed="${d.date === selected}"
+    aria-label="${WEEKDAYS[d.weekday - 1]}, ${DAY_LABEL[d.status]}"><span>${WEEKDAYS_SHORT[d.weekday - 1]}</span><b>${Number(d.date.slice(8))}</b><i></i></button>`).join("")}</div>`;
 
-const CURVE = [-10, 4, 13, 14, 5, -7, -13]; // the spine's natural S, in pixels
-const TILT = [-9, -7, -2, 3, 8, 8, 2];
-
-function vertebra(day, index) {
-  const mark = day.status === "done" ? icon("check") : day.status === "today" ? icon("play") : "";
-  return `<span class="vertebra vertebra--${day.status}" style="--x:${CURVE[index]}px;--tilt:${TILT[index]}deg">
-    <svg class="vertebra__bone" viewBox="0 0 80 46" preserveAspectRatio="none" aria-hidden="true"><path d="M13 2Q40 8 67 2Q79 2 77 13Q72 23 77 33Q79 44 67 44Q40 38 13 44Q1 44 3 33Q8 23 3 13Q1 2 13 2Z"/></svg>${mark}</span>`;
-}
-
-function spineRow(day, index) {
-  const name = capital(WEEKDAYS[day.weekday - 1]);
-  const title = day.workout ? h(day.workout.title) : "Odihnă";
-  const length = day.workout ? minutesLabel(workoutMinutes(day.workout)) : "";
-  const tappable = ["done", "planned", "missed", "saved"].includes(day.status);
-  if (day.status === "today") {
-    return `<li class="day day--today" aria-current="date">${vertebra(day, index)}
-      <div class="day__card"><p class="day__name">Azi, ${WEEKDAYS[day.weekday - 1]}</p>
-        <h2>${title}</h2><p>${length}, ${countLabel(day.workout.exercises.length, "exercițiu", "exerciții")}</p>
-        ${button("Începe", "start-workout", { data: `data-date="${day.date}"` })}
-        ${button("Vezi exercițiile", "preview", { kind: "button--quiet", data: `data-date="${day.date}"` })}</div></li>`;
+/** The big picture for the chosen day: what it is and the one thing to do. */
+function dayHero(day, program) {
+  const name = day.isToday ? `Azi, ${WEEKDAYS[day.weekday - 1]}` : capital(WEEKDAYS[day.weekday - 1]);
+  const next = nextTraining(state, program, today());
+  if (!day.workout) {
+    const breathe = day.isToday && !state.breathing.includes(today());
+    const line = day.isToday && next ? `Corpul se reface. Următorul antrenament: ${WEEKDAYS[weekdayOf(next) - 1]}.` : "Zi liberă. Seria ta rămâne.";
+    return `<section class="hero hero--rest">${photo("odihna")}<div class="hero__text"><p>${name}</p><h2>Odihnă</h2><p>${line}</p>
+      ${breathe ? button("Respiră un minut", "start-breathing", { kind: "button--white" }) : ""}</div></section>`;
   }
-  const note = STATUS_TEXT[day.status] || length;
-  const inner = `${vertebra(day, index)}<span class="day__text"><span class="day__name">${day.isToday ? "Azi, " + WEEKDAYS[day.weekday - 1] : name}</span>
-    ${day.workout ? `<strong>${title}</strong>` : ""}<span class="day__note">${note}</span></span>`;
-  const extra = day.isToday && day.status === "rest" && !state.breathing.includes(today())
-    ? `<div class="day__extra">${button("Respiră un minut", "start-breathing", { kind: "button--soft" })}</div>` : "";
-  return `<li class="day day--${day.status} ${day.isToday ? "is-current" : ""}">${
-    tappable ? `<button type="button" class="day__row" data-action="preview" data-date="${day.date}">${inner}</button>` : `<div class="day__row">${inner}</div>`}${extra}</li>`;
+  const facts = `${minutesLabel(workoutMinutes(day.workout))}, ${countLabel(day.workout.exercises.length, "exercițiu", "exerciții")}`;
+  const line = {
+    done: day.isToday && next ? `Gata pe azi. Ne vedem ${WEEKDAYS[weekdayOf(next) - 1]}.` : "Terminat",
+    missed: "Sărit. Îl poți recupera azi.", saved: "Sărit, dar seria a rămas. Îl poți recupera azi.", before: "Înainte de start",
+  }[day.status] ?? facts;
+  const main = day.status === "today" ? "Începe" : ["missed", "saved"].includes(day.status) ? "Recuperează" : "";
+  return `<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>${name}</p><h2>${h(day.workout.title)}</h2><p>${line}</p>
+    <div class="hero__actions">${main ? button(main, "start-workout", { data: `data-date="${day.date}"` }) : ""}
+    ${button("Vezi exercițiile", "preview", { kind: "button--clear", data: `data-date="${day.date}"` })}</div></div></section>`;
+}
+
+const nextReward = () => rewards().filter((r) => r.points > state.points).sort((a, b) => a.points - b.points)[0];
+const streakDial = () => dial(recentDays(state, today()), { value: state.streak, label: "Serie" });
+
+function statPanels() {
+  const reward = nextReward();
+  return `<section class="grid">
+    <button type="button" class="panel panel--tall" data-action="explain-streak"><h2>Ultimele 30 de zile</h2>${streakDial()}</button>
+    <a class="panel panel--ruler" href="#progres"><h2>Puncte</h2><p class="number">${state.points}</p>
+      <p class="panel__note">${reward ? `Încă ${reward.points - state.points} până la recompensă` : "Toate recompensele câștigate"}</p>${ruler(reward ? state.points / reward.points : 1)}</a>
+    <button type="button" class="panel" data-action="explain-reserve"><h2>Rezerve</h2><p class="number">${state.reserves}</p>
+      <span class="slots" aria-hidden="true">${Array.from({ length: MAX_RESERVES }, (_, i) => `<i class="${i < state.reserves ? "is-on" : ""}"></i>`).join("")}</span></button>
+  </section>`;
 }
 
 function todayView() {
   const program = activeProgram();
-  if (!program) {
-    return `${statsBar()}<h1 class="greeting">Bună, ${h(state.name)}</h1>
-      <p class="lead">Alege un program și îți așezăm antrenamentele pe zile.</p>${programCards()}`;
-  }
+  const head = `<header class="page-head"><h1>Bună, ${h(state.name)}</h1><button type="button" class="chip-streak" data-action="explain-streak" aria-label="Serie de ${state.streak}">${icon("flame")}<b>${state.streak}</b></button></header>`;
+  if (!program) return `${head}<p class="lead">Alege un program și îți așezăm antrenamentele pe zile.</p>${programCards()}`;
   const done = sessionsDone(state);
   const total = totalSessions(program);
   if (state.active.finishedOn) {
-    return `${statsBar()}<section class="finished"><div>${figureSvg("teaser")}</div>
-      <h1>Ai terminat ${h(program.name)}</h1><p>${countLabel(total, "antrenament", "antrenamente")} duse până la capăt. Seria te așteaptă până începi următorul program.</p>
-      <a class="button" href="#programe">Alege următorul program</a></section>`;
+    return `${head}<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>Program terminat</p><h2>${h(program.name)}</h2>
+      <p>${countLabel(total, "antrenament", "antrenamente")} până la capăt. Seria te așteaptă.</p><a class="button" href="#programe">Alege următorul program</a></div></section>${statPanels()}`;
   }
-  const next = nextTraining(state, program, today());
-  const isRest = !program.days[weekdayOf(today())];
-  const line = next === today() ? "Azi ai antrenament."
-    : isRest ? `Azi te odihnești. Următorul antrenament: ${WEEKDAYS[weekdayOf(next) - 1]}.`
-    : `Gata pe azi. Ne vedem ${WEEKDAYS[weekdayOf(next) - 1]}.`;
-  return `${statsBar()}<h1 class="greeting">Bună, ${h(state.name)}</h1><p class="lead">${line}</p>
-    <a class="program-strip" href="#program/${encodeURIComponent(program.id)}"><strong>${h(program.name)}</strong><span>${done} din ${total}</span>
-      <progress max="${total}" value="${done}" aria-label="Progres în program"></progress></a>
-    <ol class="spine" aria-label="Săptămâna ta">${describeWeek(state, program, today()).map(spineRow).join("")}</ol>`;
+  const week = describeWeek(state, program, today());
+  const day = week.find((d) => d.date === ui.day) ?? week.find((d) => d.isToday);
+  return `${head}${weekStrip(week, day.date)}${dayHero(day, program)}${statPanels()}
+    <a class="panel panel--wide" href="#program/${encodeURIComponent(program.id)}"><h2>${h(program.name)}</h2><p class="panel__side">${done} din ${total}</p>${ticks(done, total)}</a>`;
 }
 
 const roundsLabel = (workout) => (workout.rounds > 1 ? `, ${workout.rounds} ture` : "");
@@ -190,11 +186,11 @@ function openPreview(date) {
 
 function programCards() {
   return `<ul class="programs">${programs().map((p) => {
-    const lengths = trainingWeekdays(p).map((d) => workoutMinutes(p.days[d]));
-    const move = p.days[trainingWeekdays(p)[0]].exercises.find((e) => MOVES[e.move])?.move ?? "respiratie";
-    return `<li><a class="program" href="#program/${encodeURIComponent(p.id)}"><span class="program__art">${figureSvg(p.id === "forta-acasa" ? "genuflexiuni" : move)}</span>
-      <span class="program__text">${state.active?.programId === p.id && !state.active.finishedOn ? '<em class="tag">Programul tău</em>' : ""}<strong>${h(p.name)}</strong>
-      <span>${h(p.summary)}</span><span class="program__facts">${daysLabel(p)}. Până la ${minutesLabel(Math.max(...lengths))}.</span></span></a></li>`;
+    const longest = Math.max(...trainingWeekdays(p).map((d) => workoutMinutes(p.days[d])));
+    const isActive = state.active?.programId === p.id && !state.active.finishedOn;
+    return `<li><a class="hero hero--card" href="#program/${encodeURIComponent(p.id)}">${photo(photoOf(p))}
+      <span class="hero__text">${isActive ? '<em class="tag">Programul tău</em>' : ""}<strong>${h(p.name)}</strong>
+      <span>${daysLabel(p)}. Până la ${minutesLabel(longest)}.</span></span></a></li>`;
   }).join("")}</ul>`;
 }
 
@@ -207,11 +203,11 @@ function programView(id) {
   const p = programById(id);
   if (!p) return `${topbar("Program", "programe")}<p>Programul nu mai există. Alege altul din listă.</p>`;
   const isActive = state.active?.programId === id && !state.active.finishedOn;
-  return `${topbar(h(p.name), "programe")}<p class="lead">${h(p.summary)}</p>
+  return `<section class="hero hero--program">${photo(photoOf(p))}<a class="icon-button" href="#programe" aria-label="Înapoi">${icon("back")}</a>
+      <div class="hero__text"><h1>${h(p.name)}</h1><p>${h(p.summary)}</p></div></section>
     <dl class="facts"><div><dt>Nivel</dt><dd>${h(p.level)}</dd></div><div><dt>Durată</dt><dd>${countLabel(p.weeks, "săptămână", "săptămâni")}</dd></div>
       <div><dt>Pe săptămână</dt><dd>${countLabel(trainingWeekdays(p).length, "zi", "zile")}</dd></div></dl>
-    <h2>Săptămâna ta</h2>
-    ${trainingWeekdays(p).map((d) => `<details class="fold"><summary><span>${capital(WEEKDAYS[d - 1])}</span><strong>${h(p.days[d].title)}</strong><span>${workoutMinutes(p.days[d])} min</span></summary>${exerciseList(p.days[d])}</details>`).join("")}
+    <div class="folds">${trainingWeekdays(p).map((d) => `<details class="fold"><summary><span>${capital(WEEKDAYS[d - 1])}</span><strong>${h(p.days[d].title)}</strong><span>${workoutMinutes(p.days[d])} min</span></summary>${exerciseList(p.days[d])}</details>`).join("")}</div>
     <p class="hint">Oprește-te dacă te doare ceva. Dacă ai o problemă de sănătate, întreabă întâi medicul.</p>
     <div class="sticky-action">${isActive ? '<a class="button" href="#azi">Continuă programul</a>' : button("Începe programul", "choose-program", { data: `data-id="${h(id)}"` })}</div>`;
 }
@@ -289,7 +285,7 @@ function showNotice() {
       ${act}${button("Am înțeles", "dismiss-notice", { kind: isToday ? "button--quiet" : "" })}`);
   } else {
     openSheet(`<div class="sheet__icon sheet__icon--missed">${icon("flame")}</div><h2>${notice.lostStreak ? `Seria de ${notice.lostStreak} s-a oprit` : "Salteaua te așteaptă"}</h2>
-      <p>Ai sărit ${countLabel(notice.days, "antrenament", "antrenamente")}. Se întâmplă. ${notice.lostStreak ? "Punctele și insignele rămân ale tale, iar" : "O"} serie nouă începe cu un singur antrenament.</p>
+      <p>Ai sărit ${countLabel(notice.days, "antrenament", "antrenamente")}. Se întâmplă. ${notice.lostStreak ? "Punctele și insignele rămân ale tale, iar o" : "O"} serie nouă începe cu un singur antrenament.</p>
       ${act}${button(isToday ? "Mai târziu" : "Am înțeles", "dismiss-notice", { kind: isToday ? "button--quiet" : "" })}`);
   }
 }
@@ -358,6 +354,7 @@ function tick() {
 
 function advance() {
   const player = ui.player;
+  if (!player) return; // a second fast tap after the last exercise
   const isLast = player.index === player.exercises.length - 1;
   if (player.phase === "work" && isLast) return finishPlayer();
   if (player.phase === "work") beginPhase("rest");
@@ -398,22 +395,25 @@ function playerView() {
   const player = ui.player;
   const isRest = player.phase === "rest";
   const exercise = player.exercises[player.index + (isRest ? 1 : 0)];
-  const steps = player.exercises.length;
+  const total = player.exercises.length;
   const timed = isRest || exercise.seconds;
+  const doneSteps = player.index + (isRest ? 1 : 0);
   return `<section class="player ${isRest ? "player--rest" : ""}">
-    <header class="player__top"><button type="button" class="icon-button" data-action="leave-workout" aria-label="Oprește antrenamentul">${icon("close")}</button>
-      <progress max="${steps}" value="${player.index + (isRest ? 1 : 0)}" aria-label="Exercițiul ${player.index + 1} din ${steps}"></progress></header>
-    <p class="player__phase">${isRest ? "Pauză. Urmează" : `Exercițiul ${player.index + 1} din ${steps}`}</p>
-    <h1>${h(exercise.name)}</h1>
-    <div class="player__stage">${figureSvg(exercise.move) || '<p class="player__nofigure">Urmează indicația de mai jos.</p>'}</div>
-    <p class="player__cue">${h(exercise.cue)}</p>
-    ${exercise.video && isSafeLink(exercise.video) ? `<a class="text-link" href="${h(exercise.video)}" target="_blank" rel="noopener noreferrer">Vezi video</a>` : ""}
-    <div class="player__count">${timed
-      ? `<div class="ring" data-ring style="--done:${1 - secondsLeft() / player.total}"><span data-time>${timeLabel(secondsLeft())}</span></div>`
-      : `<p class="reps"><b>${exercise.reps}</b> repetări</p>`}</div>
-    <div class="player__actions">${isRest ? button("Sari peste pauză", "next-step")
-      : exercise.seconds ? `${button(player.paused ? "Continuă" : "Pauză", "toggle-pause")}${button("Treci mai departe", "next-step", { kind: "button--quiet" })}`
-      : button("Am terminat", "next-step", { iconName: "check" })}</div>
+    <div class="player__stage">
+      <header><button type="button" class="icon-button" data-action="leave-workout" aria-label="Oprește antrenamentul">${icon("close")}</button>
+        <div class="segments" role="img" aria-label="Exercițiul ${player.index + 1} din ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < doneSteps ? "is-on" : ""}"></i>`).join("")}</div></header>
+      ${figureSvg(exercise.move) || `<p class="player__nofigure">${h(exercise.name)}</p>`}</div>
+    <div class="player__body">
+      <p>${isRest ? "Pauză. Urmează" : `Exercițiul ${player.index + 1} din ${total}`}</p>
+      <h1>${h(exercise.name)}</h1>
+      <p class="player__cue">${h(exercise.cue)}</p>
+      ${exercise.video && isSafeLink(exercise.video) ? `<a class="text-link" href="${h(exercise.video)}" target="_blank" rel="noopener noreferrer">Vezi video</a>` : ""}
+      <div class="player__count">${timed
+        ? `<p class="number number--huge" data-time>${timeLabel(secondsLeft())}</p><div class="scale" data-ring style="--done:${1 - secondsLeft() / player.total}"></div>`
+        : `<p class="number number--huge">${exercise.reps}</p><p class="unit">repetări</p>`}</div>
+      <div class="player__actions">${isRest ? button("Sari peste pauză", "next-step")
+        : exercise.seconds ? `${button("Mai departe", "next-step", { kind: "button--grey" })}${button(player.paused ? "Continuă" : "Pauză", "toggle-pause")}`
+        : button("Am terminat", "next-step", { iconName: "check" })}</div></div>
   </section>`;
 }
 
@@ -437,11 +437,11 @@ function resultView() {
     r.finished && "Ai terminat programul.",
   ].filter(Boolean);
   return `<section class="result">
-    <div class="result__spine" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i style="--i:${i};--x:${CURVE[i] * 1.6}px;--tilt:${TILT[i]}deg" class="${i < ((r.streak - 1) % 7) + 1 ? "is-on" : ""}"></i>`).join("")}</div>
-    <h1>Serie de ${r.streak}</h1>
+    ${dial(recentDays(state, today()), { value: r.streak, label: "Serie" })}
+    <h1>${r.streak === 1 ? "Seria a început" : "Seria continuă"}</h1>
     <p class="lead">Ai strâns ${countLabel(r.points, "punct", "puncte")} în ${minutesLabel(r.minutes)}${r.streakBonus ? `, din care ${r.streakBonus} pentru serie` : ""}.</p>
     ${extra.map((t) => `<p>${t}</p>`).join("")}
-    ${r.newBadges.map((id) => `<p class="new-badge">${badgeArt(true)}<span>Insignă nouă<strong>${BADGES.find((b) => b.id === id).name}</strong></span></p>`).join("")}
+    ${r.newBadges.map((id) => `<p class="new-badge">${badgeArt(BADGES.find((b) => b.id === id))}<span>Insignă nouă<strong>${BADGES.find((b) => b.id === id).name}</strong></span></p>`).join("")}
     <fieldset class="feeling"><legend>Cum a fost?</legend>${["Ușor", "Potrivit", "Greu"].map((f) =>
       `<button type="button" class="chip" data-action="feeling" data-value="${f}" aria-pressed="${ui.feeling === f}">${f}</button>`).join("")}</fieldset>
     <a class="button" href="#azi">Gata pe azi</a></section>`;
@@ -449,17 +449,16 @@ function resultView() {
 
 // ---------- meals ----------
 
-const dayPicker = (selected, action) => `<div class="days" role="group" aria-label="Alege ziua">${WEEKDAYS_SHORT.map((d, i) =>
-  `<button type="button" class="days__item" data-action="${action}" data-day="${i + 1}" aria-pressed="${selected === i + 1}" aria-label="${WEEKDAYS[i]}">${d}</button>`).join("")}</div>`;
+const dayPicker = (selected, action) => `<div class="strip strip--letters" role="group" aria-label="Alege ziua">${WEEKDAYS_SHORT.map((d, i) =>
+  `<button type="button" class="strip__day" data-action="${action}" data-day="${i + 1}" aria-pressed="${selected === i + 1}" aria-label="${WEEKDAYS[i]}">${d}</button>`).join("")}</div>`;
 
 function mealsView() {
   ui.mealDay ??= weekdayOf(today());
   const list = meals().days[ui.mealDay] ?? [];
-  return `<h1>Mese</h1><p class="lead">${h(meals().note)}</p>${dayPicker(ui.mealDay, "meal-day")}
-    <h2>${capital(WEEKDAYS[ui.mealDay - 1])}</h2>
-    ${list.map((m) => `<details class="meal"><summary><span>${h(m.slot)}</span><strong>${h(m.title)}</strong><span>${m.minutes} min</span></summary>
+  return `<section class="hero hero--meals">${photo("mese")}<div class="hero__text"><h1>Mese</h1><p>${h(meals().note)}</p></div></section>${dayPicker(ui.mealDay, "meal-day")}
+    ${list.map((m) => `<details class="meal"><summary><span>${h(m.slot)}</span><strong>${h(m.title)}</strong><span class="meal__time"><b>${m.minutes}</b> min</span></summary>
       <ul>${m.ingredients.map((i) => `<li>${h(i)}</li>`).join("")}</ul></details>`).join("") || "<p>Nicio masă pentru ziua asta.</p>"}
-    <a class="button button--soft" href="#cumparaturi">Lista de cumpărături</a>`;
+    <a class="button" href="#cumparaturi">Lista de cumpărături</a>`;
 }
 
 function shoppingView() {
@@ -471,7 +470,7 @@ function shoppingView() {
 
 // ---------- progress ----------
 
-const badgeArt = (on) => `<span class="badge-art ${on ? "is-on" : ""}" aria-hidden="true"><i></i><i></i><i></i></span>`;
+const badgeArt = (badge) => `<span class="badge-art" aria-hidden="true">${ICONS[badge.mark] ? icon(badge.mark) : badge.mark}</span>`;
 
 function monthCalendar() {
   ui.month ??= `${today().slice(0, 7)}-01`;
@@ -485,7 +484,7 @@ function monthCalendar() {
     const label = { done: "antrenament făcut", saved: "salvat de rezervă", missed: "sărit" }[status];
     cells.push(`<span class="cal__day ${status ? `cal__day--${status}` : ""} ${d === today() ? "is-today" : ""}">${Number(d.slice(8))}${label ? `<span class="sr-only">, ${label}</span>` : ""}</span>`);
   }
-  return `<section class="cal"><header><button type="button" class="icon-button" data-action="month" data-step="-1" aria-label="Luna trecută">${icon("back")}</button><h2>${title}</h2>
+  return `<section class="panel cal"><header><button type="button" class="icon-button" data-action="month" data-step="-1" aria-label="Luna trecută">${icon("back")}</button><h2>${title}</h2>
     <button type="button" class="icon-button icon-button--flip" data-action="month" data-step="1" aria-label="Luna următoare" ${month >= today().slice(0, 7) ? "disabled" : ""}>${icon("back")}</button></header>
     <div class="cal__grid">${WEEKDAYS_SHORT.map((d) => `<b aria-hidden="true">${d}</b>`).join("")}${cells.join("")}</div>
     <ul class="legend"><li class="legend--done">Făcut</li><li class="legend--saved">Salvat</li><li class="legend--missed">Sărit</li></ul></section>`;
@@ -494,17 +493,19 @@ function monthCalendar() {
 function progressView() {
   const { stats } = state;
   const weeks = weeklyMinutes(state, today());
-  const max = Math.max(1, ...weeks.map((w) => w.minutes));
-  const nextReward = rewards().filter((r) => r.points > state.points).sort((a, b) => a.points - b.points)[0];
-  return `<header class="page-head"><h1>Progres</h1><a class="icon-button" href="#setari" aria-label="Setări">${icon("settings")}</a></header>
-    <dl class="facts"><div><dt>Antrenamente</dt><dd>${stats.workouts}</dd></div><div><dt>Minute</dt><dd>${stats.minutes}</dd></div><div><dt>Cea mai lungă serie</dt><dd>${stats.bestStreak}</dd></div></dl>
+  const labels = weeks.map((w, i) => (i === weeks.length - 1 ? "Acum" : `${Number(w.start.slice(8))}.${w.start.slice(5, 7)}`));
+  const reward = nextReward();
+  return `<section class="flood"><header class="page-head"><h1>Progres</h1><a class="icon-button" href="#setari" aria-label="Setări">${icon("settings")}</a></header>
+      <p>Săptămâna asta</p><p class="number number--big">${weeks.at(-1).minutes} <small>${weeks.at(-1).minutes === 1 ? "minut" : "minute"}</small></p>${steps(weeks, labels)}</section>
+    <section class="grid"><div class="panel panel--tall"><h2>Ultimele 30 de zile</h2>${streakDial()}</div>
+      <div class="panel"><h2>Antrenamente</h2><p class="number">${stats.workouts}</p><p class="panel__note">${minutesLabel(stats.minutes)} în total</p></div>
+      <div class="panel"><h2>Cea mai lungă serie</h2><p class="number">${stats.bestStreak}</p></div></section>
     ${monthCalendar()}
-    <section><h2>Minute pe săptămână</h2><ol class="bars">${weeks.map((w, i) => `<li><b>${w.minutes}</b><i style="height:${Math.round((w.minutes / max) * 84) + 3}px"></i><span>${i === 5 ? "Acum" : `${Number(w.start.slice(8))}.${w.start.slice(5, 7)}`}</span></li>`).join("")}</ol></section>
-    <section><h2>Recompense de la ${h(trainer())}</h2>
-      ${nextReward ? `<p>Mai ai ${countLabel(nextReward.points - state.points, "punct", "puncte")} până la următoarea.</p>` : ""}
+    <section class="panel"><h2>Recompense de la ${h(trainer())}</h2>
+      <p class="number number--big">${state.points} <small>puncte</small></p>
       <ul class="rewards">${rewards().map((r) => { const open = state.points >= r.points; return `<li class="${open ? "is-open" : ""}"><strong>${h(r.title)}</strong>
-        <span>${open ? `Câștigată. Arată ecranul acesta la ${h(trainer())}.` : `${state.points} din ${r.points} puncte`}</span>${open ? "" : `<progress max="${r.points}" value="${state.points}" aria-label="Puncte strânse"></progress>`}</li>`; }).join("")}</ul></section>
-    <section><h2>Insigne</h2><ul class="badges">${BADGES.map((b) => { const on = state.badges.includes(b.id); return `<li class="${on ? "is-on" : ""}">${badgeArt(on)}<strong>${b.name}</strong><span>${on ? "Câștigată" : b.hint}</span></li>`; }).join("")}</ul></section>`;
+        <span>${open ? `Câștigată. Arată ecranul acesta la ${h(trainer())}.` : r === reward ? `Încă ${countLabel(r.points - state.points, "punct", "puncte")}` : `La ${countLabel(r.points, "punct", "puncte")}`}</span>${open ? "" : `<div class="scale" style="--done:${state.points / r.points}"></div>`}</li>`; }).join("")}</ul></section>
+    <section class="badges-section"><h2>Insigne</h2><ul class="badges">${BADGES.map((b) => { const on = state.badges.includes(b.id); return `<li class="${on ? "is-on" : ""}">${badgeArt(b)}<strong>${b.name}</strong><span>${on ? "Câștigată" : b.hint}</span></li>`; }).join("")}</ul></section>`;
 }
 
 function settingsView() {
@@ -552,7 +553,7 @@ function exerciseEditor(e, day, i) {
 function editorView(id) {
   if (ui.draft?.id !== id) {
     const source = programById(id);
-    ui.draft = source ? structuredClone(source) : { id, name: "", summary: "", level: "Începători", weeks: 4, days: {} };
+    ui.draft = source ? structuredClone(source) : { id, name: "", summary: "", level: "Începători", photo: PHOTOS[0], weeks: 4, days: {} };
     ui.openDay = trainingWeekdays(ui.draft)[0] ?? null;
     ui.problems = [];
   }
@@ -564,9 +565,10 @@ function editorView(id) {
     <label class="field"><span>Nume</span><input data-bind="name" maxlength="60" value="${h(d.name)}" /></label>
     <label class="field"><span>Descriere scurtă</span><textarea data-bind="summary" rows="2" maxlength="200">${h(d.summary)}</textarea></label>
     <label class="field"><span>Nivel</span><select data-bind="level">${["Începători", "Mediu", "Avansați", "Toate nivelurile"].map((l) => `<option ${l === d.level ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    <fieldset class="photo-pick"><legend>Fotografie</legend>${PHOTOS.map((name, i) => `<button type="button" data-action="pick-photo" data-photo="${name}" aria-pressed="${photoOf(d) === name}" aria-label="Fotografia ${i + 1}">${photo(name)}</button>`).join("")}</fieldset>
     <div class="field field--row"><span>Săptămâni</span>${stepper("weeks", d.weeks, 1, "Săptămâni")}</div>
     <h2>Zile</h2><p>Atinge o zi ca să îi pui un antrenament. Săptămâna se repetă până la finalul programului.</p>
-    <div class="days days--edit" role="group" aria-label="Zilele săptămânii">${WEEKDAYS_SHORT.map((label, i) => `<button type="button" class="days__item ${d.days[i + 1] ? "has-workout" : ""}" data-action="edit-day" data-day="${i + 1}" aria-pressed="${day === i + 1}" aria-label="${WEEKDAYS[i]}${d.days[i + 1] ? ", are antrenament" : ""}">${label}</button>`).join("")}</div>
+    <div class="strip strip--letters strip--edit" role="group" aria-label="Zilele săptămânii">${WEEKDAYS_SHORT.map((label, i) => `<button type="button" class="strip__day ${d.days[i + 1] ? "has-workout" : ""}" data-action="edit-day" data-day="${i + 1}" aria-pressed="${day === i + 1}" aria-label="${WEEKDAYS[i]}${d.days[i + 1] ? ", are antrenament" : ""}">${label}</button>`).join("")}</div>
     ${workout ? `<section class="day-edit"><label class="field"><span>Antrenamentul de ${WEEKDAYS[day - 1]}</span><input data-bind="days.${day}.title" maxlength="60" placeholder="De exemplu: Spate mobil" value="${h(workout.title)}" /></label>
       <div class="field field--row"><span>De câte ori se repetă lista</span>${stepper(`days.${day}.rounds`, workout.rounds ?? 1, 1, "Ture")}</div>
       <ul>${workout.exercises.map((e, i) => exerciseEditor(e, day, i)).join("")}</ul>
@@ -672,7 +674,7 @@ function render() {
   tabs.hidden = NO_TABS.includes(name);
   tabs.innerHTML = TABS.map(([route, label, iconName]) =>
     `<a href="#${route}" ${(TAB_OF[name] ?? name) === route ? 'aria-current="page"' : ""}>${icon(iconName)}<span>${label}</span></a>`).join("");
-  const moving = view.querySelector(".player__stage .figure, .welcome .figure, .finished .figure");
+  const moving = view.querySelector(".player__stage .figure");
   if (!(name === "antrenament" && ui.player.paused)) animateFigure(moving);
   if (focusKey) {
     [...view.querySelectorAll("[data-action]")].find((el) => Object.entries(focusKey).every(([k, v]) => el.dataset[k] === v))?.focus({ preventScroll: true });
@@ -686,6 +688,7 @@ function renderPage() {
   if (name !== "gata") ui.result = ui.feeling = null;
   if (name !== "editor") ui.draft = null;
   if (name !== "progres") ui.month = null;
+  ui.day = null;
   render();
   window.scrollTo(0, 0);
   view.focus({ preventScroll: true });
@@ -710,6 +713,8 @@ const actions = {
   "dismiss-notice": () => { update({ ...state, notice: null }); sheet.close(); },
   "explain-streak": () => openSheet(`<div class="sheet__icon">${icon("flame")}</div><h2>Seria ta: ${state.streak}</h2><p>Crește cu unu în fiecare zi în care faci un antrenament. Zilele de odihnă nu o ating. Se oprește doar când sari o zi de program și nu ai rezervă.</p>${button("Am înțeles", "close-sheet")}`),
   "explain-reserve": () => openSheet(`<div class="sheet__icon">${icon("reserve")}</div><h2>${countLabel(state.reserves, "rezervă", "rezerve")}</h2><p>Dacă sari o zi de program, o rezervă îți ține seria. Se folosește singură. Primești una la fiecare serie de 7 și poți păstra cel mult ${MAX_RESERVES}.</p>${button("Am înțeles", "close-sheet")}`),
+  "show-day": (d) => { ui.day = d.date; render(); },
+  "pick-photo": (d) => { ui.draft.photo = d.photo; render(); },
   preview: (d) => openPreview(d.date),
   "start-workout": (d) => startWorkout(d.date),
   "start-breathing": () => startPlayer({ kind: "breathing", title: "Respirație", exercises: [{ move: "respiratie", ...MOVES.respiratie, seconds: 60 }] }),

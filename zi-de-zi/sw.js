@@ -1,6 +1,7 @@
 // Lets the app open without internet. Always prefers the newest version when online.
-const CACHE = "zi-de-zi-1";
-const FILES = ["./", "app.js", "logic.js", "figure.js", "styles.css", "data/content.json", "manifest.webmanifest", "icon.svg", "icon-192.png"];
+const CACHE = "zi-de-zi-2";
+const FILES = ["./", "app.js", "logic.js", "figure.js", "charts.js", "styles.css", "data/content.json", "manifest.webmanifest", "icon.svg", "icon-192.png",
+  "photos/start.webp", "photos/centru.webp", "photos/spate.webp", "photos/forta.webp", "photos/odihna.webp", "photos/mese.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));

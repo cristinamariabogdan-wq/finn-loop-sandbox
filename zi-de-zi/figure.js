@@ -158,7 +158,7 @@ export function figureSvg(moveId, { t = 1 } = {}) {
   if (!move) return "";
   const d = drawing(move, t);
   return `<svg class="figure" data-move="${moveId}" viewBox="0 -22 200 150" aria-hidden="true">
-    <rect class="figure__mat" x="8" y="119" width="184" height="5" rx="2.5"/>
+    <rect class="figure__mat" x="8" y="119" width="184" height="1.5"/>
     <path class="figure__far" d="${d.far}"/>
     <path class="figure__leg" d="${d.leg}"/>
     <path class="figure__torso" d="${d.torso}"/>

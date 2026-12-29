@@ -10,20 +10,21 @@ export const BREATHING_POINTS = 10;
 export const MAX_RESERVES = 2;
 export const RESERVE_EVERY = 7;
 
+export const PHOTOS = ["centru", "spate", "forta"];
 export const WEEKDAYS = ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă", "duminică"];
 export const WEEKDAYS_SHORT = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"];
 const ICS_DAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
 
 export const BADGES = [
-  { id: "primul-pas", name: "Primul pas", hint: "Termină primul antrenament", stat: "workouts", goal: 1 },
-  { id: "serie-3", name: "Prinzi ritmul", hint: "Serie de 3", stat: "bestStreak", goal: 3 },
-  { id: "saptamana", name: "Săptămână întreagă", hint: "Toate antrenamentele dintr-o săptămână", stat: "fullWeeks", goal: 1 },
-  { id: "serie-7", name: "Obicei nou", hint: "Serie de 7", stat: "bestStreak", goal: 7 },
-  { id: "revenire", name: "Înapoi pe saltea", hint: "Revino după o zi sărită", stat: "comebacks", goal: 1 },
-  { id: "minute-120", name: "Două ore de mișcare", hint: "120 de minute în total", stat: "minutes", goal: 120 },
-  { id: "serie-14", name: "De neoprit", hint: "Serie de 14", stat: "bestStreak", goal: 14 },
-  { id: "program", name: "Program terminat", hint: "Du un program până la capăt", stat: "programs", goal: 1 },
-  { id: "serie-30", name: "Parte din tine", hint: "Serie de 30", stat: "bestStreak", goal: 30 },
+  { id: "primul-pas", mark: "1", name: "Primul pas", hint: "Termină primul antrenament", stat: "workouts", goal: 1 },
+  { id: "serie-3", mark: "3", name: "Prinzi ritmul", hint: "Serie de 3", stat: "bestStreak", goal: 3 },
+  { id: "saptamana", mark: "today", name: "Săptămână întreagă", hint: "Toate antrenamentele dintr-o săptămână", stat: "fullWeeks", goal: 1 },
+  { id: "serie-7", mark: "7", name: "Obicei nou", hint: "Serie de 7", stat: "bestStreak", goal: 7 },
+  { id: "revenire", mark: "again", name: "Înapoi pe saltea", hint: "Revino după o zi sărită", stat: "comebacks", goal: 1 },
+  { id: "minute-120", mark: "120", name: "Două ore de mișcare", hint: "120 de minute în total", stat: "minutes", goal: 120 },
+  { id: "serie-14", mark: "14", name: "De neoprit", hint: "Serie de 14", stat: "bestStreak", goal: 14 },
+  { id: "program", mark: "flag", name: "Program terminat", hint: "Du un program până la capăt", stat: "programs", goal: 1 },
+  { id: "serie-30", mark: "30", name: "Parte din tine", hint: "Serie de 30", stat: "bestStreak", goal: 30 },
 ];
 
 // ---------- dates ----------
@@ -125,6 +126,7 @@ export function normalizeProgram(raw) {
     name: text(source.name, 60),
     summary: text(source.summary, 200),
     level: text(source.level, 30) || "Începători",
+    photo: PHOTOS.includes(source.photo) ? source.photo : PHOTOS[0],
     weeks: clampInt(source.weeks, 1, 12, 4),
     days,
   };
@@ -342,6 +344,18 @@ export function weeklyMinutes(state, today, weeks = 6) {
       .filter((c) => c.doneOn >= dates[0] && c.doneOn <= dates[6])
       .reduce((sum, c) => sum + c.minutes, 0);
     return { start: dates[0], minutes };
+  });
+}
+
+/** The last `count` days up to today, for the streak dial. */
+export function recentDays(state, today, count = 30) {
+  return Array.from({ length: count }, (_, i) => {
+    const date = addDays(today, i - count + 1);
+    const minutes = state.completions.filter((c) => c.doneOn === date).reduce((sum, c) => sum + c.minutes, 0);
+    const status = movedOn(state, date) ? "done"
+      : state.savedDays.includes(date) ? "saved"
+      : state.missedDays.includes(date) ? "missed" : "rest";
+    return { date, minutes, status };
   });
 }
 
