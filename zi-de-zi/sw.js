@@ -1,7 +1,7 @@
 // Lets the app open without internet. Always prefers the newest version when online.
-const CACHE = "zi-de-zi-3";
+const CACHE = "zi-de-zi-6";
 const FILES = ["./", "app.js", "logic.js", "figure.js", "charts.js", "styles.css", "data/content.json", "manifest.webmanifest", "icon.svg", "icon-192.png",
-  "photos/start.webp", "photos/centru.webp", "photos/spate.webp", "photos/forta.webp", "photos/odihna.webp", "photos/mese.webp"];
+  "photos/start.webp", "photos/centru.webp", "photos/spate.webp", "photos/forta.webp", "photos/vara.webp", "photos/picioare.webp", "photos/spagat.webp", "photos/umeri.webp", "photos/odihna.webp", "photos/mese.webp"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));
@@ -17,7 +17,8 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
+  // Films are large and arrive in pieces, so they always come from the internet.
+  if (event.request.method !== "GET" || event.request.headers.has("range") || event.request.url.endsWith(".mp4")) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {

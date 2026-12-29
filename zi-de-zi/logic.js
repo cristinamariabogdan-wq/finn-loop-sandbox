@@ -2,7 +2,10 @@
 // No DOM in here: everything is a pure function, tested in test/zi-de-zi.test.js.
 // Dates are local "YYYY-MM-DD" strings; weekdays run 1 (luni) to 7 (duminică).
 
+import { MOVES } from "./figure.js";
+
 export const STORAGE_KEY = "zi-de-zi.v1";
+export const READY_SECONDS = 10;
 export const REST_SECONDS = 15;
 export const SECONDS_PER_REP = 5;
 export const WORKOUT_POINTS = 50;
@@ -10,7 +13,9 @@ export const BREATHING_POINTS = 10;
 export const MAX_RESERVES = 2;
 export const RESERVE_EVERY = 7;
 
-export const PHOTOS = ["centru", "spate", "forta"];
+export const PHOTOS = ["centru", "spate", "forta", "vara", "picioare", "spagat", "umeri"];
+// Films made for the built-in programs; a trainer's own link takes their place.
+export const FILMS = ["abdomen-definit", "postura-mobilitate", "grow-your-booty", "summer-body", "sexy-legs", "splits-30", "upper-body-strength"];
 export const WEEKDAYS = ["luni", "marți", "miercuri", "joi", "vineri", "sâmbătă", "duminică"];
 export const WEEKDAYS_SHORT = ["Lu", "Ma", "Mi", "Jo", "Vi", "Sâ", "Du"];
 const ICS_DAYS = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
@@ -77,8 +82,15 @@ export function trainingWeekdays(program) {
   return Object.keys(program.days).map(Number).sort((a, b) => a - b);
 }
 
+/** `sessions` ends a program mid-week, for plans counted in days, such as 30. */
 export function totalSessions(program) {
-  return program.weeks * trainingWeekdays(program).length;
+  const all = program.weeks * trainingWeekdays(program).length;
+  return program.sessions ? Math.min(program.sessions, all) : all;
+}
+
+export function programLength(program) {
+  const daily = trainingWeekdays(program).length === 7;
+  return daily && program.sessions ? countLabel(totalSessions(program), "zi", "zile") : countLabel(program.weeks, "săptămână", "săptămâni");
 }
 
 /** Every step of a workout in order: the exercise list, repeated for each round. */
@@ -86,9 +98,27 @@ export function workoutSteps(workout) {
   return Array.from({ length: workout.rounds ?? 1 }, () => workout.exercises).flat();
 }
 
+const repSeconds = (exercise) => MOVES[exercise.move]?.tempo ?? SECONDS_PER_REP;
+
+/** How long an exercise runs. Repetitions follow the pace of the moving figure. */
+export function exerciseSeconds(exercise) {
+  return exercise.seconds ?? Math.round(exercise.reps * repSeconds(exercise));
+}
+
+/** Which repetition the person is on after `elapsed` seconds. */
+export function repetitionAt(exercise, elapsed) {
+  return Math.min(exercise.reps, Math.floor(elapsed / repSeconds(exercise)) + 1);
+}
+
+/** When to change sides, or null for moves that work both sides at once. */
+export function sideChangeAt(exercise) {
+  if (!MOVES[exercise.move]?.sides) return null;
+  return exercise.seconds ? exercise.seconds / 2 : Math.ceil(exercise.reps / 2) * repSeconds(exercise);
+}
+
 export function workoutMinutes(workout) {
   const steps = workoutSteps(workout);
-  const work = steps.reduce((sum, e) => sum + (e.seconds ?? e.reps * SECONDS_PER_REP), 0);
+  const work = steps.reduce((sum, e) => sum + exerciseSeconds(e), 0);
   const rest = REST_SECONDS * Math.max(0, steps.length - 1);
   return Math.max(1, Math.round((work + rest) / 60));
 }
@@ -121,15 +151,37 @@ export function normalizeProgram(raw) {
       }),
     };
   }
+  const film = FILMS.includes(source.film) ? { film: source.film } : {};
+  const music = text(source.music, 500) ? { music: text(source.music, 500) } : {};
+  const video = text(source.video, 500) ? { video: text(source.video, 500) } : {};
+  const sessions = source.sessions ? { sessions: clampInt(source.sessions, 1, 84, 30) } : {};
   return {
     id: text(source.id, 60),
     name: text(source.name, 60),
     summary: text(source.summary, 200),
     level: text(source.level, 30) || "Începători",
     photo: PHOTOS.includes(source.photo) ? source.photo : PHOTOS[0],
+    ...film,
+    ...video,
+    ...music,
     weeks: clampInt(source.weeks, 1, 12, 4),
+    ...sessions,
     days,
   };
+}
+
+export function isSpotifyLink(value) {
+  try {
+    const { protocol, hostname } = new URL(value);
+    return protocol === "https:" && ["open.spotify.com", "spotify.link"].includes(hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** The trainer's playlist, or a Spotify search when there is none. */
+export function musicLink(program) {
+  return program?.music && isSpotifyLink(program.music) ? program.music : "https://open.spotify.com/search/pilates";
 }
 
 export function isSafeLink(link) {
@@ -144,6 +196,8 @@ export function isSafeLink(link) {
 export function validateProgram(program) {
   const problems = [];
   if (!program.name) problems.push("Dă un nume programului.");
+  if (program.video && !isSafeLink(program.video)) problems.push("Linkul video al programului trebuie să înceapă cu https://");
+  if (program.music && !isSpotifyLink(program.music)) problems.push("Linkul pentru muzică trebuie să fie din Spotify. Copiază-l de la Distribuie, în Spotify.");
   const days = trainingWeekdays(program);
   if (days.length === 0) problems.push("Alege cel puțin o zi de antrenament.");
   for (const day of days) {
@@ -175,6 +229,7 @@ export function createState(today) {
     name: "",
     reminderTime: "18:00",
     notifications: false,
+    sound: true,
     active: null, // { programId, run, startDate, finishedOn }
     completions: [], // { run, programId, plannedDate, doneOn, minutes, points, feeling }
     breathing: [],

@@ -1,6 +1,7 @@
 // The moving figure that shows each exercise.
 // A pose places the hip, tilts the torso and says where hands and feet go;
 // knees and elbows are worked out so limbs always keep their length.
+// `tempo` is the seconds one repetition takes; `sides` marks moves done first on one side, then on the other.
 // Angles are in degrees: 0 points right, 90 points up. The floor is at y = 118.
 
 const TORSO = 46;
@@ -60,7 +61,7 @@ export const MOVES = {
     b: { hip: [104, 110], torso: 180, head: 178, hand: 90, hand2: 166, foot: [161, 97], foot2: [134, 80], leg: 1, leg2: 1 },
   },
   cercuri: {
-    name: "Cercuri cu piciorul", cue: "Cerc mic, controlat. Bazinul nu se mișcă.", tempo: 4,
+    name: "Cercuri cu piciorul", cue: "Cerc mic, controlat. Bazinul nu se mișcă.", tempo: 4, sides: true,
     a: { hip: [104, 111], torso: 180, head: 178, hand: [96, 115], foot: 62, foot2: 0, arm: 1 },
     b: { hip: [104, 111], torso: 180, head: 178, hand: [96, 115], foot: 104, foot2: 0, arm: 1 },
   },
@@ -83,6 +84,165 @@ export const MOVES = {
     name: "Fandări", cue: "Coboară drept în jos, genunchiul din față deasupra gleznei.", tempo: 4,
     a: { hip: [96, 60], torso: 90, head: 88, hand: -84, foot: [118, 114], foot2: [70, 113], leg: 1, leg2: 1 },
     b: { hip: [96, 84], torso: 88, head: 88, hand: -84, foot: [122, 114], foot2: [60, 113], leg: 1, leg2: 1 },
+  },
+
+  // abdomen
+  abdomene: {
+    name: "Abdomene", cue: "Ridică umerii din abdomen, nu trage de gât.", tempo: 4,
+    a: { hip: [104, 110], torso: 180, curve: 0, head: 178, hand: [44, 102], foot: [134, 114], arm: -1, leg: 1 },
+    b: { hip: [104, 110], torso: 154, curve: -7, head: 132, hand: [55, 76], foot: [134, 114], arm: -1, leg: 1 },
+  },
+  bicicleta: {
+    name: "Bicicleta", cue: "Un genunchi vine la piept, celălalt picior se întinde lung.", tempo: 3,
+    a: { hip: [100, 110], torso: 162, curve: -6, head: 138, hand: [47, 84], foot: [112, 80], foot2: [155, 92], arm: -1, leg: 1, leg2: 1 },
+    b: { hip: [100, 110], torso: 162, curve: -6, head: 138, hand: [47, 84], foot: [155, 92], foot2: [112, 80], arm: -1, leg: 1, leg2: 1 },
+  },
+  foarfeca: {
+    name: "Foarfeca", cue: "Picioare lungi, schimbă-le fără grabă. Lombarul rămâne lipit de saltea.", tempo: 3,
+    a: { hip: [102, 110], torso: 168, curve: -5, head: 145, hand: 12, foot: 78, foot2: 14 },
+    b: { hip: [102, 110], torso: 168, curve: -5, head: 145, hand: 12, foot: 14, foot2: 78 },
+  },
+  coborari: {
+    name: "Coborâri de picioare", cue: "Coboară doar până unde spatele rămâne lipit de saltea.", tempo: 5,
+    a: { hip: [104, 111], torso: 180, head: 178, hand: [96, 115], foot: 88, arm: 1 },
+    b: { hip: [104, 111], torso: 180, head: 178, hand: [96, 115], foot: 14, arm: 1 },
+  },
+  alpinist: {
+    name: "Alpinistul", cue: "Genunchiul vine la piept, bazinul rămâne jos și stabil.", tempo: 2,
+    a: { hip: [104, 88], torso: 159, head: 165, hand: [61, 112], foot: [159, 111], foot2: [98, 108], arm: 1, leg: -1, leg2: -1 },
+    b: { hip: [104, 88], torso: 159, head: 165, hand: [61, 112], foot: [98, 108], foot2: [159, 111], arm: 1, leg: -1, leg2: -1 },
+  },
+
+  // postură și mobilitate
+  inot: {
+    name: "Înotul", cue: "Lungește-te din vârful degetelor până la tălpi, privirea în jos.", tempo: 3,
+    a: { hip: [104, 111], torso: 175, curve: -3, head: 168, hand: 158, hand2: 180, foot: 0, foot2: 15 },
+    b: { hip: [104, 111], torso: 175, curve: -3, head: 168, hand: 180, hand2: 158, foot: 15, foot2: 0 },
+  },
+  caine: {
+    name: "Câinele cu fața în jos", cue: "Împinge podeaua și trimite bazinul sus și în spate.", tempo: 6,
+    a: { hip: [106, 71], torso: 208, head: 214, hand: [37, 114], foot: [138, 112], arm: 1, leg: -1 },
+    b: { hip: [104, 62], torso: 218, head: 226, hand: [36, 114], foot: [138, 112], arm: 1, leg: -1 },
+  },
+  aplecare: {
+    name: "Rulare din picioare", cue: "Coboară vertebră cu vertebră, lasă capul greu.", tempo: 8,
+    a: { hip: [100, 55], torso: 88, curve: 0, head: 88, hand: -84, foot: [101, 114], leg: 1 },
+    b: { hip: [93, 56], torso: -24, curve: 8, head: -62, hand: -95, foot: [101, 114], leg: 1 },
+  },
+
+  // fesieri
+  pod_picior: {
+    name: "Podul pe un picior", cue: "Împinge din călcâi, bazinul rămâne drept.", tempo: 4, sides: true,
+    a: { hip: [98, 110], torso: 180, head: 178, hand: [90, 114], foot: [130, 114], foot2: 30, arm: 1, leg: 1 },
+    b: { hip: [95, 88], torso: 206, head: 178, hand: [90, 114], foot: [130, 114], foot2: 30, arm: 1, leg: 1 },
+  },
+  lovituri: {
+    name: "Lovituri în spate", cue: "Împinge talpa spre tavan fără să arcuiești spatele.", tempo: 3, sides: true,
+    a: { hip: [116, 85], torso: 167, head: 172, hand: [71, 114], foot: [142, 113], foot2: [146, 114], arm: 1, leg: -1, leg2: -1 },
+    b: { hip: [116, 85], torso: 167, head: 172, hand: [71, 114], foot: [148, 50], foot2: [146, 114], arm: 1, leg: -1, leg2: -1 },
+  },
+  indreptari: {
+    name: "Îndreptări", cue: "Trimite șoldurile în spate, spatele rămâne lung.", tempo: 4,
+    a: { hip: [100, 55], torso: 88, head: 88, hand: -84, foot: [101, 114], leg: 1 },
+    b: { hip: [82, 61], torso: 12, head: 22, hand: -90, foot: [101, 114], leg: 1 },
+  },
+
+  // tot corpul
+  sarituri: {
+    name: "Sărituri cu depărtare", cue: "Aterizează moale, pe vârfuri.", tempo: 1.4,
+    a: { hip: [100, 54], torso: 90, head: 90, hand: -72, hand2: 252, foot: -86, foot2: -94 },
+    b: { hip: [100, 61], torso: 90, head: 90, hand: 40, hand2: 140, foot: -62, foot2: -118 },
+  },
+  genunchi_sus: {
+    name: "Genunchi la piept", cue: "Ritm vioi, spatele drept, genunchiul la nivelul șoldului.", tempo: 1.4,
+    a: { hip: [98, 55], torso: 86, head: 86, hand: [94, 42], hand2: [126, 24], foot: [120, 80], foot2: [99, 114], arm: -1, arm2: -1, leg: 1, leg2: 1 },
+    b: { hip: [98, 55], torso: 86, head: 86, hand: [126, 24], hand2: [94, 42], foot: [99, 114], foot2: [120, 80], arm: -1, arm2: -1, leg: 1, leg2: 1 },
+  },
+
+  // picioare
+  fandare_laterala: {
+    name: "Fandări laterale", cue: "Un genunchi se îndoaie, celălalt picior rămâne lung.", tempo: 4,
+    a: { hip: [96, 65], torso: 90, head: 90, hand: [104, 44], hand2: [88, 44], foot: [130, 114], foot2: [62, 114], arm: 1, arm2: -1, leg: 1, leg2: -1 },
+    b: { hip: [78, 85], torso: 90, head: 90, hand: [86, 64], hand2: [70, 64], foot: [130, 114], foot2: [62, 114], arm: 1, arm2: -1, leg: 1, leg2: -1 },
+  },
+  ridicari_laterale: {
+    name: "Ridicări laterale", cue: "Ridică piciorul din șold, trunchiul rămâne drept.", tempo: 3, sides: true,
+    a: { hip: [90, 54], torso: 92, head: 92, hand: [102, 40], hand2: [76, 40], foot: -84, foot2: -90, arm: 1, arm2: -1 },
+    b: { hip: [90, 54], torso: 97, head: 95, hand: [102, 40], hand2: [76, 40], foot: -34, foot2: -90, arm: 1, arm2: -1 },
+  },
+  abductii: {
+    name: "Ridicări culcat pe o parte", cue: "Ridică piciorul de sus lung și controlat, coboară lent.", tempo: 3, sides: true,
+    a: { hip: [104, 111], torso: 180, head: 172, hand: [84, 114], foot: 6, foot2: 0, arm: 1 },
+    b: { hip: [104, 111], torso: 180, head: 172, hand: [84, 114], foot: 44, foot2: 0, arm: 1 },
+  },
+  scaun: {
+    name: "Scaunul", cue: "Stai ca pe un scaun invizibil, greutatea în călcâie.", tempo: 5,
+    a: { hip: [82, 80], torso: 64, head: 72, hand: 40, foot: [101, 114], leg: 1 },
+    b: { hip: [80, 85], torso: 60, head: 70, hand: 44, foot: [101, 114], leg: 1 },
+  },
+
+  // șpagat
+  fandare_joasa: {
+    name: "Fandare joasă", cue: "Lasă bazinul să coboare în față, cu fiecare expirație.", tempo: 7, sides: true,
+    a: { hip: [90, 84], torso: 88, head: 88, hand: [112, 70], foot: [130, 114], foot2: [46, 113], arm: 1, leg: 1, leg2: 1 },
+    b: { hip: [98, 93], torso: 92, head: 94, hand: [118, 80], foot: [130, 114], foot2: [46, 113], arm: 1, leg: 1, leg2: 1 },
+  },
+  jumatate_spagat: {
+    name: "Jumătate de șpagat", cue: "Bazinul rămâne deasupra genunchiului, spatele lung peste picior.", tempo: 7, sides: true,
+    a: { hip: [84, 84], torso: 78, curve: 0, head: 80, hand: [114, 72], foot: [137, 112], foot2: [56, 113], arm: 1, leg: 1, leg2: 1 },
+    b: { hip: [82, 85], torso: 24, curve: 3, head: 18, hand: [130, 103], foot: [135, 112], foot2: [54, 113], arm: 1, leg: 1, leg2: 1 },
+  },
+  fluture: {
+    name: "Fluturele", cue: "Tălpile lipite, genunchii coboară singuri spre podea.", tempo: 5,
+    a: { hip: [100, 104], torso: 90, head: 90, hand: [108, 98], hand2: [92, 98], foot: [110, 113], foot2: [90, 113], arm: 1, arm2: -1, leg: 1, leg2: -1 },
+    b: { hip: [100, 104], torso: 90, head: 90, hand: [106, 99], hand2: [94, 99], foot: [104, 114], foot2: [96, 114], arm: 1, arm2: -1, leg: 1, leg2: -1 },
+  },
+  pliere: {
+    name: "Aplecare din șezut", cue: "Pornește din șold și lasă pieptul să meargă spre genunchi.", tempo: 7,
+    a: { hip: [74, 111], torso: 84, curve: 0, head: 86, hand: [108, 88], foot: 0, arm: 1 },
+    b: { hip: [74, 111], torso: 26, curve: 6, head: 8, hand: [138, 104], foot: 0, arm: 1 },
+  },
+  ischio: {
+    name: "Picior întins, culcat", cue: "Adu piciorul spre tine fără să îndoi genunchiul.", tempo: 7, sides: true,
+    a: { hip: [104, 111], torso: 180, head: 178, hand: 40, foot: 72, foot2: 0 },
+    b: { hip: [104, 111], torso: 180, head: 178, hand: 48, foot: 112, foot2: 0 },
+  },
+  intindere_laterala: {
+    name: "Întindere laterală", cue: "Picioarele larg deschise, întinde-te lung peste unul din ele.", tempo: 7, sides: true,
+    a: { hip: [100, 110], torso: 90, curve: 0, head: 90, hand: -52, hand2: 104, foot: -1, foot2: 181 },
+    b: { hip: [100, 110], torso: 52, curve: 5, head: 40, hand: -18, hand2: 22, foot: -1, foot2: 181 },
+  },
+  spagat: {
+    name: "Șpagat", cue: "Coboară doar cât poți respira liniștit. Folosește perne sub bazin.", tempo: 8, sides: true,
+    a: { hip: [100, 91], torso: 90, head: 90, hand: -58, hand2: 238, foot: -20, foot2: 200 },
+    b: { hip: [100, 109], torso: 90, head: 90, hand: 58, hand2: 122, foot: -2, foot2: 182 },
+  },
+
+  // brațe și umeri
+  triceps: {
+    name: "Flotări inverse", cue: "Coatele merg drept în spate, umerii departe de urechi.", tempo: 3,
+    a: { hip: [96, 97], torso: 150, head: 112, hand: [50, 114], foot: [142, 114], arm: -1, leg: 1 },
+    b: { hip: [98, 104], torso: 162, head: 125, hand: [50, 114], foot: [142, 114], arm: -1, leg: 1 },
+  },
+  atingeri: {
+    name: "Atingeri de umăr", cue: "Atinge umărul opus fără să legeni bazinul.", tempo: 3,
+    a: { hip: [104, 91], torso: 159, head: 165, hand: [61, 114], hand2: [61, 114], foot: -21, arm: 1, arm2: 1 },
+    b: { hip: [104, 91], torso: 159, head: 165, hand: [74, 82], hand2: [61, 114], foot: -21, arm: 1, arm2: 1 },
+  },
+  pike: {
+    name: "Flotări pentru umeri", cue: "Bazinul sus, creștetul coboară spre podea.", tempo: 4,
+    a: { hip: [104, 62], torso: 218, head: 226, hand: [36, 114], foot: [138, 112], arm: 1, leg: -1 },
+    b: { hip: [101, 65], torso: 226, head: 196, hand: [36, 114], foot: [138, 112], arm: 1, leg: -1 },
+  },
+  antebrate: {
+    name: "Scândura pe antebrațe", cue: "Coatele sub umeri, abdomenul strâns, respiră.", tempo: 5,
+    a: { hip: [104, 99], torso: 167, head: 172, hand: [39, 114], foot: -13, arm: 1 },
+    b: { hip: [104, 97], torso: 168, head: 172, hand: [39, 114], foot: -15, arm: 1 },
+  },
+  tractiuni: {
+    name: "Tracțiuni culcat", cue: "Trage coatele spre coaste și strânge omoplații.", tempo: 4,
+    a: { hip: [108, 111], torso: 170, curve: -3, head: 165, hand: [23, 100], foot: 0, arm: -1 },
+    b: { hip: [108, 111], torso: 162, curve: -5, head: 150, hand: [46, 94], foot: 0, arm: -1 },
   },
 };
 
@@ -167,8 +327,11 @@ export function figureSvg(moveId, { t = 1 } = {}) {
   </svg>`;
 }
 
-/** Moves the figure until it leaves the page. Holds still if the person prefers less motion. */
-export function animateFigure(svg) {
+/**
+ * Moves the figure until it leaves the page. Holds still if the person prefers less motion.
+ * `seconds` lets a workout drive it, so the figure and the repetition count stay together.
+ */
+export function animateFigure(svg, seconds) {
   const move = MOVES[svg?.dataset.move];
   if (!move || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const part = (name) => svg.querySelector(`.figure__${name}`);
@@ -177,7 +340,8 @@ export function animateFigure(svg) {
   const begin = performance.now();
   const frame = (now) => {
     if (!svg.isConnected) return;
-    const cycle = ((now - begin) / 1000 / move.tempo) * Math.PI * 2;
+    const time = seconds?.() ?? (now - begin) / 1000;
+    const cycle = (time / move.tempo) * Math.PI * 2;
     const d = drawing(move, (1 - Math.cos(cycle)) / 2);
     for (const [name, element] of Object.entries(parts)) element.setAttribute("d", d[name]);
     head.setAttribute("cx", d.head[0]);

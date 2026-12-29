@@ -2,28 +2,71 @@
  "trainerName": "Ioana",
  "programs": [
   {
-   "id": "primii-pasi",
-   "name": "Primii pași în pilates",
-   "summary": "Înveți mișcările de bază, fără grabă. Ai nevoie doar de o saltea.",
-   "level": "Începători",
+   "id": "abdomen-definit",
+   "name": "Abdomen definit în 4 săptămâni",
+   "summary": "Cinci antrenamente scurte pe săptămână, doar pentru centrul corpului.",
+   "level": "Mediu",
    "photo": "centru",
+   "film": "abdomen-definit",
    "weeks": 4,
    "days": {
     "1": {
-     "title": "Centrul corpului",
+     "title": "Abdomen de sus",
      "rounds": 2,
      "exercises": [
       {
-       "move": "respiratie",
-       "name": "Respirație",
-       "cue": "Inspiră pe nas patru timpi, expiră pe gură șase.",
-       "seconds": 60
+       "move": "suta",
+       "name": "Suta",
+       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
+       "seconds": 40
       },
       {
-       "move": "pisica",
-       "name": "Pisica și vaca",
-       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "move": "abdomene",
+       "name": "Abdomene",
+       "cue": "Ridică umerii din abdomen, nu trage de gât.",
+       "reps": 15
+      },
+      {
+       "move": "rulare",
+       "name": "Rulare în față",
+       "cue": "Desprinde spatele de saltea puțin câte puțin.",
        "reps": 8
+      },
+      {
+       "move": "bicicleta",
+       "name": "Bicicleta",
+       "cue": "Un genunchi vine la piept, celălalt picior se întinde lung.",
+       "reps": 20
+      },
+      {
+       "move": "scandura",
+       "name": "Scândura",
+       "cue": "Corp drept de la cap la călcâie, privirea în podea.",
+       "seconds": 40
+      }
+     ]
+    },
+    "2": {
+     "title": "Abdomen de jos",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "gandac",
+       "name": "Gândacul",
+       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
+       "reps": 12
+      },
+      {
+       "move": "coborari",
+       "name": "Coborâri de picioare",
+       "cue": "Coboară doar până unde spatele rămâne lipit de saltea.",
+       "reps": 12
+      },
+      {
+       "move": "foarfeca",
+       "name": "Foarfeca",
+       "cue": "Picioare lungi, schimbă-le fără grabă. Lombarul rămâne lipit de saltea.",
+       "reps": 20
       },
       {
        "move": "pod",
@@ -32,52 +75,22 @@
        "reps": 12
       },
       {
-       "move": "suta",
-       "name": "Suta",
-       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
-       "seconds": 40
-      },
-      {
-       "move": "gandac",
-       "name": "Gândacul",
-       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
-       "reps": 12
-      },
-      {
-       "move": "cercuri",
-       "name": "Cercuri cu piciorul",
-       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
-       "reps": 12
-      },
-      {
-       "move": "copil",
-       "name": "Poziția copilului",
-       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 40
+       "move": "antebrate",
+       "name": "Scândura pe antebrațe",
+       "cue": "Coatele sub umeri, abdomenul strâns, respiră.",
+       "seconds": 35
       }
      ]
     },
     "3": {
-     "title": "Spate mobil",
+     "title": "Talie și stabilitate",
      "rounds": 2,
      "exercises": [
       {
-       "move": "respiratie",
-       "name": "Respirație",
-       "cue": "Inspiră pe nas patru timpi, expiră pe gură șase.",
-       "seconds": 60
-      },
-      {
-       "move": "pisica",
-       "name": "Pisica și vaca",
-       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
-       "reps": 10
-      },
-      {
-       "move": "lebada",
-       "name": "Lebăda",
-       "cue": "Crește din piept, umerii departe de urechi.",
-       "reps": 8
+       "move": "alpinist",
+       "name": "Alpinistul",
+       "cue": "Genunchiul vine la piept, bazinul rămâne jos și stabil.",
+       "reps": 20
       },
       {
        "move": "echilibru",
@@ -86,47 +99,65 @@
        "reps": 12
       },
       {
-       "move": "rulare",
-       "name": "Rulare în față",
-       "cue": "Desprinde spatele de saltea puțin câte puțin.",
-       "reps": 8
+       "move": "bicicleta",
+       "name": "Bicicleta",
+       "cue": "Un genunchi vine la piept, celălalt picior se întinde lung.",
+       "reps": 20
       },
       {
-       "move": "copil",
-       "name": "Poziția copilului",
-       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 45
-      }
-     ]
-    },
-    "5": {
-     "title": "Tot corpul",
-     "rounds": 2,
-     "exercises": [
-      {
-       "move": "pisica",
-       "name": "Pisica și vaca",
-       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
-       "reps": 8
-      },
-      {
-       "move": "genuflexiuni",
-       "name": "Genuflexiuni",
-       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
-       "reps": 12
-      },
-      {
-       "move": "pod",
-       "name": "Podul",
-       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "move": "atingeri",
+       "name": "Atingeri de umăr",
+       "cue": "Atinge umărul opus fără să legeni bazinul.",
        "reps": 12
       },
       {
        "move": "scandura",
        "name": "Scândura",
        "cue": "Corp drept de la cap la călcâie, privirea în podea.",
-       "seconds": 20
+       "seconds": 40
+      }
+     ]
+    },
+    "5": {
+     "title": "Forță din centru",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "teaser",
+       "name": "Litera V",
+       "cue": "Ridică trunchiul și picioarele odată, apoi coboară lent.",
+       "reps": 8
       },
+      {
+       "move": "suta",
+       "name": "Suta",
+       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
+       "seconds": 45
+      },
+      {
+       "move": "coborari",
+       "name": "Coborâri de picioare",
+       "cue": "Coboară doar până unde spatele rămâne lipit de saltea.",
+       "reps": 12
+      },
+      {
+       "move": "abdomene",
+       "name": "Abdomene",
+       "cue": "Ridică umerii din abdomen, nu trage de gât.",
+       "reps": 15
+      },
+      {
+       "move": "antebrate",
+       "name": "Scândura pe antebrațe",
+       "cue": "Coatele sub umeri, abdomenul strâns, respiră.",
+       "seconds": 40
+      }
+     ]
+    },
+    "6": {
+     "title": "Abdomen complet",
+     "rounds": 3,
+     "exercises": [
       {
        "move": "rulare",
        "name": "Rulare în față",
@@ -134,28 +165,41 @@
        "reps": 8
       },
       {
-       "move": "suta",
-       "name": "Suta",
-       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
-       "seconds": 40
+       "move": "foarfeca",
+       "name": "Foarfeca",
+       "cue": "Picioare lungi, schimbă-le fără grabă. Lombarul rămâne lipit de saltea.",
+       "reps": 20
+      },
+      {
+       "move": "alpinist",
+       "name": "Alpinistul",
+       "cue": "Genunchiul vine la piept, bazinul rămâne jos și stabil.",
+       "reps": 20
+      },
+      {
+       "move": "teaser",
+       "name": "Litera V",
+       "cue": "Ridică trunchiul și picioarele odată, apoi coboară lent.",
+       "reps": 6
       },
       {
        "move": "copil",
        "name": "Poziția copilului",
        "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 40
+       "seconds": 30
       }
      ]
     }
    }
   },
   {
-   "id": "spate-linistit",
-   "name": "Spate liniștit",
-   "summary": "Câteva minute pe zi, pentru cine stă mult pe scaun.",
+   "id": "postura-mobilitate",
+   "name": "Postură și mobilitate",
+   "summary": "Două săptămâni ca să stai mai drept și să te miști mai ușor.",
    "level": "Toate nivelurile",
    "photo": "spate",
-   "weeks": 6,
+   "film": "postura-mobilitate",
+   "weeks": 2,
    "days": {
     "1": {
      "title": "Trezește coloana",
@@ -174,21 +218,21 @@
        "reps": 8
       },
       {
-       "move": "pod",
-       "name": "Podul",
-       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
-       "reps": 10
+       "move": "aplecare",
+       "name": "Rulare din picioare",
+       "cue": "Coboară vertebră cu vertebră, lasă capul greu.",
+       "reps": 6
       },
       {
        "move": "copil",
        "name": "Poziția copilului",
        "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 45
+       "seconds": 40
       }
      ]
     },
     "2": {
-     "title": "Umeri și piept",
+     "title": "Umeri deschiși",
      "rounds": 2,
      "exercises": [
       {
@@ -198,46 +242,34 @@
        "seconds": 60
       },
       {
-       "move": "echilibru",
-       "name": "Echilibru în patru puncte",
-       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "move": "inot",
+       "name": "Înotul",
+       "cue": "Lungește-te din vârful degetelor până la tălpi, privirea în jos.",
+       "reps": 16
+      },
+      {
+       "move": "tractiuni",
+       "name": "Tracțiuni culcat",
+       "cue": "Trage coatele spre coaste și strânge omoplații.",
        "reps": 12
       },
       {
-       "move": "lebada",
-       "name": "Lebăda",
-       "cue": "Crește din piept, umerii departe de urechi.",
-       "reps": 10
-      },
-      {
-       "move": "pisica",
-       "name": "Pisica și vaca",
-       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
-       "reps": 8
-      },
-      {
-       "move": "copil",
-       "name": "Poziția copilului",
-       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "move": "caine",
+       "name": "Câinele cu fața în jos",
+       "cue": "Împinge podeaua și trimite bazinul sus și în spate.",
        "seconds": 40
       }
      ]
     },
     "3": {
-     "title": "Bazin stabil",
+     "title": "Șolduri libere",
      "rounds": 2,
      "exercises": [
       {
-       "move": "pod",
-       "name": "Podul",
-       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
-       "reps": 14
-      },
-      {
-       "move": "gandac",
-       "name": "Gândacul",
-       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
-       "reps": 12
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 40
       },
       {
        "move": "cercuri",
@@ -246,6 +278,48 @@
        "reps": 12
       },
       {
+       "move": "fluture",
+       "name": "Fluturele",
+       "cue": "Tălpile lipite, genunchii coboară singuri spre podea.",
+       "seconds": 45
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 10
+      }
+     ]
+    },
+    "4": {
+     "title": "Spate puternic",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "echilibru",
+       "name": "Echilibru în patru puncte",
+       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "reps": 12
+      },
+      {
+       "move": "inot",
+       "name": "Înotul",
+       "cue": "Lungește-te din vârful degetelor până la tălpi, privirea în jos.",
+       "reps": 16
+      },
+      {
+       "move": "lebada",
+       "name": "Lebăda",
+       "cue": "Crește din piept, umerii departe de urechi.",
+       "reps": 8
+      },
+      {
+       "move": "antebrate",
+       "name": "Scândura pe antebrațe",
+       "cue": "Coatele sub umeri, abdomenul strâns, respiră.",
+       "seconds": 30
+      },
+      {
        "move": "copil",
        "name": "Poziția copilului",
        "cue": "Lasă greutatea pe călcâie și respiră în spate.",
@@ -253,27 +327,630 @@
       }
      ]
     },
-    "4": {
-     "title": "Sprijin din centru",
+    "5": {
+     "title": "Totul la un loc",
      "rounds": 2,
      "exercises": [
+      {
+       "move": "aplecare",
+       "name": "Rulare din picioare",
+       "cue": "Coboară vertebră cu vertebră, lasă capul greu.",
+       "reps": 6
+      },
       {
        "move": "pisica",
        "name": "Pisica și vaca",
        "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 10
+      },
+      {
+       "move": "caine",
+       "name": "Câinele cu fața în jos",
+       "cue": "Împinge podeaua și trimite bazinul sus și în spate.",
+       "seconds": 40
+      },
+      {
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 40
+      },
+      {
+       "move": "pliere",
+       "name": "Aplecare din șezut",
+       "cue": "Pornește din șold și lasă pieptul să meargă spre genunchi.",
+       "seconds": 40
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "grow-your-booty",
+   "name": "Grow your booty",
+   "summary": "Trei săptămâni pentru fesieri mai puternici și mai rotunzi.",
+   "level": "Mediu",
+   "photo": "forta",
+   "film": "grow-your-booty",
+   "weeks": 3,
+   "days": {
+    "1": {
+     "title": "Activare",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 15
+      },
+      {
+       "move": "lovituri",
+       "name": "Lovituri în spate",
+       "cue": "Împinge talpa spre tavan fără să arcuiești spatele.",
+       "reps": 15
+      },
+      {
+       "move": "abductii",
+       "name": "Ridicări culcat pe o parte",
+       "cue": "Ridică piciorul de sus lung și controlat, coboară lent.",
+       "reps": 15
+      },
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 12
+      }
+     ]
+    },
+    "2": {
+     "title": "Forță",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "indreptari",
+       "name": "Îndreptări",
+       "cue": "Trimite șoldurile în spate, spatele rămâne lung.",
+       "reps": 12
+      },
+      {
+       "move": "pod_picior",
+       "name": "Podul pe un picior",
+       "cue": "Împinge din călcâi, bazinul rămâne drept.",
+       "reps": 10
+      },
+      {
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 12
+      }
+     ]
+    },
+    "4": {
+     "title": "Rotunjire",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "lovituri",
+       "name": "Lovituri în spate",
+       "cue": "Împinge talpa spre tavan fără să arcuiești spatele.",
+       "reps": 20
+      },
+      {
+       "move": "fandare_laterala",
+       "name": "Fandări laterale",
+       "cue": "Un genunchi se îndoaie, celălalt picior rămâne lung.",
+       "reps": 12
+      },
+      {
+       "move": "ridicari_laterale",
+       "name": "Ridicări laterale",
+       "cue": "Ridică piciorul din șold, trunchiul rămâne drept.",
+       "reps": 15
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 20
+      }
+     ]
+    },
+    "6": {
+     "title": "Provocarea săptămânii",
+     "rounds": 4,
+     "exercises": [
+      {
+       "move": "pod_picior",
+       "name": "Podul pe un picior",
+       "cue": "Împinge din călcâi, bazinul rămâne drept.",
+       "reps": 12
+      },
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "indreptari",
+       "name": "Îndreptări",
+       "cue": "Trimite șoldurile în spate, spatele rămâne lung.",
+       "reps": 12
+      },
+      {
+       "move": "scaun",
+       "name": "Scaunul",
+       "cue": "Stai ca pe un scaun invizibil, greutatea în călcâie.",
+       "seconds": 30
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "summer-body",
+   "name": "Summer body",
+   "summary": "Tot corpul, în ritm vioi. Puls, forță și tonus pentru vară.",
+   "level": "Mediu",
+   "photo": "vara",
+   "film": "summer-body",
+   "weeks": 6,
+   "days": {
+    "1": {
+     "title": "Tot corpul",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "sarituri",
+       "name": "Sărituri cu depărtare",
+       "cue": "Aterizează moale, pe vârfuri.",
+       "seconds": 40
+      },
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "flotari",
+       "name": "Flotări",
+       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
        "reps": 8
+      },
+      {
+       "move": "alpinist",
+       "name": "Alpinistul",
+       "cue": "Genunchiul vine la piept, bazinul rămâne jos și stabil.",
+       "reps": 20
       },
       {
        "move": "scandura",
        "name": "Scândura",
        "cue": "Corp drept de la cap la călcâie, privirea în podea.",
-       "seconds": 25
+       "seconds": 30
+      }
+     ]
+    },
+    "2": {
+     "title": "Picioare și puls",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "genunchi_sus",
+       "name": "Genunchi la piept",
+       "cue": "Ritm vioi, spatele drept, genunchiul la nivelul șoldului.",
+       "seconds": 30
       },
       {
-       "move": "echilibru",
-       "name": "Echilibru în patru puncte",
-       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 16
+      },
+      {
+       "move": "sarituri",
+       "name": "Sărituri cu depărtare",
+       "cue": "Aterizează moale, pe vârfuri.",
+       "seconds": 30
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 15
+      }
+     ]
+    },
+    "4": {
+     "title": "Brațe și abdomen",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "flotari",
+       "name": "Flotări",
+       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
+       "reps": 10
+      },
+      {
+       "move": "bicicleta",
+       "name": "Bicicleta",
+       "cue": "Un genunchi vine la piept, celălalt picior se întinde lung.",
+       "reps": 20
+      },
+      {
+       "move": "triceps",
+       "name": "Flotări inverse",
+       "cue": "Coatele merg drept în spate, umerii departe de urechi.",
+       "reps": 10
+      },
+      {
+       "move": "alpinist",
+       "name": "Alpinistul",
+       "cue": "Genunchiul vine la piept, bazinul rămâne jos și stabil.",
+       "reps": 20
+      }
+     ]
+    },
+    "5": {
+     "title": "Arde tot",
+     "rounds": 4,
+     "exercises": [
+      {
+       "move": "sarituri",
+       "name": "Sărituri cu depărtare",
+       "cue": "Aterizează moale, pe vârfuri.",
+       "seconds": 40
+      },
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "genunchi_sus",
+       "name": "Genunchi la piept",
+       "cue": "Ritm vioi, spatele drept, genunchiul la nivelul șoldului.",
+       "seconds": 30
+      },
+      {
+       "move": "antebrate",
+       "name": "Scândura pe antebrațe",
+       "cue": "Coatele sub umeri, abdomenul strâns, respiră.",
+       "seconds": 30
+      }
+     ]
+    },
+    "6": {
+     "title": "Lung și ușor",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "caine",
+       "name": "Câinele cu fața în jos",
+       "cue": "Împinge podeaua și trimite bazinul sus și în spate.",
+       "seconds": 40
+      },
+      {
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 40
+      },
+      {
+       "move": "inot",
+       "name": "Înotul",
+       "cue": "Lungește-te din vârful degetelor până la tălpi, privirea în jos.",
+       "reps": 16
+      },
+      {
+       "move": "pliere",
+       "name": "Aplecare din șezut",
+       "cue": "Pornește din șold și lasă pieptul să meargă spre genunchi.",
+       "seconds": 40
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "sexy-legs",
+   "name": "Sexy legs",
+   "summary": "Picioare lungi și tonifiate, cu mișcări de pilates și forță.",
+   "level": "Toate nivelurile",
+   "photo": "picioare",
+   "film": "sexy-legs",
+   "weeks": 4,
+   "days": {
+    "1": {
+     "title": "Coapse",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 16
+      },
+      {
+       "move": "scaun",
+       "name": "Scaunul",
+       "cue": "Stai ca pe un scaun invizibil, greutatea în călcâie.",
+       "seconds": 30
+      },
+      {
+       "move": "cercuri",
+       "name": "Cercuri cu piciorul",
+       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
        "reps": 12
+      }
+     ]
+    },
+    "3": {
+     "title": "Interior și exterior",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "fandare_laterala",
+       "name": "Fandări laterale",
+       "cue": "Un genunchi se îndoaie, celălalt picior rămâne lung.",
+       "reps": 14
+      },
+      {
+       "move": "abductii",
+       "name": "Ridicări culcat pe o parte",
+       "cue": "Ridică piciorul de sus lung și controlat, coboară lent.",
+       "reps": 16
+      },
+      {
+       "move": "ridicari_laterale",
+       "name": "Ridicări laterale",
+       "cue": "Ridică piciorul din șold, trunchiul rămâne drept.",
+       "reps": 16
+      },
+      {
+       "move": "foarfeca",
+       "name": "Foarfeca",
+       "cue": "Picioare lungi, schimbă-le fără grabă. Lombarul rămâne lipit de saltea.",
+       "reps": 20
+      }
+     ]
+    },
+    "5": {
+     "title": "Linie lungă",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "indreptari",
+       "name": "Îndreptări",
+       "cue": "Trimite șoldurile în spate, spatele rămâne lung.",
+       "reps": 12
+      },
+      {
+       "move": "pod_picior",
+       "name": "Podul pe un picior",
+       "cue": "Împinge din călcâi, bazinul rămâne drept.",
+       "reps": 10
+      },
+      {
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 16
+      },
+      {
+       "move": "cercuri",
+       "name": "Cercuri cu piciorul",
+       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
+       "reps": 14
+      }
+     ]
+    },
+    "7": {
+     "title": "Tonus și întindere",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "scaun",
+       "name": "Scaunul",
+       "cue": "Stai ca pe un scaun invizibil, greutatea în călcâie.",
+       "seconds": 30
+      },
+      {
+       "move": "abductii",
+       "name": "Ridicări culcat pe o parte",
+       "cue": "Ridică piciorul de sus lung și controlat, coboară lent.",
+       "reps": 16
+      },
+      {
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 40
+      },
+      {
+       "move": "ischio",
+       "name": "Picior întins, culcat",
+       "cue": "Adu piciorul spre tine fără să îndoi genunchiul.",
+       "seconds": 40
+      },
+      {
+       "move": "pliere",
+       "name": "Aplecare din șezut",
+       "cue": "Pornește din șold și lasă pieptul să meargă spre genunchi.",
+       "seconds": 40
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "splits-30",
+   "name": "Splits in 30 days",
+   "summary": "Puțin în fiecare zi, fără durere. Încălzește-te înainte și nu forța.",
+   "level": "Toate nivelurile",
+   "photo": "spagat",
+   "film": "splits-30",
+   "weeks": 5,
+   "sessions": 30,
+   "days": {
+    "1": {
+     "title": "Șolduri",
+     "rounds": 1,
+     "exercises": [
+      {
+       "move": "sarituri",
+       "name": "Sărituri cu depărtare",
+       "cue": "Aterizează moale, pe vârfuri.",
+       "seconds": 40
+      },
+      {
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 60
+      },
+      {
+       "move": "jumatate_spagat",
+       "name": "Jumătate de șpagat",
+       "cue": "Bazinul rămâne deasupra genunchiului, spatele lung peste picior.",
+       "seconds": 60
+      },
+      {
+       "move": "fluture",
+       "name": "Fluturele",
+       "cue": "Tălpile lipite, genunchii coboară singuri spre podea.",
+       "seconds": 60
+      },
+      {
+       "move": "spagat",
+       "name": "Șpagat",
+       "cue": "Coboară doar cât poți respira liniștit. Folosește perne sub bazin.",
+       "seconds": 45
+      }
+     ]
+    },
+    "2": {
+     "title": "Spatele coapsei",
+     "rounds": 1,
+     "exercises": [
+      {
+       "move": "aplecare",
+       "name": "Rulare din picioare",
+       "cue": "Coboară vertebră cu vertebră, lasă capul greu.",
+       "reps": 8
+      },
+      {
+       "move": "ischio",
+       "name": "Picior întins, culcat",
+       "cue": "Adu piciorul spre tine fără să îndoi genunchiul.",
+       "seconds": 60
+      },
+      {
+       "move": "pliere",
+       "name": "Aplecare din șezut",
+       "cue": "Pornește din șold și lasă pieptul să meargă spre genunchi.",
+       "seconds": 60
+      },
+      {
+       "move": "caine",
+       "name": "Câinele cu fața în jos",
+       "cue": "Împinge podeaua și trimite bazinul sus și în spate.",
+       "seconds": 45
+      },
+      {
+       "move": "jumatate_spagat",
+       "name": "Jumătate de șpagat",
+       "cue": "Bazinul rămâne deasupra genunchiului, spatele lung peste picior.",
+       "seconds": 60
+      }
+     ]
+    },
+    "3": {
+     "title": "Interiorul coapsei",
+     "rounds": 1,
+     "exercises": [
+      {
+       "move": "fandare_laterala",
+       "name": "Fandări laterale",
+       "cue": "Un genunchi se îndoaie, celălalt picior rămâne lung.",
+       "reps": 12
+      },
+      {
+       "move": "fluture",
+       "name": "Fluturele",
+       "cue": "Tălpile lipite, genunchii coboară singuri spre podea.",
+       "seconds": 60
+      },
+      {
+       "move": "intindere_laterala",
+       "name": "Întindere laterală",
+       "cue": "Picioarele larg deschise, întinde-te lung peste unul din ele.",
+       "seconds": 60
+      },
+      {
+       "move": "fluture",
+       "name": "Fluturele",
+       "cue": "Tălpile lipite, genunchii coboară singuri spre podea.",
+       "seconds": 45
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 45
+      }
+     ]
+    },
+    "4": {
+     "title": "Șpagat asistat",
+     "rounds": 1,
+     "exercises": [
+      {
+       "move": "genunchi_sus",
+       "name": "Genunchi la piept",
+       "cue": "Ritm vioi, spatele drept, genunchiul la nivelul șoldului.",
+       "seconds": 30
+      },
+      {
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 60
+      },
+      {
+       "move": "jumatate_spagat",
+       "name": "Jumătate de șpagat",
+       "cue": "Bazinul rămâne deasupra genunchiului, spatele lung peste picior.",
+       "seconds": 60
+      },
+      {
+       "move": "spagat",
+       "name": "Șpagat",
+       "cue": "Coboară doar cât poți respira liniștit. Folosește perne sub bazin.",
+       "seconds": 60
       },
       {
        "move": "copil",
@@ -284,8 +961,74 @@
      ]
     },
     "5": {
-     "title": "Eliberează tensiunea",
-     "rounds": 2,
+     "title": "Lungime",
+     "rounds": 1,
+     "exercises": [
+      {
+       "move": "caine",
+       "name": "Câinele cu fața în jos",
+       "cue": "Împinge podeaua și trimite bazinul sus și în spate.",
+       "seconds": 45
+      },
+      {
+       "move": "ischio",
+       "name": "Picior întins, culcat",
+       "cue": "Adu piciorul spre tine fără să îndoi genunchiul.",
+       "seconds": 60
+      },
+      {
+       "move": "pliere",
+       "name": "Aplecare din șezut",
+       "cue": "Pornește din șold și lasă pieptul să meargă spre genunchi.",
+       "seconds": 60
+      },
+      {
+       "move": "intindere_laterala",
+       "name": "Întindere laterală",
+       "cue": "Picioarele larg deschise, întinde-te lung peste unul din ele.",
+       "seconds": 60
+      }
+     ]
+    },
+    "6": {
+     "title": "Șpagat complet",
+     "rounds": 1,
+     "exercises": [
+      {
+       "move": "sarituri",
+       "name": "Sărituri cu depărtare",
+       "cue": "Aterizează moale, pe vârfuri.",
+       "seconds": 40
+      },
+      {
+       "move": "fandare_joasa",
+       "name": "Fandare joasă",
+       "cue": "Lasă bazinul să coboare în față, cu fiecare expirație.",
+       "seconds": 60
+      },
+      {
+       "move": "jumatate_spagat",
+       "name": "Jumătate de șpagat",
+       "cue": "Bazinul rămâne deasupra genunchiului, spatele lung peste picior.",
+       "seconds": 60
+      },
+      {
+       "move": "ischio",
+       "name": "Picior întins, culcat",
+       "cue": "Adu piciorul spre tine fără să îndoi genunchiul.",
+       "seconds": 60
+      },
+      {
+       "move": "spagat",
+       "name": "Șpagat",
+       "cue": "Coboară doar cât poți respira liniștit. Folosește perne sub bazin.",
+       "seconds": 60
+      }
+     ]
+    },
+    "7": {
+     "title": "Zi blândă",
+     "rounds": 1,
      "exercises": [
       {
        "move": "respiratie",
@@ -300,16 +1043,10 @@
        "reps": 10
       },
       {
-       "move": "rulare",
-       "name": "Rulare în față",
-       "cue": "Desprinde spatele de saltea puțin câte puțin.",
-       "reps": 8
-      },
-      {
-       "move": "pod",
-       "name": "Podul",
-       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
-       "reps": 10
+       "move": "fluture",
+       "name": "Fluturele",
+       "cue": "Tălpile lipite, genunchii coboară singuri spre podea.",
+       "seconds": 60
       },
       {
        "move": "copil",
@@ -322,71 +1059,18 @@
    }
   },
   {
-   "id": "forta-acasa",
-   "name": "Forță acasă",
-   "summary": "Pilates și fitness împreună, pentru un corp mai puternic.",
-   "level": "Mediu",
-   "photo": "forta",
-   "weeks": 6,
+   "id": "upper-body-strength",
+   "name": "Upper body strength",
+   "summary": "Brațe, umeri și spate mai puternice, doar cu greutatea corpului.",
+   "level": "Avansați",
+   "photo": "umeri",
+   "film": "upper-body-strength",
+   "weeks": 4,
    "days": {
-    "2": {
-     "title": "Picioare și fesieri",
+    "1": {
+     "title": "Împins",
      "rounds": 3,
      "exercises": [
-      {
-       "move": "genuflexiuni",
-       "name": "Genuflexiuni",
-       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
-       "reps": 15
-      },
-      {
-       "move": "fandari",
-       "name": "Fandări",
-       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
-       "reps": 16
-      },
-      {
-       "move": "pod",
-       "name": "Podul",
-       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
-       "reps": 16
-      },
-      {
-       "move": "genuflexiuni",
-       "name": "Genuflexiuni",
-       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
-       "reps": 15
-      },
-      {
-       "move": "fandari",
-       "name": "Fandări",
-       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
-       "reps": 16
-      },
-      {
-       "move": "cercuri",
-       "name": "Cercuri cu piciorul",
-       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
-       "reps": 16
-      },
-      {
-       "move": "copil",
-       "name": "Poziția copilului",
-       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 40
-      }
-     ]
-    },
-    "4": {
-     "title": "Brațe și abdomen",
-     "rounds": 3,
-     "exercises": [
-      {
-       "move": "scandura",
-       "name": "Scândura",
-       "cue": "Corp drept de la cap la călcâie, privirea în podea.",
-       "seconds": 35
-      },
       {
        "move": "flotari",
        "name": "Flotări",
@@ -394,88 +1078,118 @@
        "reps": 10
       },
       {
-       "move": "suta",
-       "name": "Suta",
-       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
-       "seconds": 50
+       "move": "triceps",
+       "name": "Flotări inverse",
+       "cue": "Coatele merg drept în spate, umerii departe de urechi.",
+       "reps": 12
       },
       {
-       "move": "gandac",
-       "name": "Gândacul",
-       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
-       "reps": 16
-      },
-      {
-       "move": "flotari",
-       "name": "Flotări",
-       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
-       "reps": 10
-      },
-      {
-       "move": "teaser",
-       "name": "Litera V",
-       "cue": "Ridică trunchiul și picioarele odată, apoi coboară lent.",
+       "move": "pike",
+       "name": "Flotări pentru umeri",
+       "cue": "Bazinul sus, creștetul coboară spre podea.",
        "reps": 8
       },
       {
-       "move": "copil",
-       "name": "Poziția copilului",
-       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 40
-      }
-     ]
-    },
-    "6": {
-     "title": "Circuit complet",
-     "rounds": 3,
-     "exercises": [
-      {
-       "move": "genuflexiuni",
-       "name": "Genuflexiuni",
-       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
-       "reps": 15
-      },
-      {
-       "move": "flotari",
-       "name": "Flotări",
-       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
-       "reps": 10
-      },
-      {
-       "move": "fandari",
-       "name": "Fandări",
-       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
-       "reps": 16
-      },
-      {
        "move": "scandura",
        "name": "Scândura",
        "cue": "Corp drept de la cap la călcâie, privirea în podea.",
        "seconds": 40
+      }
+     ]
+    },
+    "3": {
+     "title": "Spate",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "tractiuni",
+       "name": "Tracțiuni culcat",
+       "cue": "Trage coatele spre coaste și strânge omoplații.",
+       "reps": 15
+      },
+      {
+       "move": "inot",
+       "name": "Înotul",
+       "cue": "Lungește-te din vârful degetelor până la tălpi, privirea în jos.",
+       "reps": 20
       },
       {
        "move": "echilibru",
        "name": "Echilibru în patru puncte",
        "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
-       "reps": 14
+       "reps": 12
       },
       {
-       "move": "teaser",
-       "name": "Litera V",
-       "cue": "Ridică trunchiul și picioarele odată, apoi coboară lent.",
+       "move": "lebada",
+       "name": "Lebăda",
+       "cue": "Crește din piept, umerii departe de urechi.",
+       "reps": 10
+      }
+     ]
+    },
+    "5": {
+     "title": "Umeri",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "pike",
+       "name": "Flotări pentru umeri",
+       "cue": "Bazinul sus, creștetul coboară spre podea.",
        "reps": 8
       },
       {
-       "move": "suta",
-       "name": "Suta",
-       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
-       "seconds": 50
+       "move": "atingeri",
+       "name": "Atingeri de umăr",
+       "cue": "Atinge umărul opus fără să legeni bazinul.",
+       "reps": 16
+      },
+      {
+       "move": "caine",
+       "name": "Câinele cu fața în jos",
+       "cue": "Împinge podeaua și trimite bazinul sus și în spate.",
+       "seconds": 30
+      },
+      {
+       "move": "antebrate",
+       "name": "Scândura pe antebrațe",
+       "cue": "Coatele sub umeri, abdomenul strâns, respiră.",
+       "seconds": 40
+      }
+     ]
+    },
+    "6": {
+     "title": "Totul la un loc",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "flotari",
+       "name": "Flotări",
+       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
+       "reps": 12
+      },
+      {
+       "move": "tractiuni",
+       "name": "Tracțiuni culcat",
+       "cue": "Trage coatele spre coaste și strânge omoplații.",
+       "reps": 15
+      },
+      {
+       "move": "triceps",
+       "name": "Flotări inverse",
+       "cue": "Coatele merg drept în spate, umerii departe de urechi.",
+       "reps": 12
+      },
+      {
+       "move": "atingeri",
+       "name": "Atingeri de umăr",
+       "cue": "Atinge umărul opus fără să legeni bazinul.",
+       "reps": 16
       },
       {
        "move": "copil",
        "name": "Poziția copilului",
        "cue": "Lasă greutatea pe călcâie și respiră în spate.",
-       "seconds": 45
+       "seconds": 30
       }
      ]
     }

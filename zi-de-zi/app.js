@@ -1,8 +1,8 @@
 // Zi de zi — screens and interactions. The rules live in logic.js, the figure in figure.js.
 import {
-  STORAGE_KEY, REST_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES, PHOTOS,
-  toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, totalSessions,
-  workoutMinutes, workoutSteps, normalizeProgram, validateProgram, isSafeLink, mergePrograms, createState, deserializeState,
+  STORAGE_KEY, READY_SECONDS, REST_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES, PHOTOS, FILMS,
+  toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, totalSessions, programLength,
+  workoutMinutes, workoutSteps, exerciseSeconds, repetitionAt, sideChangeAt, normalizeProgram, validateProgram, isSafeLink, musicLink, mergePrograms, createState, deserializeState,
   startProgram, sessionsDone, settle, describeWeek, nextTraining, completeWorkout, setFeeling, completeBreathing,
   weeklyMinutes, recentDays, reminderFor, buildCalendar, shoppingList, buildDemoState,
 } from "./logic.js";
@@ -61,6 +61,9 @@ const ICONS = {
   check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   play: '<path d="M8 5.500v13l10.500-6.500L8 5.500Z"/>',
   again: '<path d="M8 5 4 9l4 4M4 9h10.5a5 5 0 0 1 0 10H8"/>',
+  music: '<path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/>',
+  sound: '<path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path d="M15.500 9.500a3.500 3.500 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/>',
+  mute: '<path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500H4Z"/><path d="m16 9.500 5 5M21 9.500l-5 5"/>',
   flag: '<path d="M6 21V4M6 5h11l-2.500 3.500L17 12H6"/>',
   up: '<path d="m6 14.500 6-6 6 6"/>',
 };
@@ -168,8 +171,45 @@ function todayView() {
 
 const roundsLabel = (workout) => (workout.rounds > 1 ? `, ${workout.rounds} ture` : "");
 const amount = (e) => (e.seconds ? `${e.seconds} s` : `${e.reps} repetări`);
-const exerciseList = (workout) => `<ul class="exercises">${workout.exercises.map((e) =>
-  `<li>${MOVES[e.move] ? figureSvg(e.move) : '<span class="exercises__blank"></span>'}<span>${h(e.name)}</span><span class="exercises__amount">${amount(e)}</span></li>`).join("")}</ul>`;
+/** Each row opens its demonstration. `date` is set when the list itself is in a sheet, so there is a way back. */
+const exerciseList = (program, day, date = "") => `<ul class="exercises">${program.days[day].exercises.map((e, i) =>
+  `<li><button type="button" data-action="show-exercise" data-program="${h(program.id)}" data-day="${day}" data-index="${i}" data-date="${date}">${MOVES[e.move] ? figureSvg(e.move) : '<span class="exercises__blank"></span>'}<span>${h(e.name)}</span><span class="exercises__amount">${amount(e)}</span>${icon("play")}</button></li>`).join("")}</ul>`;
+
+const videoLink = (link) => `<a class="text-link" href="${h(link)}" target="_blank" rel="noopener noreferrer">Vezi video</a>`;
+
+function openExercise({ program, day, index, date }) {
+  const e = programById(program)?.days[day]?.exercises[index];
+  if (!e) return;
+  openSheet(`${MOVES[e.move] ? `<div class="demo">${figureSvg(e.move)}</div>` : ""}<p class="sheet__kicker">${amount(e)}</p><h2>${h(e.name)}</h2><p>${h(e.cue)}</p>
+    ${e.video && isSafeLink(e.video) ? videoLink(e.video) : ""}
+    ${date ? button("Înapoi la listă", "preview", { data: `data-date="${date}"` }) : button("Închide", "close-sheet")}`);
+}
+
+/** The trainer's own video wins over the film that comes with the program. */
+function programVideo(program) {
+  if (program.video && isSafeLink(program.video)) {
+    const isFile = /\.(mp4|m4v|mov|webm)$/i.test(new URL(program.video).pathname);
+    return { src: program.video, isFile };
+  }
+  return FILMS.includes(program.film) ? { src: `videos/${program.film}.mp4`, poster: `videos/${program.film}.webp`, isFile: true } : null;
+}
+
+function videoButton(program) {
+  const video = programVideo(program);
+  if (!video) return "";
+  const label = `${icon("play")}Vezi videoul`;
+  return video.isFile ? `<button type="button" class="hero__video" data-action="play-film" data-id="${h(program.id)}">${label}</button>`
+    : `<a class="hero__video" href="${h(video.src)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+}
+
+function openFilm(id) {
+  const program = programById(id);
+  const { src, poster } = programVideo(program);
+  openSheet(`<video class="film" src="${h(src)}" ${poster ? `poster="${poster}"` : ""} controls playsinline autoplay muted aria-label="Video: ${h(program.name)}"></video>
+    <p class="film__error" role="alert" hidden>Videoul nu s-a încărcat. Verifică internetul și încearcă din nou.</p>${button("Închide", "close-sheet", { kind: "button--quiet", data: "autofocus" })}`);
+  const video = sheet.querySelector("video");
+  video.addEventListener("error", () => { video.hidden = true; video.nextElementSibling.hidden = false; });
+}
 
 function openPreview(date) {
   const program = activeProgram();
@@ -177,8 +217,8 @@ function openPreview(date) {
   if (!day?.workout) return;
   const canStart = ["today", "missed", "saved"].includes(day.status);
   openSheet(`<p class="sheet__kicker">${capital(WEEKDAYS[day.weekday - 1])}, ${minutesLabel(workoutMinutes(day.workout))}${roundsLabel(day.workout)}</p><h2>${h(day.workout.title)}</h2>
-    ${exerciseList(day.workout)}
-    ${canStart ? button(day.status === "today" ? "Începe" : "Recuperează acum", "start-workout", { data: `data-date="${date}"` }) : ""}
+    ${exerciseList(program, day.weekday, date)}
+    ${canStart ? button(day.status === "today" ? "Începe" : "Recuperează acum", "start-workout", { data: `data-date="${date}" autofocus` }) : ""}
     ${button("Închide", "close-sheet", { kind: "button--quiet" })}`);
 }
 
@@ -188,9 +228,9 @@ function programCards() {
   return `<ul class="programs">${programs().map((p) => {
     const longest = Math.max(...trainingWeekdays(p).map((d) => workoutMinutes(p.days[d])));
     const isActive = state.active?.programId === p.id && !state.active.finishedOn;
-    return `<li><a class="hero hero--card" href="#program/${encodeURIComponent(p.id)}">${photo(photoOf(p))}
+    return `<li><a class="hero hero--card ${p.name.length > 24 ? "hero--long" : ""}" href="#program/${encodeURIComponent(p.id)}">${photo(photoOf(p))}${programVideo(p) ? `<span class="tag tag--video">${icon("play")}Video</span>` : ""}
       <span class="hero__text">${isActive ? '<em class="tag">Programul tău</em>' : ""}<strong>${h(p.name)}</strong>
-      <span>${daysLabel(p)}. Până la ${minutesLabel(longest)}.</span></span></a></li>`;
+      <span>${programLength(p)}. Până la ${minutesLabel(longest)} pe zi.</span></span></a></li>`;
   }).join("")}</ul>`;
 }
 
@@ -203,11 +243,11 @@ function programView(id) {
   const p = programById(id);
   if (!p) return `${topbar("Program", "programe")}<p>Programul nu mai există. Alege altul din listă.</p>`;
   const isActive = state.active?.programId === id && !state.active.finishedOn;
-  return `<section class="hero hero--program">${photo(photoOf(p))}<a class="icon-button" href="#programe" aria-label="Înapoi">${icon("back")}</a>
+  return `<section class="hero hero--program">${photo(photoOf(p))}<a class="icon-button" href="#programe" aria-label="Înapoi">${icon("back")}</a>${videoButton(p)}
       <div class="hero__text"><h1>${h(p.name)}</h1><p>${h(p.summary)}</p></div></section>
-    <dl class="facts"><div><dt>Nivel</dt><dd>${h(p.level)}</dd></div><div><dt>Durată</dt><dd>${countLabel(p.weeks, "săptămână", "săptămâni")}</dd></div>
+    <dl class="facts"><div><dt>Nivel</dt><dd>${h(p.level)}</dd></div><div><dt>Durată</dt><dd>${programLength(p)}</dd></div>
       <div><dt>Pe săptămână</dt><dd>${countLabel(trainingWeekdays(p).length, "zi", "zile")}</dd></div></dl>
-    <div class="folds">${trainingWeekdays(p).map((d) => `<details class="fold"><summary><span>${capital(WEEKDAYS[d - 1])}</span><strong>${h(p.days[d].title)}</strong><span>${workoutMinutes(p.days[d])} min</span></summary>${exerciseList(p.days[d])}</details>`).join("")}</div>
+    <div class="folds">${trainingWeekdays(p).map((d) => `<details class="fold"><summary><span>${capital(WEEKDAYS[d - 1])}</span><strong>${h(p.days[d].title)}</strong><span>${workoutMinutes(p.days[d])} min</span></summary>${exerciseList(p, d)}</details>`).join("")}</div>
     <p class="hint">Oprește-te dacă te doare ceva. Dacă ai o problemă de sănătate, întreabă întâi medicul.</p>
     <div class="sticky-action">${isActive ? '<a class="button" href="#azi">Continuă programul</a>' : button("Începe programul", "choose-program", { data: `data-id="${h(id)}"` })}</div>`;
 }
@@ -292,30 +332,54 @@ function showNotice() {
 
 // ---------- workout player ----------
 
+// Runs by itself from start to finish: get ready, exercise, rest, next exercise. Nobody has to touch the phone.
 let ticker;
 let wakeLock;
 let audio;
 
-function tone(frequency = 660) {
+/** Phones allow sound only if it is first asked for inside a tap. */
+function wakeSound() {
   try {
+    // "ambient" lets the beeps play over Spotify instead of stopping it.
+    if (navigator.audioSession) navigator.audioSession.type = "ambient";
     audio ??= new AudioContext();
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-    osc.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.12, audio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.5);
-    osc.connect(gain).connect(audio.destination);
-    osc.start();
-    osc.stop(audio.currentTime + 0.5);
+    if (audio.state !== "running") audio.resume().catch(() => {});
   } catch { /* sound is a bonus */ }
-  navigator.vibrate?.(120);
 }
+
+function tone(frequency, { length = 0.14, delay = 0 } = {}) {
+  if (!state.sound) return;
+  wakeSound();
+  if (!audio) return;
+  const start = audio.currentTime + delay;
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+  osc.frequency.value = frequency;
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(0.5, start + 0.01);
+  gain.gain.setValueAtTime(0.5, start + length);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + length + 0.08);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(start);
+  osc.stop(start + length + 0.1);
+}
+
+const SOUNDS = {
+  near: () => tone(740),
+  go: () => { tone(1175, { length: 0.5 }); navigator.vibrate?.(200); },
+  rest: () => { tone(494, { length: 0.5 }); navigator.vibrate?.(120); },
+  sides: () => { tone(880); tone(880, { delay: 0.25 }); navigator.vibrate?.([80, 80, 80]); },
+  finish: () => { tone(784, { length: 0.16 }); tone(988, { length: 0.16, delay: 0.2 }); tone(1319, { length: 0.6, delay: 0.4 }); navigator.vibrate?.(300); },
+};
+
+const keepAwake = () => navigator.wakeLock?.request("screen").then((lock) => { wakeLock = lock; }).catch(() => {});
 
 function startPlayer(player) {
   sheet.close();
-  ui.player = { index: 0, phase: "work", paused: false, startedAt: Date.now(), startedOn: today(), ...player };
-  navigator.wakeLock?.request("screen").then((lock) => { wakeLock = lock; }).catch(() => {});
-  beginPhase("work");
+  wakeSound();
+  ui.player = { index: 0, paused: false, startedAt: Date.now(), startedOn: today(), ...player };
+  keepAwake();
+  beginPhase("ready");
   go("antrenament");
 }
 
@@ -327,39 +391,69 @@ function startWorkout(date) {
 
 function beginPhase(phase) {
   const player = ui.player;
-  const exercise = player.exercises[player.index];
   player.phase = phase;
   player.paused = false;
-  player.total = phase === "rest" ? REST_SECONDS : exercise.seconds ?? 0;
-  player.endAt = player.total ? Date.now() + player.total * 1000 : null;
+  player.total = { ready: READY_SECONDS, rest: REST_SECONDS }[phase] ?? exerciseSeconds(player.exercises[player.index]);
+  player.endAt = Date.now() + player.total * 1000;
+  player.beeped = 4; // the last three seconds are counted out loud
+  player.switched = false;
   clearInterval(ticker);
-  if (player.endAt) ticker = setInterval(tick, 200);
+  ticker = setInterval(tick, 100);
 }
 
+/** The exercise on screen: the current one, or the one coming up. */
+const shownExercise = () => ui.player.exercises[ui.player.index + (ui.player.phase === "rest" ? 1 : 0)];
 const secondsLeft = () => (ui.player.paused ? ui.player.left : Math.max(0, (ui.player.endAt - Date.now()) / 1000));
+const secondsIn = () => ui.player.total - secondsLeft();
 const timeLabel = (s) => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, "0")}`;
 
+function paceLabel() {
+  const { phase, switched } = ui.player;
+  const exercise = shownExercise();
+  if (phase === "ready" && state.sound) return "Scoate telefonul de pe silențios";
+  if (phase !== "work") return "";
+  return [exercise.reps && `${repetitionAt(exercise, secondsIn())} din ${countLabel(exercise.reps, "repetare", "repetări")}`, switched && "cealaltă parte"].filter(Boolean).join(", ");
+}
+
 function tick() {
-  if (!ui.player) return clearInterval(ticker);
-  if (ui.player.paused) return;
+  const { player } = ui;
+  if (!player) return clearInterval(ticker);
+  if (player.paused) return;
   const left = secondsLeft();
-  const label = view.querySelector("[data-time]");
-  if (label) label.textContent = timeLabel(left);
-  view.querySelector("[data-ring]")?.style.setProperty("--done", String(1 - left / ui.player.total));
-  if (left <= 0) {
-    tone(ui.player.phase === "rest" ? 880 : 660);
-    advance();
+  const second = Math.ceil(left);
+  if (second > 0 && second < player.beeped) {
+    player.beeped = second;
+    SOUNDS.near();
   }
+  const change = player.phase === "work" ? sideChangeAt(shownExercise()) : null;
+  if (change && !player.switched && secondsIn() >= change) {
+    player.switched = true;
+    SOUNDS.sides();
+    view.querySelector(".player__stage")?.classList.add("is-flipped");
+  }
+  const time = view.querySelector("[data-time]");
+  if (time) {
+    time.textContent = timeLabel(left);
+    time.classList.toggle("is-near", second <= 3);
+    view.querySelector("[data-pace]").textContent = paceLabel();
+    view.querySelector("[data-ring]").style.setProperty("--done", String(1 - left / player.total));
+  }
+  if (left <= 0) advance();
 }
 
 function advance() {
   const player = ui.player;
   if (!player) return; // a second fast tap after the last exercise
-  const isLast = player.index === player.exercises.length - 1;
-  if (player.phase === "work" && isLast) return finishPlayer();
-  if (player.phase === "work") beginPhase("rest");
-  else {
-    player.index += 1;
+  if (player.phase === "work") {
+    if (player.index === player.exercises.length - 1) {
+      SOUNDS.finish();
+      return finishPlayer();
+    }
+    SOUNDS.rest();
+    beginPhase("rest");
+  } else {
+    if (player.phase === "rest") player.index += 1;
+    SOUNDS.go();
     beginPhase("work");
   }
   render();
@@ -392,28 +486,29 @@ function finishPlayer() {
 }
 
 function playerView() {
-  const player = ui.player;
-  const isRest = player.phase === "rest";
-  const exercise = player.exercises[player.index + (isRest ? 1 : 0)];
-  const total = player.exercises.length;
-  const timed = isRest || exercise.seconds;
-  const doneSteps = player.index + (isRest ? 1 : 0);
-  return `<section class="player ${isRest ? "player--rest" : ""}">
-    <div class="player__stage">
+  const { player } = ui;
+  const { phase, index, exercises, paused, switched } = player;
+  const exercise = shownExercise();
+  const total = exercises.length;
+  const doneSteps = index + (phase === "rest" ? 1 : 0);
+  const title = { ready: "Pregătește-te. Începem cu", rest: "Pauză. Urmează" }[phase] ?? `Exercițiul ${index + 1} din ${total}`;
+  const skip = { ready: "Începe acum", rest: "Sari peste pauză" }[phase] ?? "Sari peste";
+  const music = player.kind === "workout" && `href="${h(musicLink(activeProgram()))}" target="_blank" rel="noopener noreferrer"`;
+  return `<section class="player ${phase === "work" ? "" : "player--rest"}">
+    <div class="player__stage ${switched ? "is-flipped" : ""}">
       <header><button type="button" class="icon-button" data-action="leave-workout" aria-label="Oprește antrenamentul">${icon("close")}</button>
-        <div class="segments" role="img" aria-label="Exercițiul ${player.index + 1} din ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < doneSteps ? "is-on" : ""}"></i>`).join("")}</div></header>
+        <div class="segments" role="img" aria-label="Exercițiul ${index + 1} din ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < doneSteps ? "is-on" : ""}"></i>`).join("")}</div>
+        ${music ? `<a class="icon-button" ${music} aria-label="Muzică în Spotify">${icon("music")}</a>` : ""}
+        <button type="button" class="icon-button" data-action="toggle-sound" aria-pressed="${state.sound}" aria-label="Sunet">${icon(state.sound ? "sound" : "mute")}</button></header>
       ${figureSvg(exercise.move) || `<p class="player__nofigure">${h(exercise.name)}</p>`}</div>
     <div class="player__body">
-      <p>${isRest ? "Pauză. Urmează" : `Exercițiul ${player.index + 1} din ${total}`}</p>
+      <p>${title}</p>
       <h1>${h(exercise.name)}</h1>
-      <p class="player__cue">${h(exercise.cue)}</p>
-      ${exercise.video && isSafeLink(exercise.video) ? `<a class="text-link" href="${h(exercise.video)}" target="_blank" rel="noopener noreferrer">Vezi video</a>` : ""}
-      <div class="player__count">${timed
-        ? `<p class="number number--huge" data-time>${timeLabel(secondsLeft())}</p><div class="scale" data-ring style="--done:${1 - secondsLeft() / player.total}"></div>`
-        : `<p class="number number--huge">${exercise.reps}</p><p class="unit">repetări</p>`}</div>
-      <div class="player__actions">${isRest ? button("Sari peste pauză", "next-step")
-        : exercise.seconds ? `${button("Mai departe", "next-step", { kind: "button--grey" })}${button(player.paused ? "Continuă" : "Pauză", "toggle-pause")}`
-        : button("Am terminat", "next-step", { iconName: "check" })}</div></div>
+      ${phase === "ready" && music ? `<a class="text-link" ${music}>Pornește muzica în Spotify</a>` : `<p class="player__cue">${h(exercise.cue)}</p>`}
+      ${exercise.video && isSafeLink(exercise.video) ? videoLink(exercise.video) : ""}
+      <div class="player__count"><p class="number number--huge" data-time>${timeLabel(secondsLeft())}</p>
+        <p class="unit" data-pace>${paceLabel()}</p><div class="scale" data-ring style="--done:${1 - secondsLeft() / player.total}"></div></div>
+      <div class="player__actions">${button(skip, "next-step", { kind: "button--grey" })}${button(paused ? "Continuă" : "Pauză", "toggle-pause")}</div></div>
   </section>`;
 }
 
@@ -514,6 +609,7 @@ function settingsView() {
     <section class="rows">
       <button type="button" data-action="open-reminder"><span>Ora de antrenament</span><b>${h(state.reminderTime)}</b></button>
       <button type="button" role="switch" aria-checked="${state.notifications}" data-action="toggle-notifications"><span>Notificări când aplicația e deschisă</span><i class="switch"></i></button>
+      <button type="button" role="switch" aria-checked="${state.sound}" data-action="toggle-sound"><span>Sunet la antrenament</span><i class="switch"></i></button>
       <a href="#studio"><span>Zona antrenorului</span></a></section>
     <p class="hint">Alertele din calendar vin și când aplicația e închisă. Notificările directe au nevoie de aplicația deschisă în fundal.</p>
     ${button("Șterge tot și ia-o de la capăt", "reset", { kind: "button--quiet button--danger-text" })}`;
@@ -524,7 +620,7 @@ function settingsView() {
 function studioView() {
   return `${topbar("Zona antrenorului", state.name ? "setari" : "bun-venit")}
     <label class="field"><span>Numele afișat clienților</span><input data-setting="trainerName" maxlength="40" value="${h(trainer())}" /></label>
-    <section><h2>Programe</h2><ul class="studio-list">${programs().map((p) => `<li><div><strong>${h(p.name)}</strong><span>${daysLabel(p)}. ${countLabel(p.weeks, "săptămână", "săptămâni")}.</span></div>
+    <section><h2>Programe</h2><ul class="studio-list">${programs().map((p) => `<li><div><strong>${h(p.name)}</strong><span>${daysLabel(p)}. ${programLength(p)}.</span></div>
       <div class="studio-list__actions"><a class="button button--soft button--small" href="#editor/${encodeURIComponent(p.id)}">Editează</a>${button("Trimite", "send-program", { kind: "button--soft button--small", data: `data-id="${h(p.id)}"` })}</div></li>`).join("")}</ul>
       ${button("Program nou", "new-program")}</section>
     <section><h2>Mese</h2><a class="button button--soft" href="#editor-mese">Editează planul de mese</a></section>
@@ -565,7 +661,10 @@ function editorView(id) {
     <label class="field"><span>Nume</span><input data-bind="name" maxlength="60" value="${h(d.name)}" /></label>
     <label class="field"><span>Descriere scurtă</span><textarea data-bind="summary" rows="2" maxlength="200">${h(d.summary)}</textarea></label>
     <label class="field"><span>Nivel</span><select data-bind="level">${["Începători", "Mediu", "Avansați", "Toate nivelurile"].map((l) => `<option ${l === d.level ? "selected" : ""}>${l}</option>`).join("")}</select></label>
-    <fieldset class="photo-pick"><legend>Fotografie</legend>${PHOTOS.map((name, i) => `<button type="button" data-action="pick-photo" data-photo="${name}" aria-pressed="${photoOf(d) === name}" aria-label="Fotografia ${i + 1}">${photo(name)}</button>`).join("")}</fieldset>
+    <fieldset class="photo-pick"><legend>Copertă</legend>${PHOTOS.map((name, i) => `<button type="button" data-action="pick-photo" data-photo="${name}" aria-pressed="${photoOf(d) === name}" aria-label="Coperta ${i + 1}">${photo(name)}</button>`).join("")}</fieldset>
+    <label class="field"><span>Link video al programului</span><input data-bind="video" type="url" inputmode="url" placeholder="https://" value="${h(d.video)}" /></label>
+    ${d.film ? '<p class="hint">Cât timp e gol, clienții văd videoul animat al programului.</p>' : ""}
+    <label class="field"><span>Playlist Spotify</span><input data-bind="music" type="url" inputmode="url" placeholder="https://open.spotify.com/playlist/" value="${h(d.music)}" /></label>
     <div class="field field--row"><span>Săptămâni</span>${stepper("weeks", d.weeks, 1, "Săptămâni")}</div>
     <h2>Zile</h2><p>Atinge o zi ca să îi pui un antrenament. Săptămâna se repetă până la finalul programului.</p>
     <div class="strip strip--letters strip--edit" role="group" aria-label="Zilele săptămânii">${WEEKDAYS_SHORT.map((label, i) => `<button type="button" class="strip__day ${d.days[i + 1] ? "has-workout" : ""}" data-action="edit-day" data-day="${i + 1}" aria-pressed="${day === i + 1}" aria-label="${WEEKDAYS[i]}${d.days[i + 1] ? ", are antrenament" : ""}">${label}</button>`).join("")}</div>
@@ -675,7 +774,8 @@ function render() {
   tabs.innerHTML = TABS.map(([route, label, iconName]) =>
     `<a href="#${route}" ${(TAB_OF[name] ?? name) === route ? 'aria-current="page"' : ""}>${icon(iconName)}<span>${label}</span></a>`).join("");
   const moving = view.querySelector(".player__stage .figure");
-  if (!(name === "antrenament" && ui.player.paused)) animateFigure(moving);
+  // The workout clock moves the figure, so it stops with the pause and keeps pace with the count.
+  animateFigure(moving, () => (ui.player ? secondsIn() : 0));
   if (focusKey) {
     [...view.querySelectorAll("[data-action]")].find((el) => Object.entries(focusKey).every(([k, v]) => el.dataset[k] === v))?.focus({ preventScroll: true });
   }
@@ -716,14 +816,22 @@ const actions = {
   "show-day": (d) => { ui.day = d.date; render(); },
   "pick-photo": (d) => { ui.draft.photo = d.photo; render(); },
   preview: (d) => openPreview(d.date),
+  "show-exercise": (d) => openExercise(d),
+  "play-film": (d) => openFilm(d.id),
   "start-workout": (d) => startWorkout(d.date),
   "start-breathing": () => startPlayer({ kind: "breathing", title: "Respirație", exercises: [{ move: "respiratie", ...MOVES.respiratie, seconds: 60 }] }),
   "leave-workout": () => {
-    if (!ui.player.paused && ui.player.endAt) togglePause();
+    ui.player.asking = !ui.player.paused; // carries on by itself if the person stays
+    if (!ui.player.paused) togglePause();
     confirmSheet({ title: "Oprești antrenamentul?", body: "Exercițiile făcute acum nu se păstrează.", yes: "Oprește", no: "Continuă antrenamentul", onYes: () => { stopPlayer(); go("azi"); } });
   },
   "next-step": () => advance(),
   "toggle-pause": () => togglePause(),
+  "toggle-sound": () => {
+    update({ ...state, sound: !state.sound });
+    SOUNDS.near();
+    render();
+  },
   feeling: (d) => { ui.feeling = d.value; update(setFeeling(state, d.value)); render(); },
   "choose-program": (d) => chooseProgram(d.id),
   "open-reminder": () => openReminderSheet(),
@@ -775,6 +883,7 @@ const actions = {
     const step = Number(d.step);
     const [min, max] = d.path === "weeks" ? [1, 12] : d.path.endsWith("rounds") ? [1, 6] : d.path.endsWith("reps") ? [1, 100] : [5, 600];
     setPath(ui.draft, d.path, Math.min(max, Math.max(min, getPath(ui.draft, d.path) + step)));
+    if (d.path === "weeks") delete ui.draft.sessions; // counted in whole weeks from now on
     render();
   },
 };
@@ -782,11 +891,16 @@ const actions = {
 document.addEventListener("click", (event) => {
   if (event.target === sheet) return sheet.close();
   const target = event.target.closest("[data-action]");
+  if (ui.player) wakeSound();
   if (target) actions[target.dataset.action]?.(target.dataset);
 });
 
 // A notice counts as read however the sheet is closed.
-sheet.addEventListener("close", () => { if (state?.notice) update({ ...state, notice: null }); });
+sheet.addEventListener("close", () => {
+  sheet.querySelector("video")?.pause();
+  if (ui.player?.asking) { ui.player.asking = false; if (ui.player.paused) togglePause(); }
+  if (state?.notice) update({ ...state, notice: null });
+});
 
 document.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -855,6 +969,18 @@ function wake() {
   checkReminder();
 }
 
+/** A call or another app stops the clock; coming back starts it again. */
+function holdWorkout() {
+  const { player } = ui;
+  if (!player) return;
+  if (document.hidden && !player.paused) { togglePause(); player.away = true; }
+  if (!document.hidden) {
+    keepAwake();
+    wakeSound();
+    if (player.away) { player.away = false; if (player.paused) togglePause(); }
+  }
+}
+
 async function boot() {
   try {
     const response = await fetch("data/content.json");
@@ -865,13 +991,13 @@ async function boot() {
     console.error("Zi de zi:", error);
     return;
   }
-  if (demo !== null) state = buildDemoState(content.programs[1], today(), { skipLast: demo === "sarit" });
+  if (demo !== null) state = buildDemoState(content.programs[0], today(), { skipLast: demo === "sarit" });
   else state = deserializeState(localStorage.getItem(STORAGE_KEY), today());
   update(settle(state, activeProgram(), today()));
   renderPage();
   checkReminder();
   setInterval(wake, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); holdWorkout(); });
   navigator.serviceWorker?.register("sw.js").catch(() => {});
 }
 boot();
