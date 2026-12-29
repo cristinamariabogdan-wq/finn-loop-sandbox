@@ -860,3 +860,131 @@ body {
   font-size: 0.8rem;
   color: var(--muted);
 }
+
+.models-list {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.models-list__item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.models-list__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.models-list__meta,
+.models-list__stats {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.exam-card .models-list .button {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.model-texts {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.model-texts__summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.model-texts__body {
+  margin-top: 12px;
+  display: grid;
+  gap: 18px;
+  /* Long papers: the texts scroll inside their own box so the item under them
+     stays reachable without scrolling past six paragraphs every time. */
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.model-text__label {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.model-text__title {
+  margin: 2px 0 8px;
+  font-size: 1.05rem;
+}
+
+.model-text__paragraph {
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+
+.model-text__note {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.model-part {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.model-parts {
+  margin: 10px 0 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.model-parts__row {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.model-parts__row--bonus {
+  border-bottom: none;
+  color: var(--muted);
+}
+
+.model-parts__points {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam-review__part {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 700;
+}

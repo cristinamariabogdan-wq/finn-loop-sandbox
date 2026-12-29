@@ -330,12 +330,167 @@ export function formatTime(totalSeconds) {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
+/**
+ * Points every candidate starts with at the national exam, before any answer.
+ */
+export const MODEL_BONUS_POINTS = 10;
+
+/**
+ * Check a bank of exam models — whole papers written to the shape of the
+ * national exam: two texts, then parts that group the items.
+ * @returns {string[]} human-readable problems; empty when the bank is valid
+ */
+export function validateExamModelBank(models) {
+  if (!Array.isArray(models)) return ["banca de modele nu este o listă"];
+  const errors = [];
+  const seenModels = new Set();
+  const seenItems = new Set();
+  models.forEach((model, index) => {
+    const where = `modelul #${index} (${model && model.id ? model.id : "fără id"})`;
+    if (!model || typeof model !== "object") {
+      errors.push(`${where}: nu este un obiect`);
+      return;
+    }
+    if (typeof model.id !== "string" || !model.id.trim()) {
+      errors.push(`${where}: id lipsă`);
+    } else if (seenModels.has(model.id)) {
+      errors.push(`${where}: id duplicat`);
+    } else {
+      seenModels.add(model.id);
+    }
+    if (typeof model.title !== "string" || !model.title.trim()) {
+      errors.push(`${where}: titlu lipsă`);
+    }
+    if (!Number.isInteger(model.minutes) || model.minutes <= 0) {
+      errors.push(`${where}: minutes trebuie să fie un număr întreg pozitiv`);
+    }
+    if (!Array.isArray(model.texts) || model.texts.length === 0) {
+      errors.push(`${where}: trebuie cel puțin un text`);
+    } else {
+      model.texts.forEach((text, textIndex) => {
+        const textWhere = `${where}, textul #${textIndex}`;
+        if (!text || typeof text !== "object") {
+          errors.push(`${textWhere}: nu este un obiect`);
+          return;
+        }
+        if (typeof text.label !== "string" || !text.label.trim()) {
+          errors.push(`${textWhere}: etichetă lipsă`);
+        }
+        if (
+          !Array.isArray(text.paragraphs) ||
+          text.paragraphs.length === 0 ||
+          text.paragraphs.some((p) => typeof p !== "string" || !p.trim())
+        ) {
+          errors.push(`${textWhere}: paragrafe lipsă`);
+        }
+      });
+    }
+    if (!Array.isArray(model.parts) || model.parts.length === 0) {
+      errors.push(`${where}: trebuie cel puțin un subiect`);
+      return;
+    }
+    model.parts.forEach((part, partIndex) => {
+      const partWhere = `${where}, subiectul #${partIndex}`;
+      if (!part || typeof part !== "object") {
+        errors.push(`${partWhere}: nu este un obiect`);
+        return;
+      }
+      if (typeof part.label !== "string" || !part.label.trim()) {
+        errors.push(`${partWhere}: etichetă lipsă`);
+      }
+      if (!Array.isArray(part.items) || part.items.length === 0) {
+        errors.push(`${partWhere}: trebuie cel puțin un item`);
+        return;
+      }
+      const sum = part.items.reduce(
+        (total, item) => total + (Number.isInteger(item && item.points) ? item.points : 0),
+        0
+      );
+      // The header promises a point total; a paper whose items do not add up to
+      // it would hand back a mark the child cannot reproduce from the barem.
+      if (Number.isInteger(part.points) && part.points !== sum) {
+        errors.push(`${partWhere}: punctajul anunțat (${part.points}) nu este suma itemilor (${sum})`);
+      }
+      part.items.forEach((item, itemIndex) => {
+        const itemWhere = `${partWhere}, itemul #${itemIndex} (${item && item.id ? item.id : "fără id"})`;
+        if (!item || typeof item !== "object") {
+          errors.push(`${itemWhere}: nu este un obiect`);
+          return;
+        }
+        if (typeof item.id !== "string" || !item.id.trim()) {
+          errors.push(`${itemWhere}: id lipsă`);
+        } else if (seenItems.has(item.id)) {
+          errors.push(`${itemWhere}: id duplicat`);
+        } else {
+          seenItems.add(item.id);
+        }
+        if (!Number.isInteger(item.points) || item.points <= 0) {
+          errors.push(`${itemWhere}: points trebuie să fie un număr întreg pozitiv`);
+        }
+        errors.push(...validateChoiceItem(item, itemWhere));
+      });
+    });
+  });
+  return errors;
+}
+
+/**
+ * Every item of a paper in reading order, each carrying the part it belongs to
+ * so the paper can show „Subiectul I” above the right questions.
+ */
+export function flattenModelItems(model) {
+  return model.parts.flatMap((part) =>
+    part.items.map((item) => ({ ...item, partId: part.id, partLabel: part.label }))
+  );
+}
+
+/**
+ * Grade a finished paper in points, the way the barem does: every item is worth
+ * what it declares, blanks score zero, and MODEL_BONUS_POINTS are added for the
+ * „din oficiu” points. `answers` maps item id → chosen option index.
+ */
+export function computeModelResult(model, answers) {
+  const items = flattenModelItems(model);
+  const maxPoints =
+    items.reduce((total, item) => total + item.points, 0) + MODEL_BONUS_POINTS;
+  const correct = items.filter((item) => answers[item.id] === item.correctIndex);
+  const earned =
+    correct.reduce((total, item) => total + item.points, 0) + MODEL_BONUS_POINTS;
+  return {
+    points: earned,
+    maxPoints,
+    correct: correct.length,
+    total: items.length,
+    missed: items.filter((item) => answers[item.id] !== item.correctIndex),
+    unanswered: items.filter((item) => answers[item.id] === undefined).length,
+    parts: model.parts.map((part) => ({
+      id: part.id,
+      label: part.label,
+      points: part.items.reduce((total, item) => total + item.points, 0),
+      earned: part.items
+        .filter((item) => answers[item.id] === item.correctIndex)
+        .reduce((total, item) => total + item.points, 0),
+    })),
+  };
+}
+
+/**
+ * At the national exam the mark is the points divided by ten, so a 100-point
+ * paper is a clean 10 and the 10 „din oficiu” are already the floor of 1.
+ */
+export function formatModelMark(points, maxPoints) {
+  if (maxPoints <= 0) return "1";
+  const tenths = Math.round((100 * points) / maxPoints);
+  return tenths % 10 === 0 ? String(tenths / 10) : (tenths / 10).toFixed(1);
+}
+
 export function createProgress() {
   return {
     categories: {},
     wrongIds: [],
     lessons: {},
     exam: { runs: 0, bestScore: 0 },
+    models: {},
     gradeFilter: null,
   };
 }
@@ -407,6 +562,33 @@ export function recordExamRun(progress, result) {
       bestScore: Math.max(progress.exam.bestScore, result.score),
     },
   };
+}
+
+/**
+ * Close a finished model paper: bump its run count and keep the best points.
+ */
+export function recordModelRun(progress, modelId, result) {
+  const previous = progress.models[modelId] || { runs: 0, bestPoints: 0 };
+  return {
+    ...progress,
+    models: {
+      ...progress.models,
+      [modelId]: {
+        runs: previous.runs + 1,
+        bestPoints: Math.max(previous.bestPoints, result.points),
+      },
+    },
+  };
+}
+
+/**
+ * @returns {string | null} card line for one model, or null when never taken
+ */
+export function describeModelProgress(progress, modelId, maxPoints) {
+  const stats = progress.models[modelId];
+  if (!stats || stats.runs === 0) return null;
+  const runsLabel = stats.runs === 1 ? "o rezolvare" : `${stats.runs} rezolvări`;
+  return `Cel mai bun punctaj: ${stats.bestPoints}/${maxPoints} · nota ${formatModelMark(stats.bestPoints, maxPoints)} · ${runsLabel}`;
 }
 
 /**
@@ -520,6 +702,21 @@ export function deserializeProgress(raw) {
   ) {
     progress.exam = { runs: exam.runs, bestScore: exam.bestScore };
   }
+  // Absent on progress saved before the exam models shipped — those visits just
+  // start with no model history rather than failing to load.
+  if (parsed.models && typeof parsed.models === "object" && !Array.isArray(parsed.models)) {
+    for (const [id, stats] of Object.entries(parsed.models)) {
+      if (
+        stats &&
+        Number.isInteger(stats.runs) &&
+        stats.runs >= 0 &&
+        Number.isInteger(stats.bestPoints) &&
+        stats.bestPoints >= 0
+      ) {
+        progress.models[id] = { runs: stats.runs, bestPoints: stats.bestPoints };
+      }
+    }
+  }
   // Absent on progress saved before the filter shipped, and anything unexpected
   // falls back to „toate clasele” rather than hiding material.
   progress.gradeFilter = normalizeGradeFilter(parsed.gradeFilter);
@@ -599,15 +796,47 @@ if (typeof document !== "undefined") {
     examReview: document.getElementById("exam-review"),
     examAgain: document.getElementById("exam-again"),
     examHome: document.getElementById("exam-home"),
+    modelsCard: document.getElementById("models-card"),
+    modelsList: document.getElementById("models-list"),
+    modelIntro: document.getElementById("view-model-intro"),
+    modelIntroTitle: document.getElementById("model-intro-title"),
+    modelIntroItems: document.getElementById("model-intro-items"),
+    modelIntroMinutes: document.getElementById("model-intro-minutes"),
+    modelStart: document.getElementById("model-start"),
+    modelCancel: document.getElementById("model-cancel"),
+    model: document.getElementById("view-model"),
+    modelClock: document.getElementById("model-clock"),
+    modelStep: document.getElementById("model-step"),
+    modelRemaining: document.getElementById("model-remaining"),
+    modelTexts: document.getElementById("model-texts"),
+    modelTextsBody: document.getElementById("model-texts-body"),
+    modelPart: document.getElementById("model-part"),
+    modelPrompt: document.getElementById("model-prompt"),
+    modelOptions: document.getElementById("model-options"),
+    modelPrev: document.getElementById("model-prev"),
+    modelNext: document.getElementById("model-next"),
+    modelSubmit: document.getElementById("model-submit"),
+    modelConfirm: document.getElementById("model-confirm"),
+    modelResult: document.getElementById("view-model-result"),
+    modelScore: document.getElementById("model-score"),
+    modelMark: document.getElementById("model-mark"),
+    modelParts: document.getElementById("model-parts"),
+    modelReview: document.getElementById("model-review"),
+    modelAgain: document.getElementById("model-again"),
+    modelHome: document.getElementById("model-home"),
   };
 
   let bank = [];
   let lessons = [];
+  let models = [];
   let progress = deserializeProgress(readStoredProgress());
   let session = null;
   let lessonView = null;
   let exam = null;
   let examTimer = null;
+  let paper = null;
+  let paperTimer = null;
+  let lastModelId = null;
 
   function readStoredProgress() {
     try {
@@ -645,9 +874,13 @@ if (typeof document !== "undefined") {
     els.examIntro.hidden = name !== "exam-intro";
     els.exam.hidden = name !== "exam";
     els.examResult.hidden = name !== "exam-result";
+    els.modelIntro.hidden = name !== "model-intro";
+    els.model.hidden = name !== "model";
+    els.modelResult.hidden = name !== "model-result";
     // Leaving the paper by any route stops the clock, so an abandoned run can
     // never keep ticking behind another view and submit itself later.
     if (name !== "exam") stopExamTimer();
+    if (name !== "model") stopPaperTimer();
     // Every view is a fresh screen, so it starts at its own top. Without this,
     // leaving a long lesson sheet carries the old offset over and the next
     // view opens scrolled past its heading — the taller the sheet, the worse.
@@ -720,6 +953,25 @@ if (typeof document !== "undefined") {
     els.examCard.hidden = bank.length === 0;
     const examStats = describeExamProgress(progress);
     els.examStats.textContent = examStats || "Încă neîncercată";
+    els.modelsCard.hidden = models.length === 0;
+    els.modelsList.innerHTML = models
+      .map((model) => {
+        const maxPoints = computeModelResult(model, {}).maxPoints;
+        const stats = describeModelProgress(progress, model.id, maxPoints);
+        return `
+        <article class="models-list__item">
+          <div>
+            <h4 class="models-list__title">${escapeHtml(model.title)}</h4>
+            <p class="models-list__meta">${model.minutes} de minute · ${maxPoints} de puncte</p>
+            <p class="models-list__stats">${stats || "Încă nerezolvat"}</p>
+          </div>
+          <button class="button button--ghost" type="button" data-model="${escapeHtml(model.id)}">Deschide</button>
+        </article>`;
+      })
+      .join("");
+    els.modelsList.querySelectorAll("button[data-model]").forEach((button) => {
+      button.addEventListener("click", () => openModelIntro(button.dataset.model));
+    });
     const visibleLessons = practiceLessons();
     els.lessonsCard.hidden = visibleLessons.length === 0;
     if (visibleLessons.length > 0) {
@@ -982,6 +1234,154 @@ if (typeof document !== "undefined") {
     show("exam-result");
   }
 
+  function stopPaperTimer() {
+    if (paperTimer !== null) {
+      clearInterval(paperTimer);
+      paperTimer = null;
+    }
+  }
+
+  function openModelIntro(modelId) {
+    const model = models.find((entry) => entry.id === modelId);
+    if (!model) return;
+    lastModelId = model.id;
+    const items = flattenModelItems(model);
+    els.modelIntroTitle.textContent = model.title;
+    els.modelIntroItems.textContent = `${items.length} de itemi`;
+    els.modelIntroMinutes.textContent = `${model.minutes} de minute.`;
+    show("model-intro");
+  }
+
+  function startModel() {
+    const model = models.find((entry) => entry.id === lastModelId);
+    if (!model) return;
+    const items = flattenModelItems(model);
+    if (items.length === 0) return;
+    paper = {
+      model,
+      items,
+      answers: {},
+      index: 0,
+      endsAt: Date.now() + model.minutes * 60 * 1000,
+    };
+    els.modelConfirm.hidden = true;
+    els.modelTexts.open = true;
+    els.modelTextsBody.innerHTML = model.texts
+      .map(
+        (text) => `
+      <article class="model-text">
+        <p class="model-text__label">${escapeHtml(text.label)}</p>
+        <h4 class="model-text__title">${escapeHtml(text.title || "")}</h4>
+        ${text.paragraphs.map((p) => `<p class="model-text__paragraph">${escapeHtml(p)}</p>`).join("")}
+        ${text.note ? `<p class="model-text__note">${escapeHtml(text.note)}</p>` : ""}
+      </article>`
+      )
+      .join("");
+    renderModelItem();
+    tickPaperClock();
+    paperTimer = setInterval(tickPaperClock, 1000);
+    show("model");
+  }
+
+  function tickPaperClock() {
+    if (!paper) return;
+    const secondsLeft = (paper.endsAt - Date.now()) / 1000;
+    els.modelClock.textContent = formatTime(Math.ceil(secondsLeft));
+    els.modelClock.classList.toggle("exam-bar__clock--low", secondsLeft <= 300);
+    if (secondsLeft <= 0) finishModel();
+  }
+
+  function renderModelItem() {
+    const item = paper.items[paper.index];
+    const chosen = paper.answers[item.id];
+    els.modelStep.textContent = `Itemul ${paper.index + 1} din ${paper.items.length}`;
+    const blank = paper.items.filter((entry) => paper.answers[entry.id] === undefined).length;
+    els.modelRemaining.textContent =
+      blank === 0
+        ? "Ai răspuns la toți itemii."
+        : blank === 1
+          ? "A rămas un item fără răspuns."
+          : `Au rămas ${blank} itemi fără răspuns.`;
+    els.modelPart.textContent = `${item.partLabel} · ${item.points} puncte`;
+    els.modelPrompt.textContent = item.prompt;
+    els.modelOptions.innerHTML = item.options
+      .map(
+        (option, index) => `
+      <button class="option${index === chosen ? " option--chosen" : ""}" type="button" data-index="${index}">
+        <span class="option__letter">${"ABCD"[index]}</span>
+        <span class="option__text">${escapeHtml(option)}</span>
+      </button>`
+      )
+      .join("");
+    els.modelOptions.querySelectorAll("button.option").forEach((button) => {
+      button.addEventListener("click", () => {
+        // Silent like the exam: the barem is what explains the answers, at the end.
+        paper.answers[item.id] = Number(button.dataset.index);
+        els.modelConfirm.hidden = true;
+        renderModelItem();
+      });
+    });
+    els.modelPrev.disabled = paper.index === 0;
+    els.modelNext.disabled = paper.index === paper.items.length - 1;
+  }
+
+  function requestModelSubmit() {
+    const blank = paper.items.filter((entry) => paper.answers[entry.id] === undefined).length;
+    if (blank > 0 && els.modelConfirm.hidden) {
+      els.modelConfirm.textContent =
+        blank === 1
+          ? "A rămas un item fără răspuns. Apasă din nou „Predă lucrarea” ca să predai așa."
+          : `Au rămas ${blank} itemi fără răspuns. Apasă din nou „Predă lucrarea” ca să predai așa.`;
+      els.modelConfirm.hidden = false;
+      return;
+    }
+    finishModel();
+  }
+
+  function finishModel() {
+    if (!paper) return;
+    stopPaperTimer();
+    const { model, answers } = paper;
+    const result = computeModelResult(model, answers);
+    progress = recordModelRun(progress, model.id, result);
+    saveProgress();
+    els.modelScore.textContent = `${result.points}/${result.maxPoints} puncte`;
+    els.modelMark.textContent = `Nota: ${formatModelMark(result.points, result.maxPoints)}`;
+    els.modelParts.innerHTML = result.parts
+      .map(
+        (part) => `
+      <p class="model-parts__row">
+        <span>${escapeHtml(part.label)}</span>
+        <span class="model-parts__points">${part.earned}/${part.points} p</span>
+      </p>`
+      )
+      .join("") +
+      `<p class="model-parts__row model-parts__row--bonus"><span>Din oficiu</span><span class="model-parts__points">${MODEL_BONUS_POINTS}/${MODEL_BONUS_POINTS} p</span></p>`;
+    els.modelReview.innerHTML =
+      result.missed.length === 0
+        ? `<p class="exam-review__perfect">Toți itemii corecți. Zece curat! 🎉</p>`
+        : `<h3 class="exam-review__title">Baremul itemilor greșiți (${result.missed.length})</h3>` +
+          result.missed
+            .map((item) => {
+              const chosen = answers[item.id];
+              const given =
+                chosen === undefined
+                  ? "Fără răspuns"
+                  : `Ai ales: ${"ABCD"[chosen]}. ${escapeHtml(item.options[chosen])}`;
+              return `
+        <article class="exam-review__item">
+          <p class="exam-review__part">${escapeHtml(item.partLabel)} · ${item.points} puncte</p>
+          <p class="exam-review__prompt">${escapeHtml(item.prompt)}</p>
+          <p class="exam-review__given">${given}</p>
+          <p class="exam-review__correct">Corect: ${"ABCD"[item.correctIndex]}. ${escapeHtml(item.options[item.correctIndex])}</p>
+          <p class="exam-review__explanation">${escapeHtml(item.explanation)}</p>
+        </article>`;
+            })
+            .join("");
+    paper = null;
+    show("model-result");
+  }
+
   function startCategorySession(categoryId) {
     const questions = buildSession(practiceBank(), categoryId);
     if (questions.length === 0) return;
@@ -1098,6 +1498,24 @@ if (typeof document !== "undefined") {
   els.examAgain.addEventListener("click", () => show("exam-intro"));
   els.examHome.addEventListener("click", renderStart);
 
+  els.modelCancel.addEventListener("click", renderStart);
+  els.modelStart.addEventListener("click", startModel);
+  els.modelPrev.addEventListener("click", () => {
+    if (paper.index > 0) {
+      paper.index -= 1;
+      renderModelItem();
+    }
+  });
+  els.modelNext.addEventListener("click", () => {
+    if (paper.index < paper.items.length - 1) {
+      paper.index += 1;
+      renderModelItem();
+    }
+  });
+  els.modelSubmit.addEventListener("click", requestModelSubmit);
+  els.modelAgain.addEventListener("click", () => openModelIntro(lastModelId));
+  els.modelHome.addEventListener("click", renderStart);
+
   els.lessonsOpen.addEventListener("click", renderLessonList);
   els.lessonsHome.addEventListener("click", renderStart);
   els.lessonBack.addEventListener("click", renderLessonList);
@@ -1122,12 +1540,21 @@ if (typeof document !== "undefined") {
       if (!response.ok) throw new Error(`HTTP ${response.status} la lessons.json`);
       return response.json();
     }),
+    fetch("data/exam-models.json").then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status} la exam-models.json`);
+      return response.json();
+    }),
   ])
-    .then(([questions, lessonBank]) => {
-      const problems = [...validateQuestionBank(questions), ...validateLessonBank(lessonBank)];
+    .then(([questions, lessonBank, modelBank]) => {
+      const problems = [
+        ...validateQuestionBank(questions),
+        ...validateLessonBank(lessonBank),
+        ...validateExamModelBank(modelBank),
+      ];
       if (problems.length > 0) throw new Error(problems.join("; "));
       bank = questions;
       lessons = lessonBank;
+      models = modelBank;
       renderStart();
     })
     .catch((error) => {
