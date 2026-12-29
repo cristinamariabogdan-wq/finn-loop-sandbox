@@ -92,6 +92,7 @@ select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns
 .hero--rest .photo { filter: brightness(1.25); }
 .hero--card { --lift: -9%; aspect-ratio: 366 / 384; text-decoration: none; }
 .hero--card::before { inset-block-start: 68%; }
+@media (max-width: 379px) { .hero--card strong { font-size: 2rem; } }
 .hero--long { aspect-ratio: 366 / 428; }
 .hero--long::before { inset-block-start: 61%; }
 .hero--program { --lift: -9%; aspect-ratio: 390 / 452; margin: calc(-.75rem - env(safe-area-inset-top)) -.75rem 0; }
