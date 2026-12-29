@@ -1,0 +1,15 @@
+{
+  "name": "Zi de zi",
+  "short_name": "Zi de zi",
+  "description": "Programe de pilates și fitness, organizate pe zilele săptămânii.",
+  "lang": "ro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5DFDC",
+  "theme_color": "#F5DFDC",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

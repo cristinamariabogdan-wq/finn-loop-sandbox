@@ -1,0 +1,736 @@
+{
+ "trainerName": "Ioana",
+ "programs": [
+  {
+   "id": "primii-pasi",
+   "name": "Primii pași în pilates",
+   "summary": "Înveți mișcările de bază, fără grabă. Ai nevoie doar de o saltea.",
+   "level": "Începători",
+   "weeks": 4,
+   "days": {
+    "1": {
+     "title": "Centrul corpului",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "respiratie",
+       "name": "Respirație",
+       "cue": "Inspiră pe nas patru timpi, expiră pe gură șase.",
+       "seconds": 60
+      },
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 8
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 12
+      },
+      {
+       "move": "suta",
+       "name": "Suta",
+       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
+       "seconds": 40
+      },
+      {
+       "move": "gandac",
+       "name": "Gândacul",
+       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
+       "reps": 12
+      },
+      {
+       "move": "cercuri",
+       "name": "Cercuri cu piciorul",
+       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
+       "reps": 12
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    },
+    "3": {
+     "title": "Spate mobil",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "respiratie",
+       "name": "Respirație",
+       "cue": "Inspiră pe nas patru timpi, expiră pe gură șase.",
+       "seconds": 60
+      },
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 10
+      },
+      {
+       "move": "lebada",
+       "name": "Lebăda",
+       "cue": "Crește din piept, umerii departe de urechi.",
+       "reps": 8
+      },
+      {
+       "move": "echilibru",
+       "name": "Echilibru în patru puncte",
+       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "reps": 12
+      },
+      {
+       "move": "rulare",
+       "name": "Rulare în față",
+       "cue": "Desprinde spatele de saltea puțin câte puțin.",
+       "reps": 8
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 45
+      }
+     ]
+    },
+    "5": {
+     "title": "Tot corpul",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 8
+      },
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 12
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 12
+      },
+      {
+       "move": "scandura",
+       "name": "Scândura",
+       "cue": "Corp drept de la cap la călcâie, privirea în podea.",
+       "seconds": 20
+      },
+      {
+       "move": "rulare",
+       "name": "Rulare în față",
+       "cue": "Desprinde spatele de saltea puțin câte puțin.",
+       "reps": 8
+      },
+      {
+       "move": "suta",
+       "name": "Suta",
+       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
+       "seconds": 40
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "spate-linistit",
+   "name": "Spate liniștit",
+   "summary": "Câteva minute pe zi, pentru cine stă mult pe scaun.",
+   "level": "Toate nivelurile",
+   "weeks": 6,
+   "days": {
+    "1": {
+     "title": "Trezește coloana",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 10
+      },
+      {
+       "move": "lebada",
+       "name": "Lebăda",
+       "cue": "Crește din piept, umerii departe de urechi.",
+       "reps": 8
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 10
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 45
+      }
+     ]
+    },
+    "2": {
+     "title": "Umeri și piept",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "respiratie",
+       "name": "Respirație",
+       "cue": "Inspiră pe nas patru timpi, expiră pe gură șase.",
+       "seconds": 60
+      },
+      {
+       "move": "echilibru",
+       "name": "Echilibru în patru puncte",
+       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "reps": 12
+      },
+      {
+       "move": "lebada",
+       "name": "Lebăda",
+       "cue": "Crește din piept, umerii departe de urechi.",
+       "reps": 10
+      },
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 8
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    },
+    "3": {
+     "title": "Bazin stabil",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 14
+      },
+      {
+       "move": "gandac",
+       "name": "Gândacul",
+       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
+       "reps": 12
+      },
+      {
+       "move": "cercuri",
+       "name": "Cercuri cu piciorul",
+       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
+       "reps": 12
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    },
+    "4": {
+     "title": "Sprijin din centru",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 8
+      },
+      {
+       "move": "scandura",
+       "name": "Scândura",
+       "cue": "Corp drept de la cap la călcâie, privirea în podea.",
+       "seconds": 25
+      },
+      {
+       "move": "echilibru",
+       "name": "Echilibru în patru puncte",
+       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "reps": 12
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 45
+      }
+     ]
+    },
+    "5": {
+     "title": "Eliberează tensiunea",
+     "rounds": 2,
+     "exercises": [
+      {
+       "move": "respiratie",
+       "name": "Respirație",
+       "cue": "Inspiră pe nas patru timpi, expiră pe gură șase.",
+       "seconds": 60
+      },
+      {
+       "move": "pisica",
+       "name": "Pisica și vaca",
+       "cue": "Rotunjește spatele la expirație, deschide pieptul la inspirație.",
+       "reps": 10
+      },
+      {
+       "move": "rulare",
+       "name": "Rulare în față",
+       "cue": "Desprinde spatele de saltea puțin câte puțin.",
+       "reps": 8
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 10
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 60
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "forta-acasa",
+   "name": "Forță acasă",
+   "summary": "Pilates și fitness împreună, pentru un corp mai puternic.",
+   "level": "Mediu",
+   "weeks": 6,
+   "days": {
+    "2": {
+     "title": "Picioare și fesieri",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 16
+      },
+      {
+       "move": "pod",
+       "name": "Podul",
+       "cue": "Ridică bazinul vertebră cu vertebră, coboară la fel de încet.",
+       "reps": 16
+      },
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 16
+      },
+      {
+       "move": "cercuri",
+       "name": "Cercuri cu piciorul",
+       "cue": "Cerc mic, controlat. Bazinul nu se mișcă.",
+       "reps": 16
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    },
+    "4": {
+     "title": "Brațe și abdomen",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "scandura",
+       "name": "Scândura",
+       "cue": "Corp drept de la cap la călcâie, privirea în podea.",
+       "seconds": 35
+      },
+      {
+       "move": "flotari",
+       "name": "Flotări",
+       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
+       "reps": 10
+      },
+      {
+       "move": "suta",
+       "name": "Suta",
+       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
+       "seconds": 50
+      },
+      {
+       "move": "gandac",
+       "name": "Gândacul",
+       "cue": "Coboară brațul și piciorul opus fără să arcuiești spatele.",
+       "reps": 16
+      },
+      {
+       "move": "flotari",
+       "name": "Flotări",
+       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
+       "reps": 10
+      },
+      {
+       "move": "teaser",
+       "name": "Litera V",
+       "cue": "Ridică trunchiul și picioarele odată, apoi coboară lent.",
+       "reps": 8
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 40
+      }
+     ]
+    },
+    "6": {
+     "title": "Circuit complet",
+     "rounds": 3,
+     "exercises": [
+      {
+       "move": "genuflexiuni",
+       "name": "Genuflexiuni",
+       "cue": "Împinge șoldurile în spate, călcâiele rămân jos.",
+       "reps": 15
+      },
+      {
+       "move": "flotari",
+       "name": "Flotări",
+       "cue": "Coatele aproape de corp. Poți sprijini genunchii pe saltea.",
+       "reps": 10
+      },
+      {
+       "move": "fandari",
+       "name": "Fandări",
+       "cue": "Coboară drept în jos, genunchiul din față deasupra gleznei.",
+       "reps": 16
+      },
+      {
+       "move": "scandura",
+       "name": "Scândura",
+       "cue": "Corp drept de la cap la călcâie, privirea în podea.",
+       "seconds": 40
+      },
+      {
+       "move": "echilibru",
+       "name": "Echilibru în patru puncte",
+       "cue": "Întinde brațul și piciorul opus, bazinul rămâne drept.",
+       "reps": 14
+      },
+      {
+       "move": "teaser",
+       "name": "Litera V",
+       "cue": "Ridică trunchiul și picioarele odată, apoi coboară lent.",
+       "reps": 8
+      },
+      {
+       "move": "suta",
+       "name": "Suta",
+       "cue": "Pompează brațele scurt, abdomenul rămâne activ.",
+       "seconds": 50
+      },
+      {
+       "move": "copil",
+       "name": "Poziția copilului",
+       "cue": "Lasă greutatea pe călcâie și respiră în spate.",
+       "seconds": 45
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "meals": {
+  "note": "Idei simple, nu reguli. Schimbă ce nu îți place și mănâncă până te saturi.",
+  "days": {
+   "1": [
+    {
+     "slot": "Mic dejun",
+     "title": "Iaurt cu mere și nuci",
+     "minutes": 5,
+     "ingredients": [
+      "Iaurt",
+      "Mere",
+      "Nuci",
+      "Scorțișoară"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Supă cremă de linte",
+     "minutes": 30,
+     "ingredients": [
+      "Linte roșie",
+      "Morcovi",
+      "Ceapă",
+      "Lămâie"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Omletă cu spanac",
+     "minutes": 10,
+     "ingredients": [
+      "Ouă",
+      "Spanac",
+      "Telemea",
+      "Pâine integrală"
+     ]
+    }
+   ],
+   "2": [
+    {
+     "slot": "Mic dejun",
+     "title": "Terci de ovăz cu banane",
+     "minutes": 10,
+     "ingredients": [
+      "Fulgi de ovăz",
+      "Lapte",
+      "Banane"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Pui cu orez și broccoli",
+     "minutes": 35,
+     "ingredients": [
+      "Piept de pui",
+      "Orez",
+      "Broccoli"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Salată cu năut",
+     "minutes": 10,
+     "ingredients": [
+      "Năut",
+      "Roșii",
+      "Castraveți",
+      "Telemea"
+     ]
+    }
+   ],
+   "3": [
+    {
+     "slot": "Mic dejun",
+     "title": "Pâine cu avocado și ou",
+     "minutes": 10,
+     "ingredients": [
+      "Pâine integrală",
+      "Avocado",
+      "Ouă"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Paste cu ton și roșii",
+     "minutes": 20,
+     "ingredients": [
+      "Paste",
+      "Ton",
+      "Roșii"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Supă de legume",
+     "minutes": 30,
+     "ingredients": [
+      "Morcovi",
+      "Țelină",
+      "Cartofi",
+      "Ceapă"
+     ]
+    }
+   ],
+   "4": [
+    {
+     "slot": "Mic dejun",
+     "title": "Iaurt cu fructe de pădure",
+     "minutes": 5,
+     "ingredients": [
+      "Iaurt",
+      "Fructe de pădure",
+      "Fulgi de ovăz"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Cartofi copți cu brânză",
+     "minutes": 40,
+     "ingredients": [
+      "Cartofi",
+      "Brânză de vaci",
+      "Mărar"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Somon cu fasole verde",
+     "minutes": 25,
+     "ingredients": [
+      "Somon",
+      "Fasole verde",
+      "Lămâie"
+     ]
+    }
+   ],
+   "5": [
+    {
+     "slot": "Mic dejun",
+     "title": "Clătite din ovăz",
+     "minutes": 15,
+     "ingredients": [
+      "Fulgi de ovăz",
+      "Ouă",
+      "Banane"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Tocăniță de năut",
+     "minutes": 30,
+     "ingredients": [
+      "Năut",
+      "Roșii",
+      "Ceapă",
+      "Orez"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Pui cu salată verde",
+     "minutes": 20,
+     "ingredients": [
+      "Piept de pui",
+      "Salată verde",
+      "Castraveți"
+     ]
+    }
+   ],
+   "6": [
+    {
+     "slot": "Mic dejun",
+     "title": "Ouă fierte cu legume",
+     "minutes": 12,
+     "ingredients": [
+      "Ouă",
+      "Roșii",
+      "Castraveți",
+      "Pâine integrală"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Ciorbă de legume",
+     "minutes": 40,
+     "ingredients": [
+      "Morcovi",
+      "Cartofi",
+      "Țelină",
+      "Leuștean"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Paste cu spanac",
+     "minutes": 20,
+     "ingredients": [
+      "Paste",
+      "Spanac",
+      "Telemea"
+     ]
+    }
+   ],
+   "7": [
+    {
+     "slot": "Mic dejun",
+     "title": "Budincă de chia",
+     "minutes": 5,
+     "ingredients": [
+      "Semințe de chia",
+      "Lapte",
+      "Fructe de pădure"
+     ]
+    },
+    {
+     "slot": "Prânz",
+     "title": "Pește la cuptor cu legume",
+     "minutes": 40,
+     "ingredients": [
+      "Somon",
+      "Morcovi",
+      "Broccoli"
+     ]
+    },
+    {
+     "slot": "Cină",
+     "title": "Tartine cu humus",
+     "minutes": 10,
+     "ingredients": [
+      "Pâine integrală",
+      "Humus",
+      "Castraveți"
+     ]
+    }
+   ]
+  }
+ },
+ "rewards": [
+  {
+   "id": "r1",
+   "points": 500,
+   "title": "Un antrenament bonus"
+  },
+  {
+   "id": "r2",
+   "points": 2000,
+   "title": "Reducere de 10% la o ședință"
+  },
+  {
+   "id": "r3",
+   "points": 5000,
+   "title": "O ședință individuală"
+  }
+ ]
+}
