@@ -5,6 +5,10 @@
   --panel: #e9e9e9;
   --panel-deep: #d6d6d6;
   --muted: #5a5a5a;
+  --round-l: 1.75rem;
+  --round: 1.25rem;
+  --round-m: 1rem;
+  --round-s: .75rem;
   --font: "Urbanist", "Avenir Next", "Century Gothic", system-ui, sans-serif;
   color-scheme: light;
 }
@@ -30,7 +34,7 @@ button { cursor: pointer; }
 #view { display: flex; flex-direction: column; gap: .5rem; min-height: 100dvh; padding: calc(env(safe-area-inset-top) + .75rem) .75rem calc(env(safe-area-inset-bottom) + 6.5rem); }
 .lead { padding: 0 .25rem .5rem; color: var(--muted); }
 .hint { padding: .5rem .25rem; color: var(--muted); font-size: .9375rem; }
-.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; stroke-linejoin: miter; }
+.icon { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* numbers */
@@ -40,7 +44,7 @@ button { cursor: pointer; }
 .number--huge { font-size: 6.25rem; }
 
 /* buttons and fields */
-.button { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3.375rem; padding: .75rem 1rem; border: 0; border-radius: 0; background: var(--black); color: #fff; font-weight: 600; text-align: center; text-decoration: none; transition: opacity .12s; }
+.button { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; min-height: 3.375rem; padding: .75rem 1rem; border: 0; border-radius: var(--round-m); background: var(--black); color: #fff; font-weight: 600; text-align: center; text-decoration: none; transition: opacity .12s; }
 .button:active { opacity: .75; }
 .button--quiet { background: none; color: var(--black); }
 .button--grey, .button--soft { background: var(--panel); color: var(--black); }
@@ -60,7 +64,7 @@ button { cursor: pointer; }
 .field { display: grid; gap: .375rem; }
 .field > span, legend { font-size: .9375rem; font-weight: 600; }
 .field--row { grid-template-columns: 1fr auto; align-items: center; min-height: 3.5rem; }
-input:not([type=checkbox], [type=file]), select, textarea { width: 100%; min-width: 0; min-height: 3.125rem; padding: .625rem .875rem; border: 1px solid #8c8c8c; border-radius: 0; background: #fff; }
+input:not([type=checkbox], [type=file]), select, textarea { width: 100%; min-width: 0; min-height: 3.125rem; padding: .625rem .875rem; border: 1px solid #8c8c8c; border-radius: var(--round-m); background: #fff; }
 input::placeholder { color: #6e6e6e; }
 textarea { display: block; resize: vertical; }
 select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230d0d0d' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center; }
@@ -340,6 +344,22 @@ summary::-webkit-details-marker { display: none; }
 .toast { position: fixed; z-index: 3; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 5.5rem); width: max-content; max-width: min(100% - 1.5rem, 456px); padding: .875rem 1.125rem; background: var(--black); color: #fff; opacity: 0; visibility: hidden; translate: -50% .5rem; transition: .2s; }
 .toast.is-visible { opacity: 1; visibility: visible; translate: -50% 0; }
 .load-error { margin: auto; padding: 1.5rem; text-align: center; }
+
+/* corners: bigger shapes get bigger corners, shapes inside others get smaller ones */
+.hero { border-radius: var(--round-l); }
+.hero--program, .hero--meals, .flood, .player__stage { border-radius: 0 0 var(--round-l) var(--round-l); }
+.sheet { border-radius: var(--round-l) var(--round-l) 0 0; }
+.panel, .tabs, .meal, .meal-edit, .ex-edit, .studio-list li, .new-badge, .sheet__icon { border-radius: var(--round); }
+.panel--ruler { overflow: hidden; }
+.tabs a, .facts > div, .fold, .badges li, .rows a, .rows button, .problems, .toast, .strip__day, .text-link { border-radius: var(--round-m); }
+.icon-button, .chip, .chip-streak, .checklist label, .rewards .is-open, .photo-pick button, .new-badge .badge-art, .stepper button, .toggle, .toggle button { border-radius: var(--round-s); }
+.photo-pick button { overflow: hidden; }
+.cal__day { border-radius: .625rem; }
+.tag { border-radius: .5rem; }
+.checklist input { border-radius: .375rem; }
+.scale, .legend li::before { border-radius: .25rem; }
+.ticks i { border-radius: .1875rem; }
+.slots i, .strip__day i, .switch, .switch::before { border-radius: 1rem; }
 
 @media (max-height: 720px) {
   .player__stage { min-height: 38dvh; }
