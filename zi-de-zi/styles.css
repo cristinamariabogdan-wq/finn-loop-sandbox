@@ -129,6 +129,13 @@ select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns
 button.text-link { border: 0; background: none; text-align: left; text-decoration: underline; }
 .hero__text .text-link { justify-self: center; margin-bottom: -.5rem; }
 
+/* moves shown on a program card under the mouse */
+.hero__preview { position: absolute; z-index: -1; inset: 0; background: var(--orange); opacity: 0; transition: opacity .22s ease; }
+.hero__preview.is-on { opacity: 1; }
+.hero__preview .figure { --torso: #fff; --far: rgb(13 13 13 / .42); position: absolute; top: 6%; left: 9%; width: 82%; }
+.hero__preview video { width: 100%; height: 100%; object-fit: cover; }
+.hero__preview:has(video)::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, var(--orange) 48%); } /* keeps the title readable */
+
 /* the trainer */
 .portrait { display: block; flex: none; width: 4rem; height: 4rem; border-radius: var(--round-m); object-fit: cover; }
 .portrait--big { width: 7rem; height: 7rem; border-radius: var(--round-l); }

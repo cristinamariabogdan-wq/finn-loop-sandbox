@@ -789,3 +789,10 @@ export function buildDemoState(program, today, { skipLast = false } = {}) {
   if (skipLast) state = { ...state, reserves: 0 };
   return { ...state, notice: null };
 }
+
+/** A few different moves that show what a program is like: the ones it repeats most, resting poses last. */
+export function previewMoves(program, count = 5) {
+  const moves = trainingWeekdays(program).flatMap((d) => program.days[d].exercises.map((e) => e.move)).filter((m) => Object.hasOwn(MOVES, m));
+  const weight = (move) => (RESTING_MOVES.includes(move) ? 0 : moves.filter((m) => m === move).length);
+  return [...new Set(moves)].sort((a, b) => weight(b) - weight(a)).slice(0, count);
+}

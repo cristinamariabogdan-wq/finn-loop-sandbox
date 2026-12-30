@@ -1,7 +1,7 @@
 // Zi de zi — screens and interactions. The rules live in logic.js, the figure in figure.js.
 import {
   STORAGE_KEY, READY_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES, PHOTOS, FILMS,
-  toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, programLength,
+  toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, previewMoves, programLength,
   workoutMinutes, workoutSteps, exerciseSeconds, repetitionAt, sideChangeAt, normalizeProgram, validateProgram, isSafeLink, musicLink, mergePrograms, createState, deserializeState,
   startProgram, sessionsDone, settle, describeWeek, nextTraining, completeWorkout, setFeeling, completeBreathing,
   tailorProgram, shortWorkout, shareOf, easierVersion, EASIER, GOALS, LEVELS, recommendProgram, startingPoint, withWarmup, restBefore, countsAsDone, sessionsTotal, deletedBuiltIns,
@@ -319,11 +319,85 @@ function programCards() {
   return `<ul class="programs">${programs().map(withWarmup).map((p) => {
     const longest = Math.max(...trainingWeekdays(p).map((d) => workoutMinutes(p.days[d])));
     const isActive = state.active?.programId === p.id && !state.active.finishedOn;
-    return `<li><a class="hero hero--card ${p.name.length > 24 ? "hero--long" : ""}" href="#program/${encodeURIComponent(p.id)}">${photo(photoOf(p))}${programVideo(p) ? `<span class="tag tag--video">${icon("play")}Video</span>` : ""}
+    return `<li><a class="hero hero--card ${p.name.length > 24 ? "hero--long" : ""}" data-program="${h(p.id)}" href="#program/${encodeURIComponent(p.id)}">${photo(photoOf(p))}${programVideo(p) ? `<span class="tag tag--video">${icon("play")}Video</span>` : ""}
       <span class="hero__text">${isActive ? '<em class="tag">Programul tău</em>' : ""}<strong>${h(p.name)}</strong>
       <span>${programLength(p)}. Până la ${minutesLabel(longest)} pe zi.</span></span></a></li>`;
   }).join("")}</ul>`;
 }
+
+const PREVIEW_MOVE_MS = 2400;
+let cardPreview = null;
+
+function stopPreview() {
+  if (!cardPreview) return;
+  clearInterval(cardPreview.timer);
+  const { layer } = cardPreview;
+  layer?.classList.remove("is-on");
+  setTimeout(() => layer?.remove(), 250);
+  cardPreview = null;
+}
+
+/** Under the mouse a card plays the trainer's own clip or, without one, a few moves from the program. */
+function startPreview(card) {
+  if (cardPreview?.card === card) return;
+  stopPreview();
+  const program = programById(card?.dataset.program);
+  if (!program || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const clip = program.video ? programVideo(program) : null;
+  const moves = previewMoves(program);
+  if (!clip?.isFile && !moves.length) return;
+  const layer = document.createElement("span");
+  layer.className = "hero__preview";
+  layer.setAttribute("aria-hidden", "true");
+  card.append(layer);
+  const preview = { card, layer, timer: 0 };
+  cardPreview = preview;
+  const show = () => layer.classList.add("is-on");
+
+  const drawMoves = () => {
+    let turn = 0;
+    const next = () => {
+      if (!layer.isConnected) { clearInterval(preview.timer); return; }
+      const move = moves[turn % moves.length];
+      turn += 1;
+      layer.innerHTML = figureSvg(move, { t: 0 });
+      const begin = performance.now();
+      animateFigure(layer.firstElementChild, () => ((performance.now() - begin) / PREVIEW_MOVE_MS) * MOVES[move].tempo);
+    };
+    next();
+    preview.timer = setInterval(next, PREVIEW_MOVE_MS);
+    layer.getBoundingClientRect(); // lets the fade start from invisible
+    show();
+  };
+
+  if (!clip?.isFile) { drawMoves(); return; }
+  const video = Object.assign(document.createElement("video"), { src: clip.src, muted: true, loop: true, playsInline: true });
+  video.addEventListener("playing", show, { once: true });
+  video.addEventListener("error", () => { if (cardPreview === preview && moves.length) drawMoves(); }, { once: true });
+  layer.append(video);
+  video.play().catch(() => {});
+}
+
+const cardAt = (event) => event.target.closest?.(".hero--card[data-program]") ?? null;
+const noMouse = () => matchMedia("(hover: none)").matches;
+view.addEventListener("pointerover", (event) => { if (event.pointerType === "mouse" && !noMouse()) startPreview(cardAt(event)); });
+view.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse" && !noMouse()) stopPreview(); });
+view.addEventListener("focusin", (event) => { if (event.target.matches(":focus-visible")) startPreview(cardAt(event)); });
+view.addEventListener("focusout", (event) => { if (cardAt(event)) stopPreview(); });
+
+/** Phones have no mouse: there the card that rests in the middle of the screen plays. */
+let restTimer = 0;
+function previewMiddleCard() {
+  clearTimeout(restTimer);
+  if (!noMouse()) return;
+  const middle = innerHeight * 0.45;
+  const card = [...view.querySelectorAll(".hero--card[data-program]")].find((c) => { const { top, bottom } = c.getBoundingClientRect(); return top <= middle && bottom >= middle; });
+  if (cardPreview && cardPreview.card !== card) stopPreview();
+  // The photo stays for a moment, and cards that only pass by do not start.
+  if (card && !cardPreview) restTimer = setTimeout(() => { if (card.isConnected && !document.hidden && !sheet.open) startPreview(card); }, 600);
+}
+window.addEventListener("scroll", previewMiddleCard, { passive: true });
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopPreview(); else previewMiddleCard(); });
 
 const guideLink = () => `<a class="panel guide-link" href="#intrebari"><strong>Nu știi ce să alegi?</strong><span>Două întrebări și îți spunem.</span></a>`;
 
@@ -1052,6 +1126,7 @@ function render() {
   const [name, id] = currentRoute();
   const focused = document.activeElement?.closest?.("[data-action]");
   const focusKey = focused && view.contains(focused) ? { ...focused.dataset } : null;
+  stopPreview();
   view.innerHTML = ROUTES[name](id);
   view.dataset.route = name;
   tabs.hidden = NO_TABS.includes(name);
@@ -1060,6 +1135,7 @@ function render() {
   const moving = view.querySelector(".player__stage .figure");
   // The workout clock moves the figure, so it stops with the pause and keeps pace with the count.
   animateFigure(moving, () => (ui.player ? secondsIn() : 0));
+  previewMiddleCard();
   if (focusKey) {
     [...view.querySelectorAll("[data-action]")].find((el) => Object.entries(focusKey).every(([k, v]) => el.dataset[k] === v))?.focus({ preventScroll: true });
   }
@@ -1283,11 +1359,35 @@ document.addEventListener("change", ({ target }) => {
   }
 });
 
-window.addEventListener("hashchange", () => { sheet.close(); renderPage(); });
+window.addEventListener("hashchange", () => { sheet.close(); renderPage(); openNewVersion(); });
 
 // ---------- start ----------
 
 window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); ui.installPrompt = event; });
+
+/** Phones keep an app open for days, so it looks for a newer version by itself. Matches the number in sw.js. */
+const VERSION = 12;
+const SEEN_KEY = "zi-de-zi.versiune";
+let newVersion = null;
+let lastLook = Date.now();
+
+async function lookForNewVersion(pause) {
+  if (Date.now() - lastLook < pause) return;
+  lastLook = Date.now();
+  try {
+    const file = await (await fetch("sw.js", { cache: "no-store" })).text();
+    const found = Number(file.match(/"zi-de-zi-(\d+)"/)?.[1]);
+    if (found > VERSION) { newVersion = found; openNewVersion(); }
+  } catch { /* no internet: look again later */ }
+}
+
+/** Reloads once per version, and never in the middle of something. */
+function openNewVersion() {
+  const busy = ui.player || ui.draft || ui.received || sheet.open || location.hash === "#gata" || document.activeElement?.matches("input, textarea, select");
+  if (!newVersion || busy || sessionStorage.getItem(SEEN_KEY) === String(newVersion)) return;
+  sessionStorage.setItem(SEEN_KEY, newVersion);
+  location.reload();
+}
 
 let shownDay = today();
 function wake() {
@@ -1328,8 +1428,11 @@ async function boot() {
   update(settle(state, activeProgram(), today()));
   renderPage();
   checkReminder();
-  setInterval(wake, 60000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); holdWorkout(); });
-  navigator.serviceWorker?.register("sw.js").catch(() => {});
+  setInterval(() => { wake(); lookForNewVersion(3600000); }, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) { wake(); lookForNewVersion(60000); }
+    holdWorkout();
+  });
+  navigator.serviceWorker?.register("sw.js", { updateViaCache: "none" }).catch(() => {});
 }
 boot();
