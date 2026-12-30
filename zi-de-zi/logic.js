@@ -9,6 +9,7 @@ export const READY_SECONDS = 10;
 export const REST_SECONDS = 15;
 export const SECONDS_PER_REP = 5;
 export const WORKOUT_POINTS = 50;
+export const SHORT_POINTS = 25;
 export const BREATHING_POINTS = 10;
 export const MAX_RESERVES = 2;
 export const RESERVE_EVERY = 7;
@@ -123,6 +124,88 @@ export function workoutMinutes(workout) {
   return Math.max(1, Math.round((work + rest) / 60));
 }
 
+// ---------- fitting a workout to the person ----------
+
+/** A gentler move for the same part of the body, for days when the planned one is too much. */
+export const EASIER = {
+  teaser: "rulare", abdomene: "gandac", bicicleta: "gandac", foarfeca: "gandac", coborari: "gandac", suta: "abdomene",
+  alpinist: "scandura", scandura: "echilibru", antebrate: "echilibru", atingeri: "echilibru", inot: "echilibru", lebada: "pisica",
+  flotari: "scandura", pike: "caine", triceps: "tractiuni",
+  genuflexiuni: "pod", fandari: "genuflexiuni", fandare_laterala: "genuflexiuni", scaun: "genuflexiuni", pod_picior: "pod", indreptari: "pod",
+  sarituri: "ridicari_laterale", genunchi_sus: "genuflexiuni",
+  spagat: "fandare_joasa", jumatate_spagat: "ischio", intindere_laterala: "fluture",
+};
+const SHORT_SECONDS = 300;
+const RESTING_MOVES = ["respiratie", "copil"];
+const FEELING_STEP = { "Ușor": 1, "Greu": -1 };
+
+/** From -2 (lighter) to 3 (harder): where the person started, moved by how each workout felt. */
+export function effortOf(state) {
+  if (!state.active) return 0;
+  return state.completions
+    .filter((c) => c.run === state.active.run)
+    .reduce((level, c) => Math.min(3, Math.max(-2, level + (FEELING_STEP[c.feeling] ?? 0))), state.active.effort ?? 0);
+}
+
+/** The gentler move takes exactly as long, so a running clock never jumps. */
+export function easierVersion(exercise) {
+  const move = EASIER[exercise.move];
+  if (!move) return exercise;
+  const { name, cue } = MOVES[move];
+  return { move, name, cue, seconds: exerciseSeconds(exercise), instead: exercise.move };
+}
+
+function scaleExercise(exercise, effort) {
+  if (!effort || RESTING_MOVES.includes(exercise.move)) return exercise;
+  const share = 1 + effort / 10;
+  return exercise.reps
+    ? { ...exercise, reps: Math.max(Math.min(4, exercise.reps), Math.round(exercise.reps * share)) }
+    : { ...exercise, seconds: Math.max(Math.min(15, exercise.seconds), Math.round((exercise.seconds * share) / 5) * 5) };
+}
+
+/** The trainer's program as this person does it: their level, and the gentler moves they chose. */
+export function tailorProgram(program, { effort = 0, easier = [] } = {}) {
+  const days = Object.fromEntries(Object.entries(program.days).map(([day, workout]) => [day, {
+    ...workout,
+    exercises: workout.exercises.map((e) => scaleExercise(e, effort)).map((e) => (easier.includes(e.move) ? easierVersion(e) : e)),
+  }]));
+  return { ...program, days };
+}
+
+/** About five minutes from the same workout, for days that leave no room for more. */
+export function shortWorkout(workout) {
+  const exercises = [];
+  let total = 0;
+  for (const exercise of workout.exercises) {
+    const next = total + exerciseSeconds(exercise) + (exercises.length ? REST_SECONDS : 0);
+    if (exercises.length >= 2 && next > SHORT_SECONDS) break;
+    exercises.push(exercise);
+    total = next;
+  }
+  return { ...workout, rounds: 1, exercises };
+}
+
+// ---------- choosing a program ----------
+
+export const GOALS = [
+  { photo: "centru", label: "Un abdomen mai puternic" },
+  { photo: "spate", label: "O postură mai bună" },
+  { photo: "forta", label: "Fesieri tonifiați" },
+  { photo: "picioare", label: "Picioare tonifiate" },
+  { photo: "umeri", label: "Brațe și umeri puternici" },
+  { photo: "spagat", label: "Flexibilitate și șpagat" },
+  { photo: "vara", label: "Tot corpul în formă" },
+];
+export const LEVELS = [
+  { id: "rar", label: "Rar sau deloc", effort: -1 },
+  { id: "uneori", label: "Din când în când", effort: 0 },
+  { id: "des", label: "De câteva ori pe săptămână", effort: 0 },
+];
+
+export function recommendProgram(programs, goal) {
+  return programs.find((p) => p.photo === goal) ?? programs[0];
+}
+
 const clampInt = (value, min, max, fallback) => {
   const n = Math.round(Number(value));
   return Number.isFinite(n) && n > 0 ? Math.min(max, Math.max(min, n)) : fallback;
@@ -230,6 +313,9 @@ export function createState(today) {
     reminderTime: "18:00",
     notifications: false,
     sound: true,
+    voice: true,
+    easier: [], // moves this person does in the gentler version
+    installHidden: false,
     active: null, // { programId, run, startDate, finishedOn }
     completions: [], // { run, programId, plannedDate, doneOn, minutes, points, feeling }
     breathing: [],
@@ -245,6 +331,7 @@ export function createState(today) {
     customPrograms: [],
     removedPrograms: [],
     trainerName: null,
+    trainerPhone: "",
     meals: null,
     rewards: null,
     shopping: [],
@@ -267,9 +354,9 @@ export function deserializeState(json, today) {
   }
 }
 
-export function startProgram(state, program, today) {
+export function startProgram(state, program, today, effort = 0) {
   const run = `${program.id}@${today}#${state.completions.length}`;
-  return { ...state, active: { programId: program.id, run, startDate: today, finishedOn: null }, notice: null };
+  return { ...state, active: { programId: program.id, run, startDate: today, finishedOn: null, effort }, notice: null };
 }
 
 export function sessionsDone(state) {
@@ -343,13 +430,13 @@ export function earnedBadges(stats) {
 }
 
 /** Record a finished workout. Doing the same planned day twice changes nothing. */
-export function completeWorkout(state, program, { plannedDate, today, minutes }) {
+export function completeWorkout(state, program, { plannedDate, today, minutes, short = false }) {
   if (!isRunning(state, program) || isDoneFor(state, plannedDate)) return { state, result: null };
 
   const firstToday = !movedOn(state, today);
   const streak = firstToday ? state.streak + 1 : state.streak;
   const streakBonus = firstToday ? 5 * Math.min(streak, 10) : 0;
-  const points = WORKOUT_POINTS + streakBonus;
+  const points = (short ? SHORT_POINTS : WORKOUT_POINTS) + streakBonus;
   const gotReserve = firstToday && streak % RESERVE_EVERY === 0 && state.reserves < MAX_RESERVES;
   const isComeback = firstToday && state.streak === 0 && state.missedDays.length > 0;
 
@@ -472,6 +559,130 @@ export function buildCalendar(state, program, today, stamp) {
     "END:VCALENDAR",
     "",
   ].map(icsFold).join("\r\n");
+}
+
+// ---------- moving things between phones ----------
+
+const isDate = (value) => typeof value === "string" && /^\d{4}-\d\d-\d\d$/.test(value);
+const count = (value, max = 1e6) => clampInt(value, 0, max, 0);
+const list = (value, max) => (Array.isArray(value) ? value.slice(0, max) : []);
+
+/** A phone number the way WhatsApp wants it: digits only, with the country in front. */
+export function phoneDigits(value) {
+  let digits = String(value ?? "").replace(/\D/g, "").replace(/^00/, "");
+  if (/^0\d{9}$/.test(digits)) digits = `4${digits}`;
+  return digits.length >= 8 && digits.length <= 15 ? digits : "";
+}
+
+function normalizeMeals(raw) {
+  if (!raw?.days || typeof raw.days !== "object") return null;
+  const days = {};
+  for (let day = 1; day <= 7; day += 1) {
+    days[day] = list(raw.days[day], 10).map((m) => ({
+      slot: text(m?.slot, 30), title: text(m?.title, 80), minutes: clampInt(m?.minutes, 1, 240, 10),
+      ingredients: list(m?.ingredients, 30).map((i) => text(i, 60)).filter(Boolean),
+    }));
+  }
+  return { note: text(raw.note, 200), days };
+}
+
+function normalizeRewards(raw) {
+  const clean = list(raw, 10).map((r, i) => ({ id: `r${i + 1}`, title: text(r?.title, 60), points: clampInt(r?.points, 1, 1e6, 500) })).filter((r) => r.title);
+  return clean.length ? clean : null;
+}
+
+const usablePrograms = (raw) => list(raw, 40).map(normalizeProgram).filter((p) => p.id && !validateProgram(p).length);
+
+/** What the trainer sends to clients: name, phone, programs, meals and rewards. Never the trainer's own history. */
+export function packSetup(state, trainerName, only) {
+  const base = { v: 1, trainer: trainerName, phone: state.trainerPhone };
+  if (only) return { ...base, programs: [only] };
+  return { ...base, programs: state.customPrograms, removed: state.removedPrograms, meals: state.meals, rewards: state.rewards };
+}
+
+/** Reads what arrived and keeps only what is known. Returns null when it is not from this app. */
+export function readSetup(raw) {
+  if (!raw || typeof raw !== "object" || raw.v !== 1) return null;
+  return {
+    trainer: text(raw.trainer, 40), phone: phoneDigits(raw.phone), programs: usablePrograms(raw.programs),
+    removed: list(raw.removed, 40).map((id) => text(id, 60)).filter(Boolean), meals: normalizeMeals(raw.meals), rewards: normalizeRewards(raw.rewards),
+  };
+}
+
+export function applySetup(state, setup) {
+  const arrived = new Set(setup.programs.map((p) => p.id));
+  const running = state.active && !state.active.finishedOn ? state.active.programId : null;
+  return {
+    ...state,
+    trainerName: setup.trainer || state.trainerName,
+    trainerPhone: setup.phone || state.trainerPhone,
+    customPrograms: [...state.customPrograms.filter((p) => !arrived.has(p.id)), ...setup.programs],
+    removedPrograms: [...new Set([...state.removedPrograms.filter((id) => !arrived.has(id)), ...setup.removed.filter((id) => id !== running)])],
+    meals: setup.meals ?? state.meals,
+    rewards: setup.rewards ?? state.rewards,
+  };
+}
+
+export const packBackup = (state) => JSON.stringify({ app: "zi-de-zi", v: 1, state });
+
+/** Opens a saved copy. Every field is checked, because a file can come from anywhere. Returns null if it is not a copy. */
+export function readBackup(json, today) {
+  let raw;
+  try {
+    raw = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  if (raw?.app !== "zi-de-zi" || !raw.state || typeof raw.state !== "object") return null;
+  const s = raw.state;
+  const fresh = createState(today);
+  const dates = (value) => list(value, 5000).filter(isDate);
+  const { active, stats } = s;
+  return {
+    ...fresh,
+    name: text(s.name, 30),
+    reminderTime: /^\d\d:\d\d$/.test(s.reminderTime) ? s.reminderTime : fresh.reminderTime,
+    sound: s.sound !== false,
+    voice: s.voice !== false,
+    easier: list(s.easier, 60).filter((move) => Object.hasOwn(EASIER, move)),
+    active: active && isDate(active.startDate) && text(active.programId, 60)
+      ? { programId: text(active.programId, 60), run: text(active.run, 120), startDate: active.startDate, finishedOn: isDate(active.finishedOn) ? active.finishedOn : null, effort: Math.min(1, Math.max(-1, Math.round(Number(active.effort)) || 0)) }
+      : null,
+    completions: list(s.completions, 5000).filter((c) => isDate(c?.doneOn) && isDate(c.plannedDate)).map((c) => ({
+      run: text(c.run, 120), programId: text(c.programId, 60), plannedDate: c.plannedDate, doneOn: c.doneOn, minutes: count(c.minutes, 1000), points: count(c.points, 1000),
+      feeling: ["Ușor", "Potrivit", "Greu"].includes(c.feeling) ? c.feeling : null,
+    })),
+    breathing: dates(s.breathing),
+    settledThrough: isDate(s.settledThrough) ? s.settledThrough : fresh.settledThrough,
+    streak: count(s.streak),
+    reserves: count(s.reserves, MAX_RESERVES),
+    savedDays: dates(s.savedDays),
+    missedDays: dates(s.missedDays),
+    stats: Object.fromEntries(Object.keys(fresh.stats).map((key) => [key, count(stats?.[key])])),
+    points: count(s.points),
+    badges: BADGES.map((b) => b.id).filter((id) => list(s.badges, 50).includes(id)),
+    customPrograms: usablePrograms(s.customPrograms),
+    removedPrograms: list(s.removedPrograms, 40).map((id) => text(id, 60)).filter(Boolean),
+    trainerName: text(s.trainerName, 40) || null,
+    trainerPhone: text(s.trainerPhone, 20),
+    meals: normalizeMeals(s.meals),
+    rewards: normalizeRewards(s.rewards),
+    shopping: list(s.shopping, 300).map((i) => text(i, 60)).filter(Boolean),
+  };
+}
+
+/** A short message about the week, ready to send to the trainer. */
+export function weeklyReport(state, program, trainerName, today) {
+  const week = state.completions.filter((c) => weekDates(today).includes(c.doneOn));
+  const minutes = week.reduce((sum, c) => sum + c.minutes, 0);
+  const lines = [
+    `Bună, ${trainerName}! Săptămâna mea:`,
+    `${countLabel(week.length, "antrenament", "antrenamente")}, ${countLabel(minutes, "minut", "minute")}. Serie de ${state.streak}.`,
+  ];
+  if (program) lines.push(`${program.name}: ${sessionsDone(state)} din ${totalSessions(program)}.`);
+  const feeling = week.at(-1)?.feeling;
+  if (feeling) lines.push(`Ultima dată a fost ${feeling.toLocaleLowerCase("ro")}.`);
+  return lines.join("\n");
 }
 
 // ---------- meals ----------

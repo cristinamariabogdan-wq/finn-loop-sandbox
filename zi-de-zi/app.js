@@ -4,9 +4,13 @@ import {
   toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, totalSessions, programLength,
   workoutMinutes, workoutSteps, exerciseSeconds, repetitionAt, sideChangeAt, normalizeProgram, validateProgram, isSafeLink, musicLink, mergePrograms, createState, deserializeState,
   startProgram, sessionsDone, settle, describeWeek, nextTraining, completeWorkout, setFeeling, completeBreathing,
+  tailorProgram, shortWorkout, effortOf, easierVersion, EASIER, GOALS, LEVELS, recommendProgram,
+  packSetup, readSetup, applySetup, packBackup, readBackup, phoneDigits, weeklyReport,
   weeklyMinutes, recentDays, reminderFor, buildCalendar, shoppingList, buildDemoState,
 } from "./logic.js";
 import { MOVES, figureSvg, animateFigure } from "./figure.js";
+import { say, hush, canSpeak } from "./voice.js";
+import { encode, decode, shareFile, shareText, streakPicture } from "./share.js";
 import { dial, steps, ruler, ticks } from "./charts.js";
 
 const view = document.getElementById("view");
@@ -26,7 +30,13 @@ const minutesLabel = (n) => countLabel(n, "minut", "minute");
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const programs = () => mergePrograms(content.programs, state.customPrograms, state.removedPrograms);
 const programById = (id) => programs().find((p) => p.id === id);
-const activeProgram = () => (state.active ? programById(state.active.programId) : undefined);
+/** The active program comes back fitted to this person: their level and their gentler moves. */
+const shownProgram = (id) => {
+  const program = programById(id);
+  const running = program && state.active?.programId === id && !state.active.finishedOn;
+  return running ? tailorProgram(program, { effort: effortOf(state), easier: state.easier }) : program;
+};
+const activeProgram = () => (state.active ? shownProgram(state.active.programId) : undefined);
 const trainer = () => state.trainerName || content.trainerName;
 const meals = () => state.meals ?? content.meals;
 const rewards = () => state.rewards ?? content.rewards;
@@ -102,13 +112,43 @@ function welcomeView() {
     <form data-form="welcome">
       <label class="field"><span>Cum te cheamă?</span>
         <input name="name" autocomplete="given-name" maxlength="30" required /></label>
-      <button class="button button--orange">Alege un program</button>
+      <button class="button button--orange">Continuă</button>
     </form>
-    <a class="text-link" href="#studio">Sunt antrenor</a></div>
+    <div class="welcome__links"><button type="button" class="text-link" data-action="open-restore">Am o copie salvată</button><a class="text-link" href="#studio">Sunt antrenor</a></div></div>
   </section>`;
 }
 
+// ---------- choosing a program ----------
+
+/** Two questions, then one suggestion. The answers live in the address, so the phone's back button works. */
+function guideView(answers = "") {
+  const [goal, level] = answers.split("-");
+  const program = GOALS.some((g) => g.photo === goal) && recommendProgram(programs(), goal);
+  if (!program) {
+    return `${topbar("Ce vrei să obții?", "programe")}<ul class="choices">${GOALS.map((g) =>
+      `<li><a href="#intrebari/${g.photo}">${photo(g.photo)}<span>${g.label}</span></a></li>`).join("")}</ul>
+      <a class="button button--quiet" href="#programe">Vezi toate programele</a>`;
+  }
+  const chosen = LEVELS.find((l) => l.id === level);
+  if (!chosen) {
+    return `${topbar("Cât de des faci mișcare?", "intrebari")}<ul class="choices choices--plain">${LEVELS.map((l) =>
+      `<li><a href="#intrebari/${goal}-${l.id}">${l.label}</a></li>`).join("")}</ul>`;
+  }
+  const longest = Math.max(...trainingWeekdays(program).map((d) => workoutMinutes(program.days[d])));
+  return `<section class="hero hero--program">${photo(photoOf(program))}<a class="icon-button" href="#intrebari/${goal}" aria-label="Înapoi">${icon("back")}</a>${videoButton(program)}
+      <div class="hero__text"><p>Ți se potrivește</p><h1>${h(program.name)}</h1></div></section>
+    <ul class="reasons"><li>${programLength(program)}, câte ${countLabel(trainingWeekdays(program).length, "zi", "zile")} pe săptămână</li>
+      <li>Până la ${minutesLabel(longest)} pe zi${longest > SHORT_FROM ? ", cu variantă de 5 minute în zilele pline" : ""}</li>
+      <li>${chosen.effort < 0 ? "Începi mai ușor, apoi crește" : "Se schimbă"} după cum te simți la antrenamente</li></ul>
+    ${button("Începe programul", "choose-program", { data: `data-id="${h(program.id)}" data-effort="${chosen.effort}"` })}
+    <a class="button button--quiet" href="#program/${encodeURIComponent(program.id)}">Vezi antrenamentele</a>
+    <a class="button button--quiet" href="#programe">Vezi toate programele</a>
+    <p class="hint">Oprește-te dacă te doare ceva. Dacă ai o problemă de sănătate, întreabă întâi medicul.</p>`;
+}
+
 // ---------- today ----------
+
+const SHORT_FROM = 7; // minutes from which a workout also has a five-minute version
 
 const DAY_LABEL = {
   done: "terminat", planned: "planificat", today: "de făcut azi", rest: "odihnă", before: "înainte de start", missed: "sărit", saved: "sărit, serie salvată",
@@ -133,10 +173,14 @@ function dayHero(day, program) {
     done: day.isToday && next ? `Gata pe azi. Ne vedem ${WEEKDAYS[weekdayOf(next) - 1]}.` : "Terminat",
     missed: "Sărit. Îl poți recupera azi.", saved: "Sărit, dar seria a rămas. Îl poți recupera azi.", before: "Înainte de start",
   }[day.status] ?? facts;
-  const main = day.status === "today" ? "Începe" : ["missed", "saved"].includes(day.status) ? "Recuperează" : "";
-  return `<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>${name}</p><h2>${h(day.workout.title)}</h2><p>${line}</p>
-    <div class="hero__actions">${main ? button(main, "start-workout", { data: `data-date="${day.date}"` }) : ""}
-    ${button("Vezi exercițiile", "preview", { kind: "button--clear", data: `data-date="${day.date}"` })}</div></div></section>`;
+  const open = ["today", "missed", "saved"].includes(day.status);
+  const left = open && unfinishedWorkout(day);
+  const main = !open ? "" : left ? "Continuă" : day.status === "today" ? "Începe" : "Recuperează";
+  const short = open && !left && workoutMinutes(day.workout) > SHORT_FROM;
+  return `<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>${name}</p><h2>${h(day.workout.title)}</h2><p>${left ? `Ai rămas la exercițiul ${left.index + 1} din ${left.total}` : line}</p>
+    <div class="hero__actions">${main ? button(main, left ? "resume-workout" : "start-workout", { data: `data-date="${day.date}"` }) : ""}
+    ${button("Vezi exercițiile", "preview", { kind: "button--clear", data: `data-date="${day.date}"` })}</div>
+    ${short ? `<button type="button" class="text-link" data-action="start-workout" data-date="${day.date}" data-short="1">Am doar 5 minute</button>` : ""}</div></section>`;
 }
 
 const nextReward = () => rewards().filter((r) => r.points > state.points).sort((a, b) => a.points - b.points)[0];
@@ -153,10 +197,35 @@ function statPanels() {
   </section>`;
 }
 
+const isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+/** On an iPhone the installed app starts empty, so the advice comes before there is much to lose. */
+function installCard() {
+  const isPhone = matchMedia("(pointer: coarse)").matches;
+  if (demo !== null || state.installHidden || isInstalled() || !isPhone || (!isApple() && !state.stats.workouts)) return "";
+  return `<section class="panel install"><h2>Pune aplicația pe ecranul principal</h2><p>Se deschide dintr-o atingere și progresul tău e mai în siguranță.</p>
+    <div class="hero__actions">${button("Arată-mi cum", "install")}${button("Nu acum", "hide-install", { kind: "button--white" })}</div></section>`;
+}
+
+function openInstall() {
+  if (ui.installPrompt) {
+    ui.installPrompt.prompt();
+    ui.installPrompt = null;
+    return;
+  }
+  const keep = isApple() && (state.stats.workouts || state.active);
+  openSheet(`<h2>Pe ecranul principal</h2><ol class="how">
+    ${keep ? "<li>Salvează întâi o copie. Pe iPhone, aplicația de pe ecranul principal pornește goală.</li>" : ""}
+    ${isApple() ? "<li>Deschide pagina în Safari și atinge Distribuie, pătratul cu săgeata în sus.</li><li>Alege „Adaugă la ecranul principal”.</li>" : "<li>Atinge meniul browserului, cele trei puncte.</li><li>Alege „Adaugă pe ecranul de pornire” sau „Instalează aplicația”.</li>"}
+    ${keep ? "<li>Deschide aplicația de acolo și alege „Am o copie salvată”.</li>" : ""}</ol>
+    ${keep ? button("Salvează o copie", "save-backup") : ""}${button("Am înțeles", "close-sheet", { kind: keep ? "button--quiet" : "" })}`);
+}
+
 function todayView() {
   const program = activeProgram();
   const head = `<header class="page-head"><h1>Bună, ${h(state.name)}</h1><button type="button" class="chip-streak" data-action="explain-streak" aria-label="Serie de ${state.streak}">${icon("flame")}<b>${state.streak}</b></button></header>`;
-  if (!program) return `${head}<p class="lead">Alege un program și îți așezăm antrenamentele pe zile.</p>${programCards()}`;
+  if (!program) return `${head}<p class="lead">Alege un program și îți așezăm antrenamentele pe zile.</p>${guideLink()}${programCards()}`;
   const done = sessionsDone(state);
   const total = totalSessions(program);
   if (state.active.finishedOn) {
@@ -165,7 +234,7 @@ function todayView() {
   }
   const week = describeWeek(state, program, today());
   const day = week.find((d) => d.date === ui.day) ?? week.find((d) => d.isToday);
-  return `${head}${weekStrip(week, day.date)}${dayHero(day, program)}${statPanels()}
+  return `${head}${weekStrip(week, day.date)}${dayHero(day, program)}${installCard()}${statPanels()}
     <a class="panel panel--wide" href="#program/${encodeURIComponent(program.id)}"><h2>${h(program.name)}</h2><p class="panel__side">${done} din ${total}</p>${ticks(done, total)}</a>`;
 }
 
@@ -177,11 +246,21 @@ const exerciseList = (program, day, date = "") => `<ul class="exercises">${progr
 
 const videoLink = (link) => `<a class="text-link" href="${h(link)}" target="_blank" rel="noopener noreferrer">Vezi video</a>`;
 
+/** In the active program every hard move can be traded for a gentler one, and back. */
+function easierSwitch(e, { program, day, index, date }) {
+  if (state.active?.programId !== program || state.active.finishedOn) return "";
+  const move = e.instead ?? e.move;
+  if (!EASIER[move]) return "";
+  const label = e.instead ? `Revino la ${MOVES[move].name}` : `Prea greu? Fă ${MOVES[EASIER[move]].name}`;
+  return button(label, "toggle-easier", { kind: "button--soft", data: `data-move="${move}" data-program="${h(program)}" data-day="${day}" data-index="${index}" data-date="${date}"` });
+}
+
 function openExercise({ program, day, index, date }) {
-  const e = programById(program)?.days[day]?.exercises[index];
+  const e = shownProgram(program)?.days[day]?.exercises[index];
   if (!e) return;
   openSheet(`${MOVES[e.move] ? `<div class="demo">${figureSvg(e.move)}</div>` : ""}<p class="sheet__kicker">${amount(e)}</p><h2>${h(e.name)}</h2><p>${h(e.cue)}</p>
     ${e.video && isSafeLink(e.video) ? videoLink(e.video) : ""}
+    ${easierSwitch(e, { program, day, index, date })}
     ${date ? button("Înapoi la listă", "preview", { data: `data-date="${date}"` }) : button("Închide", "close-sheet")}`);
 }
 
@@ -217,6 +296,7 @@ function openPreview(date) {
   if (!day?.workout) return;
   const canStart = ["today", "missed", "saved"].includes(day.status);
   openSheet(`<p class="sheet__kicker">${capital(WEEKDAYS[day.weekday - 1])}, ${minutesLabel(workoutMinutes(day.workout))}${roundsLabel(day.workout)}</p><h2>${h(day.workout.title)}</h2>
+    ${effortOf(state) ? `<p class="sheet__kicker">${effortOf(state) > 0 ? "Puțin mai mult" : "Puțin mai ușor"} decât la început, după cum te-ai simțit.</p>` : ""}
     ${exerciseList(program, day.weekday, date)}
     ${canStart ? button(day.status === "today" ? "Începe" : "Recuperează acum", "start-workout", { data: `data-date="${date}" autofocus` }) : ""}
     ${button("Închide", "close-sheet", { kind: "button--quiet" })}`);
@@ -234,13 +314,15 @@ function programCards() {
   }).join("")}</ul>`;
 }
 
+const guideLink = () => `<a class="panel guide-link" href="#intrebari"><strong>Nu știi ce să alegi?</strong><span>Două întrebări și îți spunem.</span></a>`;
+
 function programsView() {
-  return `<h1>Programe</h1><p class="lead">Pregătite de ${h(trainer())}.</p>${programCards()}
-    <label class="button button--quiet file-button">Adaugă un program primit<input type="file" accept=".json,application/json" data-import /></label>`;
+  return `<h1>Programe</h1><p class="lead">Pregătite de ${h(trainer())}.</p>${guideLink()}${programCards()}
+    ${button("Am primit ceva de la antrenor", "open-receive", { kind: "button--quiet" })}`;
 }
 
 function programView(id) {
-  const p = programById(id);
+  const p = shownProgram(id);
   if (!p) return `${topbar("Program", "programe")}<p>Programul nu mai există. Alege altul din listă.</p>`;
   const isActive = state.active?.programId === id && !state.active.finishedOn;
   return `<section class="hero hero--program">${photo(photoOf(p))}<a class="icon-button" href="#programe" aria-label="Înapoi">${icon("back")}</a>${videoButton(p)}
@@ -252,10 +334,11 @@ function programView(id) {
     <div class="sticky-action">${isActive ? '<a class="button" href="#azi">Continuă programul</a>' : button("Începe programul", "choose-program", { data: `data-id="${h(id)}"` })}</div>`;
 }
 
-function chooseProgram(id) {
+function chooseProgram(id, effort = 0) {
   const program = programById(id);
   const begin = () => {
-    update(startProgram(state, program, today()));
+    update(startProgram(state, program, today(), Number(effort)));
+    navigator.storage?.persist?.().catch(() => {}); // asks the phone not to clear the history
     ui.afterPage = () => openReminderSheet(true);
     go("azi");
   };
@@ -276,23 +359,6 @@ function openReminderSheet(isStart = false) {
 function readTime() {
   const value = document.getElementById("reminder-time")?.value;
   if (/^\d\d:\d\d$/.test(value ?? "")) update({ ...state, reminderTime: value });
-}
-
-async function shareFile(name, type, data) {
-  const file = new File([data], name, { type });
-  if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return;
-    } catch (error) {
-      if (error.name === "AbortError") return;
-    }
-  }
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(file);
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
 
 async function toggleNotifications() {
@@ -374,29 +440,67 @@ const SOUNDS = {
 
 const keepAwake = () => navigator.wakeLock?.request("screen").then((lock) => { wakeLock = lock; }).catch(() => {});
 
+/** The voice waits for the tone to end. Silent when sound is off or the phone has no Romanian voice. */
+const speak = (words, delay = 700) => { if (state.sound && state.voice) say(words, delay); };
+const spokenAmount = (e) => (e.seconds ? countLabel(e.seconds, "secundă", "secunde") : countLabel(e.reps, "repetare", "repetări"));
+
+// A stopped workout can be picked up later the same day.
+const UNFINISHED_KEY = "zi-de-zi.antrenament";
+
+function keepPlace() {
+  const { kind, date, short, index, phase, played, startedOn, exercises } = ui.player;
+  if (kind !== "workout" || demo !== null) return;
+  const place = { run: state.active.run, date, short, startedOn, played, total: exercises.length, index: index + (phase === "rest" ? 1 : 0) };
+  try {
+    localStorage.setItem(UNFINISHED_KEY, JSON.stringify(place));
+  } catch { /* only a convenience */ }
+}
+const forgetPlace = () => { if (demo === null) localStorage.removeItem(UNFINISHED_KEY); };
+
+function unfinishedWorkout(day) {
+  if (demo !== null) return null;
+  try {
+    const place = JSON.parse(localStorage.getItem(UNFINISHED_KEY));
+    const fits = place?.run === state.active.run && place.date === day.date && place.startedOn === today() && place.index > 0;
+    const total = fits ? workoutSteps(place.short ? shortWorkout(day.workout) : day.workout).length : 0;
+    return fits && total === place.total && place.index < total ? place : null;
+  } catch {
+    return null;
+  }
+}
+
 function startPlayer(player) {
   sheet.close();
   wakeSound();
-  ui.player = { index: 0, paused: false, startedAt: Date.now(), startedOn: today(), ...player };
+  ui.player = { index: 0, paused: false, played: 0, startedOn: today(), ...player };
+  const first = ui.player.exercises[ui.player.index];
+  if (player.kind === "workout") speak(`${player.index ? "Continuăm" : "Începem"} cu ${first.name}. ${spokenAmount(first)}.`, 0);
   keepAwake();
   beginPhase("ready");
   go("antrenament");
 }
 
-function startWorkout(date) {
+function startWorkout(date, { short = false, resume = false } = {}) {
   update(settle(state, activeProgram(), today()));
-  const workout = activeProgram()?.days[weekdayOf(date)];
-  if (workout) startPlayer({ kind: "workout", date, title: workout.title, exercises: workoutSteps(workout) });
+  const planned = activeProgram()?.days[weekdayOf(date)];
+  if (!planned) return;
+  const place = resume ? unfinishedWorkout({ date, workout: planned }) : null;
+  const isShort = place ? Boolean(place.short) : short;
+  const workout = isShort ? shortWorkout(planned) : planned;
+  startPlayer({ kind: "workout", date, short: isShort, title: workout.title, exercises: workoutSteps(workout), ...(place && { index: place.index, played: place.played }) });
 }
 
 function beginPhase(phase) {
   const player = ui.player;
+  if (player.phase && player.phase !== "ready") player.played += secondsIn();
   player.phase = phase;
   player.paused = false;
   player.total = { ready: READY_SECONDS, rest: REST_SECONDS }[phase] ?? exerciseSeconds(player.exercises[player.index]);
   player.endAt = Date.now() + player.total * 1000;
   player.beeped = 4; // the last three seconds are counted out loud
   player.switched = false;
+  player.told = false;
+  keepPlace();
   clearInterval(ticker);
   ticker = setInterval(tick, 100);
 }
@@ -429,7 +533,12 @@ function tick() {
   if (change && !player.switched && secondsIn() >= change) {
     player.switched = true;
     SOUNDS.sides();
+    speak("Cealaltă parte.");
     view.querySelector(".player__stage")?.classList.add("is-flipped");
+  }
+  if (player.phase === "work" && player.kind === "workout" && player.total >= 40 && !player.told && second === 10) {
+    player.told = true;
+    speak("Încă zece secunde.", 0);
   }
   const time = view.querySelector("[data-time]");
   if (time) {
@@ -447,15 +556,40 @@ function advance() {
   if (player.phase === "work") {
     if (player.index === player.exercises.length - 1) {
       SOUNDS.finish();
+      if (player.kind === "workout") speak("Gata. Bravo!", 1300);
+      player.played += secondsIn();
       return finishPlayer();
     }
     SOUNDS.rest();
     beginPhase("rest");
+    const next = shownExercise();
+    speak(`Pauză. Urmează ${next.name}. ${spokenAmount(next)}.`);
   } else {
     if (player.phase === "rest") player.index += 1;
     SOUNDS.go();
     beginPhase("work");
   }
+  render();
+}
+
+/** Starts the exercise again; right at its beginning, goes to the one before. */
+function stepBack() {
+  const { player } = ui;
+  if (player.phase === "work" && secondsIn() < 3 && player.index > 0) player.index -= 1;
+  hush();
+  beginPhase("work");
+  render();
+}
+
+/** Swaps the move on screen, and wherever it comes back, without touching the clock. */
+function goEasier() {
+  const { player } = ui;
+  const { move } = shownExercise();
+  if (!EASIER[move]) return;
+  update({ ...state, easier: [...new Set([...state.easier, move])] });
+  player.exercises = player.exercises.map((e) => (e.move === move ? easierVersion(e) : e));
+  player.switched = false;
+  speak(`${shownExercise().name}.`, 0);
   render();
 }
 
@@ -467,19 +601,18 @@ function stopPlayer() {
 }
 
 function finishPlayer() {
-  const { kind, date, exercises, startedAt, startedOn } = ui.player;
+  const { kind, date, short, played, startedOn } = ui.player;
   stopPlayer();
   if (kind === "breathing") {
     update(completeBreathing(state, today()));
     toast(`${BREATHING_POINTS} puncte. Odihnă plăcută.`);
     return go("azi");
   }
-  // A phone left on the mat should not count as an hour of training.
-  const planned = workoutMinutes({ exercises });
-  const minutes = Math.max(1, Math.min(Math.round((Date.now() - startedAt) / 60000), planned * 2));
+  forgetPlace();
+  const minutes = Math.max(1, Math.round(played / 60)); // pauses do not count
   const program = activeProgram();
   // The workout belongs to the day it began, even if it ends after midnight.
-  const { state: next, result } = completeWorkout(state, program, { plannedDate: date, today: startedOn, minutes });
+  const { state: next, result } = completeWorkout(state, program, { plannedDate: date, today: startedOn, minutes, short });
   update(settle(next, activeProgram(), today()));
   ui.result = result;
   go(result ? "gata" : "azi");
@@ -491,7 +624,8 @@ function playerView() {
   const exercise = shownExercise();
   const total = exercises.length;
   const doneSteps = index + (phase === "rest" ? 1 : 0);
-  const title = { ready: "Pregătește-te. Începem cu", rest: "Pauză. Urmează" }[phase] ?? `Exercițiul ${index + 1} din ${total}`;
+  const easier = player.kind === "workout" && phase !== "ready" && EASIER[exercise.move];
+  const title = { ready: index ? "Pregătește-te. Continuăm cu" : "Pregătește-te. Începem cu", rest: "Pauză. Urmează" }[phase] ?? `Exercițiul ${index + 1} din ${total}`;
   const skip = { ready: "Începe acum", rest: "Sari peste pauză" }[phase] ?? "Sari peste";
   const music = player.kind === "workout" && `href="${h(musicLink(activeProgram()))}" target="_blank" rel="noopener noreferrer"`;
   return `<section class="player ${phase === "work" ? "" : "player--rest"}">
@@ -506,9 +640,10 @@ function playerView() {
       <h1>${h(exercise.name)}</h1>
       ${phase === "ready" && music ? `<a class="text-link" ${music}>Pornește muzica în Spotify</a>` : `<p class="player__cue">${h(exercise.cue)}</p>`}
       ${exercise.video && isSafeLink(exercise.video) ? videoLink(exercise.video) : ""}
+      ${easier ? `<button type="button" class="text-link" data-action="go-easier">Prea greu? Fă ${MOVES[easier].name}</button>` : ""}
       <div class="player__count"><p class="number number--huge" data-time>${timeLabel(secondsLeft())}</p>
         <p class="unit" data-pace>${paceLabel()}</p><div class="scale" data-ring style="--done:${1 - secondsLeft() / player.total}"></div></div>
-      <div class="player__actions">${button(skip, "next-step", { kind: "button--grey" })}${button(paused ? "Continuă" : "Pauză", "toggle-pause")}</div></div>
+      <div class="player__actions"><button type="button" class="button button--grey" data-action="step-back" aria-label="Ia exercițiul de la început">${icon("again")}</button>${button(skip, "next-step", { kind: "button--grey" })}${button(paused ? "Continuă" : "Pauză", "toggle-pause")}</div></div>
   </section>`;
 }
 
@@ -520,6 +655,7 @@ function togglePause() {
   } else {
     player.left = secondsLeft();
     player.paused = true;
+    hush();
   }
   render();
 }
@@ -539,7 +675,8 @@ function resultView() {
     ${r.newBadges.map((id) => `<p class="new-badge">${badgeArt(BADGES.find((b) => b.id === id))}<span>Insignă nouă<strong>${BADGES.find((b) => b.id === id).name}</strong></span></p>`).join("")}
     <fieldset class="feeling"><legend>Cum a fost?</legend>${["Ușor", "Potrivit", "Greu"].map((f) =>
       `<button type="button" class="chip" data-action="feeling" data-value="${f}" aria-pressed="${ui.feeling === f}">${f}</button>`).join("")}</fieldset>
-    <a class="button" href="#azi">Gata pe azi</a></section>`;
+    ${ui.feeling && !r.finished ? `<p role="status">${{ "Ușor": "Data viitoare facem puțin mai mult.", "Potrivit": "Păstrăm ritmul.", "Greu": "Data viitoare facem puțin mai puțin." }[ui.feeling]}</p>` : ""}
+    <a class="button" href="#azi">Gata pe azi</a>${button("Distribuie seria", "share-streak", { kind: "button--quiet" })}</section>`;
 }
 
 // ---------- meals ----------
@@ -595,6 +732,7 @@ function progressView() {
     <section class="grid"><div class="panel panel--tall"><h2>Ultimele 30 de zile</h2>${streakDial()}</div>
       <div class="panel"><h2>Antrenamente</h2><p class="number">${stats.workouts}</p><p class="panel__note">${minutesLabel(stats.minutes)} în total</p></div>
       <div class="panel"><h2>Cea mai lungă serie</h2><p class="number">${stats.bestStreak}</p></div></section>
+    <section class="hero__actions">${button("Scrie antrenorului", "send-report")}${state.streak ? button("Distribuie seria", "share-streak", { kind: "button--soft" }) : ""}</section>
     ${monthCalendar()}
     <section class="panel"><h2>Recompense de la ${h(trainer())}</h2>
       <p class="number number--big">${state.points} <small>puncte</small></p>
@@ -610,7 +748,13 @@ function settingsView() {
       <button type="button" data-action="open-reminder"><span>Ora de antrenament</span><b>${h(state.reminderTime)}</b></button>
       <button type="button" role="switch" aria-checked="${state.notifications}" data-action="toggle-notifications"><span>Notificări când aplicația e deschisă</span><i class="switch"></i></button>
       <button type="button" role="switch" aria-checked="${state.sound}" data-action="toggle-sound"><span>Sunet la antrenament</span><i class="switch"></i></button>
+      <button type="button" role="switch" aria-checked="${state.voice}" data-action="toggle-voice"><span>Voce care anunță exercițiile</span><i class="switch"></i></button>
+      <button type="button" data-action="save-backup"><span>Salvează o copie a progresului</span></button>
+      <button type="button" data-action="open-restore"><span>Pune înapoi o copie</span></button>
+      ${isInstalled() ? "" : '<button type="button" data-action="install"><span>Pune aplicația pe ecranul principal</span></button>'}
       <a href="#studio"><span>Zona antrenorului</span></a></section>
+    ${state.voice && !canSpeak() ? '<p class="hint">Telefonul acesta nu are o voce în română, așa că auzi doar bipurile.</p>' : ""}
+    <p class="hint">Progresul stă doar pe telefonul tău. O copie te ajută dacă îl schimbi.</p>
     <p class="hint">Alertele din calendar vin și când aplicația e închisă. Notificările directe au nevoie de aplicația deschisă în fundal.</p>
     ${button("Șterge tot și ia-o de la capăt", "reset", { kind: "button--quiet button--danger-text" })}`;
 }
@@ -620,6 +764,8 @@ function settingsView() {
 function studioView() {
   return `${topbar("Zona antrenorului", state.name ? "setari" : "bun-venit")}
     <label class="field"><span>Numele afișat clienților</span><input data-setting="trainerName" maxlength="40" value="${h(trainer())}" /></label>
+    <label class="field"><span>Telefon pentru WhatsApp</span><input data-setting="trainerPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="07xx xxx xxx" value="${h(state.trainerPhone)}" /></label>
+    <section class="panel send-all"><h2>Trimite totul clienților</h2><p>Un singur link cu numele, telefonul, programele, mesele și recompensele tale. După ce schimbi ceva, trimite-l din nou.</p>${button("Trimite linkul", "send-setup")}</section>
     <section><h2>Programe</h2><ul class="studio-list">${programs().map((p) => `<li><div><strong>${h(p.name)}</strong><span>${daysLabel(p)}. ${programLength(p)}.</span></div>
       <div class="studio-list__actions"><a class="button button--soft button--small" href="#editor/${encodeURIComponent(p.id)}">Editează</a>${button("Trimite", "send-program", { kind: "button--soft button--small", data: `data-id="${h(p.id)}"` })}</div></li>`).join("")}</ul>
       ${button("Program nou", "new-program")}</section>
@@ -720,6 +866,78 @@ function storeProgram(program) {
   });
 }
 
+async function openReceived(code) {
+  try {
+    ui.received = readSetup(await decode(code));
+  } catch {
+    ui.received = null;
+  }
+  if (ui.received) return go("primit");
+  toast("Linkul nu e întreg. Cere-l din nou de la antrenor.");
+  go("azi");
+}
+
+function acceptSetup() {
+  if (!state.name) { // asked first who they are, then everything is added
+    ui.waitingName = true;
+    return go("bun-venit");
+  }
+  const { programs: arrived } = ui.received;
+  update(applySetup(state, ui.received));
+  ui.received = null;
+  ui.waitingName = false;
+  toast("Adăugat.");
+  go(arrived.length === 1 ? `program/${encodeURIComponent(arrived[0].id)}` : state.active ? "azi" : "intrebari");
+}
+
+async function sendSetup(only) {
+  const link = `${location.origin}${location.pathname}#primit/${await encode(packSetup(state, trainer(), only))}`;
+  const words = only ? `Programul ${only.name}, de la ${trainer()}` : `Aplicația de antrenament de la ${trainer()}`;
+  const answer = await shareText(`${words}:\n${link}`);
+  if (answer === "copied") toast("Link copiat. Lipește-l într-un mesaj.");
+  if (answer === "failed") toast("Linkul nu s-a putut copia. Încearcă din nou.");
+}
+
+const openReceive = () => openSheet(`<h2>De la antrenor</h2><p>Lipește aici linkul primit.</p>
+    <label class="field"><span>Link</span><input id="received-link" type="url" inputmode="url" placeholder="https://" /></label>
+    ${button("Deschide linkul", "paste-link")}<label class="button button--quiet file-button">Am primit un fișier<input type="file" accept=".json,application/json" data-import /></label>`);
+
+const openRestore = () => openSheet(`<h2>Pune înapoi o copie</h2><p>Alege fișierul zi-de-zi-copie.json. ${state.name ? "Înlocuiește tot ce e acum în aplicație." : ""}</p>
+    <label class="button file-button">Alege fișierul<input type="file" accept=".json,application/json" data-restore /></label>${button("Renunță", "close-sheet", { kind: "button--quiet" })}`);
+
+async function restoreBackup(file) {
+  const copy = readBackup(await file.text(), today());
+  if (!copy?.name) return toast("Fișierul nu e o copie din aplicație.");
+  const put = () => {
+    state = copy;
+    update(settle(state, activeProgram(), today()));
+    toast(`Bine ai revenit, ${copy.name}.`);
+    go("azi");
+  };
+  sheet.close();
+  if (state.name) confirmSheet({ title: "Înlocuiești tot?", body: `Copia are o serie de ${copy.streak} și ${countLabel(copy.stats.workouts, "antrenament", "antrenamente")}. Ce e acum în aplicație dispare.`, yes: "Înlocuiește", danger: true, onYes: put });
+  else put();
+}
+
+async function shareStreak() {
+  const program = activeProgram();
+  const picture = await streakPicture({
+    days: recentDays(state, today()), streak: state.streak,
+    lines: [program?.name ?? "Mișcare, zi de zi", `cu ${trainer()}`],
+  });
+  await shareFile("seria-mea.png", "image/png", picture);
+}
+
+/** Straight into the trainer's WhatsApp when there is a number, otherwise through the share menu. The person still presses send. */
+async function sendReport() {
+  const message = weeklyReport(state, activeProgram(), trainer(), today());
+  const phone = phoneDigits(state.trainerPhone);
+  if (phone) return void window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+  const answer = await shareText(message);
+  if (answer === "copied") toast("Mesaj copiat. Lipește-l într-o conversație.");
+  if (answer === "failed") toast("Mesajul nu s-a putut copia. Încearcă din nou.");
+}
+
 async function importProgram(file) {
   let program;
   try {
@@ -739,14 +957,28 @@ async function importProgram(file) {
 
 // ---------- routing ----------
 
+/** What arrived through a link, shown before anything changes. */
+function receivedView() {
+  const setup = ui.received;
+  if (!setup) return `<section class="result result--plain"><h1>Se deschide</h1></section>`;
+  const parts = [
+    setup.programs.length && `${countLabel(setup.programs.length, "program", "programe")}: ${setup.programs.map((p) => h(p.name)).join(", ")}`,
+    setup.meals && "Planul de mese", setup.rewards && "Recompensele",
+  ].filter(Boolean);
+  return `<section class="result result--plain"><div class="sheet__icon">${icon("programs")}</div><h1>Ai primit ceva de la ${h(setup.trainer || "antrenor")}</h1>
+    ${parts.length ? `<ul class="reasons">${parts.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
+    <p class="lead">Seria, punctele și istoricul tău nu se schimbă. Un program cu același nume e înlocuit cu varianta nouă.</p>
+    ${button("Adaugă în aplicație", "accept-setup")}${button("Nu acum", "decline-setup", { kind: "button--quiet" })}</section>`;
+}
+
 const TABS = [["azi", "Azi", "today"], ["programe", "Programe", "programs"], ["mese", "Mese", "meals"], ["progres", "Progres", "progress"]];
 const ROUTES = {
   "bun-venit": welcomeView, azi: todayView, programe: programsView, program: programView, mese: mealsView, cumparaturi: shoppingView,
   progres: progressView, setari: settingsView, studio: studioView, editor: editorView, "editor-mese": mealEditorView,
-  antrenament: playerView, gata: resultView,
+  antrenament: playerView, gata: resultView, intrebari: guideView, primit: receivedView,
 };
-const TAB_OF = { program: "programe", cumparaturi: "mese", setari: "progres" };
-const NO_TABS = ["bun-venit", "antrenament", "gata", "studio", "editor", "editor-mese"];
+const TAB_OF = { program: "programe", intrebari: "programe", cumparaturi: "mese", setari: "progres" };
+const NO_TABS = ["bun-venit", "antrenament", "gata", "intrebari", "primit", "studio", "editor", "editor-mese"];
 const TRAINER_ROUTES = ["studio", "editor", "editor-mese"];
 
 function go(route) {
@@ -757,6 +989,7 @@ function go(route) {
 function currentRoute() {
   const [name, id] = location.hash.slice(1).split("/");
   if (TRAINER_ROUTES.includes(name)) return [name, id && decodeURIComponent(id)];
+  if (name === "primit" && (id || ui.received) && !ui.waitingName) return ["primit", id];
   if (!state.name) return ["bun-venit"];
   if (name === "antrenament" && !ui.player) return ["azi"];
   if (name === "gata" && !ui.result) return ["azi"];
@@ -785,6 +1018,7 @@ function renderPage() {
   const [name] = currentRoute();
   // Leaving the workout through the phone's back button stops it.
   if (ui.player && name !== "antrenament") stopPlayer();
+  if (name === "primit" && !ui.received) openReceived(location.hash.slice(8));
   if (name !== "gata") ui.result = ui.feeling = null;
   if (name !== "editor") ui.draft = null;
   if (name !== "progres") ui.month = null;
@@ -818,12 +1052,38 @@ const actions = {
   preview: (d) => openPreview(d.date),
   "show-exercise": (d) => openExercise(d),
   "play-film": (d) => openFilm(d.id),
-  "start-workout": (d) => startWorkout(d.date),
+  "start-workout": (d) => startWorkout(d.date, { short: Boolean(d.short) }),
+  "resume-workout": (d) => startWorkout(d.date, { resume: true }),
+  "step-back": () => stepBack(),
+  "go-easier": () => goEasier(),
+  "toggle-easier": (d) => {
+    const others = state.easier.filter((m) => m !== d.move);
+    update({ ...state, easier: others.length === state.easier.length ? [...others, d.move] : others });
+    render();
+    openExercise(d);
+  },
+  "toggle-voice": () => { update({ ...state, voice: !state.voice }); speak("Vocea e pornită.", 0); render(); },
+  "open-receive": () => openReceive(),
+  "paste-link": () => {
+    const code = document.getElementById("received-link").value.trim().split("#primit/")[1];
+    if (!code) return toast("Linkul nu e de la antrenor. Copiază-l întreg din mesaj.");
+    sheet.close();
+    openReceived(code.split(/\s/)[0]);
+  },
+  "accept-setup": () => acceptSetup(),
+  "decline-setup": () => { ui.received = null; go("azi"); },
+  "send-setup": () => sendSetup(),
+  "send-report": () => sendReport(),
+  "share-streak": () => shareStreak(),
+  "save-backup": () => shareFile("zi-de-zi-copie.json", "application/json", packBackup(state)),
+  "open-restore": () => openRestore(),
+  install: () => openInstall(),
+  "hide-install": () => { update({ ...state, installHidden: true }); render(); },
   "start-breathing": () => startPlayer({ kind: "breathing", title: "Respirație", exercises: [{ move: "respiratie", ...MOVES.respiratie, seconds: 60 }] }),
   "leave-workout": () => {
     ui.player.asking = !ui.player.paused; // carries on by itself if the person stays
     if (!ui.player.paused) togglePause();
-    confirmSheet({ title: "Oprești antrenamentul?", body: "Exercițiile făcute acum nu se păstrează.", yes: "Oprește", no: "Continuă antrenamentul", onYes: () => { stopPlayer(); go("azi"); } });
+    confirmSheet({ title: "Oprești antrenamentul?", body: ui.player.kind === "workout" ? "Îl poți continua azi, de unde ai rămas." : "Poți respira și mai târziu.", yes: "Oprește", no: "Continuă antrenamentul", onYes: () => { hush(); stopPlayer(); go("azi"); } });
   },
   "next-step": () => advance(),
   "toggle-pause": () => togglePause(),
@@ -833,7 +1093,7 @@ const actions = {
     render();
   },
   feeling: (d) => { ui.feeling = d.value; update(setFeeling(state, d.value)); render(); },
-  "choose-program": (d) => chooseProgram(d.id),
+  "choose-program": (d) => chooseProgram(d.id, d.effort),
   "open-reminder": () => openReminderSheet(),
   "save-time": () => { readTime(); sheet.close(); render(); },
   "add-calendar": async () => {
@@ -854,9 +1114,9 @@ const actions = {
     ui.month = toDateKey(date);
     render();
   },
-  reset: () => confirmSheet({ title: "Ștergi tot?", body: "Dispar seria, punctele, istoricul și programele create pe telefonul acesta. Nu se pot recupera.", yes: "Șterge tot", danger: true, onYes: () => { update(createState(today())); go("bun-venit"); } }),
+  reset: () => confirmSheet({ title: "Ștergi tot?", body: "Dispar seria, punctele, istoricul și programele create pe telefonul acesta. Nu se pot recupera.", yes: "Șterge tot", danger: true, onYes: () => { forgetPlace(); update(createState(today())); go("bun-venit"); } }),
   "new-program": () => go(`editor/program-${Date.now().toString(36)}`),
-  "send-program": (d) => shareFile(`${d.id}.json`, "application/json", JSON.stringify(programById(d.id), null, 1)),
+  "send-program": (d) => sendSetup(programById(d.id)),
   "save-program": () => saveDraft(),
   "delete-program": (d) => {
     if (state.active?.programId === d.id && !state.active.finishedOn) return toast("Programul e în desfășurare. Schimbă întâi programul activ.");
@@ -908,13 +1168,14 @@ document.addEventListener("submit", (event) => {
   const name = new FormData(event.target).get("name").trim();
   if (!name) return;
   update({ ...state, name });
-  go("programe");
+  if (ui.received) return acceptSetup();
+  go("intrebari");
 });
 
 document.addEventListener("input", ({ target }) => {
   const { bind, setting } = target.dataset;
   if (bind && ui.draft) setPath(ui.draft, bind, target.value);
-  if (setting && target.value.trim()) update({ ...state, [setting]: target.value.trim() });
+  if (setting && (target.value.trim() || setting === "trainerPhone")) update({ ...state, [setting]: target.value.trim() });
   if (target.dataset.mealNote !== undefined) update({ ...state, meals: { ...structuredClone(meals()), note: target.value } });
   if (target.dataset.reward) {
     const list = structuredClone(rewards());
@@ -944,6 +1205,7 @@ document.addEventListener("change", ({ target }) => {
     importProgram(target.files[0]);
     target.value = "";
   }
+  if (target.dataset.restore !== undefined && target.files[0]) restoreBackup(target.files[0]);
   if (target.dataset.add && target.value) {
     const move = MOVES[target.value];
     ui.draft.days[target.dataset.add].exercises.push(move ? { move: target.value, name: move.name, cue: move.cue, reps: 10 } : { name: "", cue: "", reps: 10 });
@@ -956,6 +1218,8 @@ document.addEventListener("change", ({ target }) => {
 window.addEventListener("hashchange", () => { sheet.close(); renderPage(); });
 
 // ---------- start ----------
+
+window.addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); ui.installPrompt = event; });
 
 let shownDay = today();
 function wake() {
