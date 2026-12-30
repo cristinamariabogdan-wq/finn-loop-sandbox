@@ -38,6 +38,10 @@ const shownProgram = (id) => {
 };
 const activeProgram = () => (state.active ? shownProgram(state.active.programId) : undefined);
 const trainer = () => state.trainerName || content.trainerName;
+const firstName = (name) => name.trim().split(/\s+/)[0];
+/** The portrait belongs to the trainer the app was made for; another trainer's name shows without it. */
+const portrait = (name = trainer(), size = "") => (firstName(name) === firstName(content.trainerName)
+  ? `<img class="portrait ${size}" src="photos/antrenor.webp" width="560" height="560" alt="${h(name)}" />` : "");
 const meals = () => state.meals ?? content.meals;
 const rewards = () => state.rewards ?? content.rewards;
 const daysLabel = (program) => trainingWeekdays(program).map((d) => WEEKDAYS_SHORT[d - 1]).join(", ");
@@ -108,7 +112,7 @@ function confirmSheet({ title, body, yes, no = "Renunță", onYes, danger = fals
 function welcomeView() {
   return `<section class="welcome">${photo("start")}
     <div class="welcome__body"><h1>Mișcare, zi de zi</h1>
-    <p>Alegi un program de la ${h(ui.received?.trainer || trainer())}, iar aplicația îți spune ce ai de făcut în fiecare zi.</p>
+    <div class="welcome__trainer">${portrait(ui.received?.trainer || trainer())}<p>Alegi un program de la ${h(ui.received?.trainer || trainer())}, iar aplicația îți spune ce ai de făcut în fiecare zi.</p></div>
     <form data-form="welcome">
       <label class="field"><span>Cum te cheamă?</span>
         <input name="name" autocomplete="given-name" maxlength="30" required /></label>
@@ -324,7 +328,7 @@ function programCards() {
 const guideLink = () => `<a class="panel guide-link" href="#intrebari"><strong>Nu știi ce să alegi?</strong><span>Două întrebări și îți spunem.</span></a>`;
 
 function programsView() {
-  return `<h1>Programe</h1><p class="lead">Pregătite de ${h(trainer())}.</p>${guideLink()}${programCards()}
+  return `<h1>Programe</h1><div class="trainer">${portrait()}<p><span>Pregătite de</span><strong>${h(trainer())}</strong></p></div>${guideLink()}${programCards()}
     ${button("Am primit ceva de la antrenor", "open-receive", { kind: "button--quiet" })}`;
 }
 
@@ -759,7 +763,7 @@ function rewardItem(r, isNext) {
   const used = state.usedRewards.find((u) => u.title === r.title);
   if (used) return `<li><strong>${h(r.title)}</strong><span>Folosită pe ${Number(used.on.slice(8))}.${used.on.slice(5, 7)}.${used.on.slice(0, 4)}</span></li>`;
   if (state.points >= r.points) {
-    return `<li class="is-open"><strong>${h(r.title)}</strong><span>Câștigată. Arată ecranul acesta la ${h(trainer())}.</span>${button("Marchează ca folosită", "use-reward", { kind: "button--white", data: `data-title="${h(r.title)}"` })}</li>`;
+    return `<li class="is-open"><strong>${h(r.title)}</strong><span>Câștigată. Arată ecranul acesta la ${h(firstName(trainer()))}.</span>${button("Marchează ca folosită", "use-reward", { kind: "button--white", data: `data-title="${h(r.title)}"` })}</li>`;
   }
   return `<li><strong>${h(r.title)}</strong><span>${isNext ? `Încă ${countLabel(r.points - state.points, "punct", "puncte")}` : `La ${countLabel(r.points, "punct", "puncte")}`}</span><div class="scale" style="--done:${state.points / r.points}"></div></li>`;
 }
@@ -776,7 +780,7 @@ function progressView() {
       <div class="panel"><h2>Cea mai lungă serie</h2><p class="number">${stats.bestStreak}</p></div></section>
     <section class="hero__actions">${stats.workouts ? button("Scrie antrenorului", "send-report") : ""}${state.streak ? button("Distribuie seria", "share-streak", { kind: "button--soft" }) : ""}</section>
     ${monthCalendar()}
-    <section class="panel"><h2>Recompense de la ${h(trainer())}</h2>
+    <section class="panel"><h2>Recompense de la ${h(firstName(trainer()))}</h2>
       <p class="number number--big">${state.points} <small>puncte</small></p>
       <ul class="rewards">${rewards().map((r) => rewardItem(r, r === reward)).join("")}</ul></section>
     <section class="badges-section"><h2>Insigne</h2><ul class="badges">${BADGES.map((b) => { const on = state.badges.includes(b.id); return `<li class="${on ? "is-on" : ""}">${badgeArt(b)}<strong>${b.name}</strong><span>${on ? "Câștigată" : b.hint}</span></li>`; }).join("")}</ul></section>`;
@@ -976,7 +980,7 @@ async function shareStreak() {
 
 /** Straight into the trainer's WhatsApp when there is a number, otherwise through the share menu. The person still presses send. */
 async function sendReport() {
-  const message = weeklyReport(state, activeProgram(), trainer(), today());
+  const message = weeklyReport(state, activeProgram(), firstName(trainer()), today());
   const phone = phoneDigits(state.trainerPhone);
   if (phone) return void window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
   const answer = await shareText(message);
@@ -1011,7 +1015,7 @@ function receivedView() {
     setup.programs.length && `${countLabel(setup.programs.length, "program", "programe")}: ${setup.programs.map((p) => h(p.name)).join(", ")}`,
     setup.meals && "Planul de mese", setup.rewards && "Recompensele",
   ].filter(Boolean);
-  return `<section class="result result--plain"><div class="sheet__icon">${icon("programs")}</div><h1>Ai primit ceva de la ${h(setup.trainer || "antrenor")}</h1>
+  return `<section class="result result--plain">${portrait(setup.trainer || " ", "portrait--big") || `<div class="sheet__icon">${icon("programs")}</div>`}<h1>Ai primit ceva de la ${h(setup.trainer || "antrenor")}</h1>
     ${parts.length ? `<ul class="reasons">${parts.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
     <p class="lead">Seria, punctele și istoricul tău nu se schimbă. Un program cu același nume e înlocuit cu varianta nouă.</p>
     ${button("Adaugă în aplicație", "accept-setup")}${button("Nu acum", "decline-setup", { kind: "button--quiet" })}
@@ -1124,7 +1128,7 @@ const actions = {
   "send-setup": () => sendSetup(),
   "send-report": () => sendReport(),
   "share-streak": () => shareStreak(),
-  "use-reward": (d) => confirmSheet({ title: "Ai folosit recompensa?", body: `${h(d.title)}. Fă asta împreună cu ${h(trainer())}, pentru că nu se poate anula.`, yes: "Da, am folosit-o", onYes: () => {
+  "use-reward": (d) => confirmSheet({ title: "Ai folosit recompensa?", body: `${h(d.title)}. Fă asta împreună cu ${h(firstName(trainer()))}, pentru că nu se poate anula.`, yes: "Da, am folosit-o", onYes: () => {
     update({ ...state, usedRewards: [...state.usedRewards, { title: d.title, on: today() }] });
     render();
   } }),
