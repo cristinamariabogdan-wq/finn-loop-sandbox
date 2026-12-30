@@ -148,6 +148,11 @@ export const MOVES = {
   },
 
   // tot corpul
+  brate_sus: {
+    name: "Brațe sus", cue: "Ridică brațele la inspirație, coboară-le la expirație.", tempo: 6,
+    a: { hip: [100, 56], torso: 90, head: 90, hand: -72, hand2: 252, foot: -86, foot2: -94 },
+    b: { hip: [100, 56], torso: 90, head: 90, hand: 33, hand2: 147, foot: -86, foot2: -94 },
+  },
   sarituri: {
     name: "Sărituri cu depărtare", cue: "Aterizează moale, pe vârfuri.", tempo: 1.4,
     a: { hip: [100, 54], torso: 90, head: 90, hand: -72, hand2: 252, foot: -86, foot2: -94 },
@@ -171,9 +176,9 @@ export const MOVES = {
     b: { hip: [90, 54], torso: 97, head: 95, hand: [102, 40], hand2: [76, 40], foot: -34, foot2: -90, arm: 1, arm2: -1 },
   },
   abductii: {
-    name: "Ridicări culcat pe o parte", cue: "Ridică piciorul de sus lung și controlat, coboară lent.", tempo: 3, sides: true,
-    a: { hip: [104, 111], torso: 180, head: 172, hand: [84, 114], foot: 6, foot2: 0, arm: 1 },
-    b: { hip: [104, 111], torso: 180, head: 172, hand: [84, 114], foot: 44, foot2: 0, arm: 1 },
+    name: "Ridicări culcat pe o parte", cue: "Culcat pe o parte, sprijinit pe antebraț. Ridică piciorul de sus lung și controlat, coboară lent.", tempo: 3, sides: true,
+    a: { hip: [104, 110], torso: 157, head: 118, hand: [40, 114], hand2: [84, 113], foot: 5, foot2: 0, arm: 1, arm2: -1 },
+    b: { hip: [104, 110], torso: 157, head: 118, hand: [40, 114], hand2: [84, 113], foot: 44, foot2: 0, arm: 1, arm2: -1 },
   },
   scaun: {
     name: "Scaunul", cue: "Stai ca pe un scaun invizibil, greutatea în călcâie.", tempo: 5,
@@ -278,7 +283,67 @@ const mix = (a, b, t) => {
 export function poseAt(move, t) {
   const pose = {};
   for (const key of Object.keys(move.b)) pose[key] = mix(move.a[key] ?? 0, move.b[key], t);
+  if (move.steps) { // one foot lands before the other leaves the floor
+    pose.foot = mix(move.a.foot, move.b.foot, Math.min(1, t * 2));
+    pose.foot2 = mix(move.a.foot2, move.b.foot2, Math.max(0, t * 2 - 1));
+  }
   return pose;
+}
+
+// ---------- gentler versions ----------
+
+/** The same move, going only part of the way. */
+const partly = (id, share) => ({ a: MOVES[id].a, b: { ...MOVES[id].b, ...poseAt(MOVES[id], share) } });
+const KNEELING = { hip: [104, 97], torso: 152, head: 160, hand: [61, 114], foot: [156, 112], arm: 1, leg: -1 };
+const LYING = { torso: 180, head: 178, hand: [96, 115], arm: 1 };
+
+// Each is a true step down from the move it is named after, so nobody ends up doing a different workout.
+const GENTLER = {
+  teaser: { name: "Litera V cu un picior", cue: "Un picior rămâne îndoit, cu talpa pe saltea. Ridică trunchiul cât poți.",
+    a: { hip: [100, 110], torso: 176, head: 176, hand: 172, foot: 6, foot2: [130, 114], leg2: 1 }, b: { hip: [100, 110], torso: 134, head: 112, hand: 24, foot: 42, foot2: [130, 114], leg2: 1 } },
+  abdomene: { name: "Abdomene mici", cue: "Ridică doar capul și vârful umerilor, fără să tragi de gât.", ...partly("abdomene", 0.55) },
+  bicicleta: { name: "Bicicleta cu capul jos", cue: "Capul și umerii rămân pe saltea. Genunchii vin pe rând la piept.",
+    a: { ...MOVES.bicicleta.a, ...LYING }, b: { ...MOVES.bicicleta.b, ...LYING } },
+  foarfeca: { name: "Foarfeca cu capul jos", cue: "Capul stă pe saltea. Ține picioarele mai sus, ca spatele să rămână lipit.",
+    a: { hip: [104, 111], ...LYING, foot: 92, foot2: 45 }, b: { hip: [104, 111], ...LYING, foot: 45, foot2: 92 } },
+  coborari: { name: "Coborâri cu genunchii îndoiți", cue: "Genunchii rămân îndoiți. Atinge salteaua cu vârfurile și revino.",
+    a: { hip: [104, 110], ...LYING, foot: [134, 80], leg: 1 }, b: { hip: [104, 110], ...LYING, foot: [140, 112], leg: 1 } },
+  suta: { name: "Suta cu capul jos", cue: "Capul stă pe saltea, genunchii sunt îndoiți. Pompează scurt din brațe.",
+    a: { hip: [104, 110], torso: 180, head: 178, hand: 12, foot: [134, 80], leg: 1 }, b: { hip: [104, 110], torso: 180, head: 178, hand: -3, foot: [134, 80], leg: 1 } },
+  alpinist: { name: "Alpinistul în pași", cue: "Adu pe rând genunchiul la piept, fără grabă.", tempo: 4, a: MOVES.alpinist.a, b: MOVES.alpinist.b },
+  scandura: { name: "Scândura din genunchi", cue: "Genunchii stau pe saltea. Corp drept de la cap la genunchi.", a: KNEELING, b: { ...KNEELING, hip: [104, 95], torso: 154 } },
+  flotari: { name: "Flotări din genunchi", cue: "Genunchii stau pe saltea, coatele aproape de corp.", a: KNEELING, b: { ...KNEELING, hip: [103, 104], torso: 171, head: 175, foot: [160, 112] } },
+  antebrate: { name: "Antebrațe, din genunchi", cue: "Sprijin pe antebrațe și pe genunchi, abdomenul strâns.",
+    a: { hip: [104, 101], torso: 165, head: 170, hand: [39, 114], foot: [159, 112], arm: 1, leg: -1 }, b: { hip: [104, 99], torso: 167, head: 170, hand: [39, 114], foot: [159, 112], arm: 1, leg: -1 } },
+  atingeri: { name: "Atingeri de umăr din genunchi", cue: "Genunchii stau pe saltea. Atinge umărul opus fără să legeni bazinul.",
+    a: { ...KNEELING, hand2: [61, 114], arm2: 1 }, b: { ...KNEELING, hand: [74, 86], hand2: [61, 114], arm2: 1 } },
+  inot: { name: "Înotul doar cu brațele", cue: "Picioarele rămân pe saltea. Ridică brațele pe rând, privirea în jos.",
+    a: { ...MOVES.inot.a, foot: 0, foot2: 0 }, b: { ...MOVES.inot.b, foot: 0, foot2: 0 } },
+  lebada: { name: "Sfinxul", cue: "Antebrațele stau pe saltea. Crește din piept, umerii departe de urechi.",
+    a: { hip: [106, 111], torso: 163, curve: -3, head: 150, hand: [42, 114], foot: 0, arm: 1 }, b: { hip: [106, 111], torso: 154, curve: -6, head: 122, hand: [42, 114], foot: 0, arm: 1 } },
+  pike: { name: "Flotări mici pentru umeri", cue: "Bazinul sus. Coboară creștetul doar puțin.", ...partly("pike", 0.5) },
+  triceps: { name: "Flotări inverse mici", cue: "Coboară doar câțiva centimetri, coatele merg drept în spate.", ...partly("triceps", 0.5) },
+  genuflexiuni: { name: "Genuflexiuni pe jumătate", cue: "Coboară doar până la jumătate, călcâiele rămân jos.", ...partly("genuflexiuni", 0.5) },
+  fandari: { name: "Fandări mici", cue: "Coboară doar până la jumătate. Te poți ține de un perete.", ...partly("fandari", 0.5) },
+  fandare_laterala: { name: "Fandări laterale mici", cue: "Îndoaie genunchiul doar puțin, celălalt picior rămâne lung.", ...partly("fandare_laterala", 0.5) },
+  scaun: { name: "Scaunul mai sus", cue: "Rămâi mai sus, cu greutatea în călcâie.",
+    a: { hip: [89, 66], torso: 74, head: 80, hand: 30, foot: [101, 114], leg: 1 }, b: { hip: [88, 69], torso: 71, head: 78, hand: 34, foot: [101, 114], leg: 1 } },
+  indreptari: { name: "Îndreptări mici", cue: "Trimite șoldurile puțin în spate, spatele rămâne lung.", ...partly("indreptari", 0.55) },
+  sarituri: { name: "Pași laterali", cue: "Un pas în lateral, pe rând, fără sărituri.", tempo: 2.8,
+    a: { hip: [100, 56], torso: 90, head: 90, hand: 30, hand2: 240, foot: -64, foot2: -93 }, b: { hip: [100, 56], torso: 90, head: 90, hand: -60, hand2: 150, foot: -87, foot2: -116 } },
+  genunchi_sus: { name: "Mers pe loc", cue: "Ridică genunchii pe rând, într-un ritm în care poți vorbi.", tempo: 2.4, steps: true,
+    a: { ...MOVES.genunchi_sus.a, foot: [116, 96] }, b: { ...MOVES.genunchi_sus.b, foot2: [116, 96] } },
+  spagat: { name: "Șpagat cu sprijin", cue: "Rămâi sus, cu mâinile pe două perne groase. Coboară doar cât respiri liniștit.", ...partly("spagat", 0.35) },
+  jumatate_spagat: { name: "Jumătate de șpagat, mai sus", cue: "Genunchiul din față poate rămâne puțin îndoit, spatele lung.", ...partly("jumatate_spagat", 0.5) },
+  intindere_laterala: { name: "Întindere laterală mică", cue: "Întinde-te doar până simți o tragere ușoară.", ...partly("intindere_laterala", 0.5) },
+};
+
+/** Which gentler move stands in for which hard one. */
+export const EASIER = { pod_picior: "pod" };
+for (const [id, version] of Object.entries(GENTLER)) {
+  const { tempo, sides } = MOVES[id];
+  EASIER[id] = `${id}_usor`;
+  MOVES[EASIER[id]] = { tempo, ...(sides && { sides }), ...version, gentle: true };
 }
 
 export function skeleton(pose) {

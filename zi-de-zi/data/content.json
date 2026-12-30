@@ -393,7 +393,7 @@
       {
        "move": "abductii",
        "name": "Ridicări culcat pe o parte",
-       "cue": "Ridică piciorul de sus lung și controlat, coboară lent.",
+       "cue": "Culcat pe o parte, sprijinit pe antebraț. Ridică piciorul de sus lung și controlat, coboară lent.",
        "reps": 15
       },
       {
@@ -721,7 +721,7 @@
       {
        "move": "abductii",
        "name": "Ridicări culcat pe o parte",
-       "cue": "Ridică piciorul de sus lung și controlat, coboară lent.",
+       "cue": "Culcat pe o parte, sprijinit pe antebraț. Ridică piciorul de sus lung și controlat, coboară lent.",
        "reps": 16
       },
       {
@@ -781,7 +781,7 @@
       {
        "move": "abductii",
        "name": "Ridicări culcat pe o parte",
-       "cue": "Ridică piciorul de sus lung și controlat, coboară lent.",
+       "cue": "Culcat pe o parte, sprijinit pe antebraț. Ridică piciorul de sus lung și controlat, coboară lent.",
        "reps": 16
       },
       {
@@ -809,7 +809,7 @@
   {
    "id": "splits-30",
    "name": "Splits in 30 days",
-   "summary": "Puțin în fiecare zi, fără durere. Încălzește-te înainte și nu forța.",
+   "summary": "Puțin în fiecare zi, fără durere. Nu forța.",
    "level": "Toate nivelurile",
    "photo": "spagat",
    "film": "splits-30",

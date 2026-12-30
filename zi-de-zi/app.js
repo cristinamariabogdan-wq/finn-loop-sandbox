@@ -1,10 +1,10 @@
 // Zi de zi — screens and interactions. The rules live in logic.js, the figure in figure.js.
 import {
-  STORAGE_KEY, READY_SECONDS, REST_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES, PHOTOS, FILMS,
-  toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, totalSessions, programLength,
+  STORAGE_KEY, READY_SECONDS, BREATHING_POINTS, MAX_RESERVES, WEEKDAYS, WEEKDAYS_SHORT, BADGES, PHOTOS, FILMS,
+  toDateKey, fromDateKey, addDays, weekdayOf, countLabel, escapeHtml as h, trainingWeekdays, programLength,
   workoutMinutes, workoutSteps, exerciseSeconds, repetitionAt, sideChangeAt, normalizeProgram, validateProgram, isSafeLink, musicLink, mergePrograms, createState, deserializeState,
   startProgram, sessionsDone, settle, describeWeek, nextTraining, completeWorkout, setFeeling, completeBreathing,
-  tailorProgram, shortWorkout, effortOf, easierVersion, EASIER, GOALS, LEVELS, recommendProgram,
+  tailorProgram, shortWorkout, shareOf, easierVersion, EASIER, GOALS, LEVELS, recommendProgram, startingPoint, withWarmup, restBefore, countsAsDone, sessionsTotal, deletedBuiltIns,
   packSetup, readSetup, applySetup, packBackup, readBackup, phoneDigits, weeklyReport,
   weeklyMinutes, recentDays, reminderFor, buildCalendar, shoppingList, buildDemoState,
 } from "./logic.js";
@@ -30,11 +30,11 @@ const minutesLabel = (n) => countLabel(n, "minut", "minute");
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const programs = () => mergePrograms(content.programs, state.customPrograms, state.removedPrograms);
 const programById = (id) => programs().find((p) => p.id === id);
-/** The active program comes back fitted to this person: their level and their gentler moves. */
+/** A program as clients see it, warm-up included. The active one is also fitted to this person. */
 const shownProgram = (id) => {
-  const program = programById(id);
+  const program = programById(id) && withWarmup(programById(id));
   const running = program && state.active?.programId === id && !state.active.finishedOn;
-  return running ? tailorProgram(program, { effort: effortOf(state), easier: state.easier }) : program;
+  return running ? tailorProgram(program, { share: shareOf(state, program), easier: state.easier }) : program;
 };
 const activeProgram = () => (state.active ? shownProgram(state.active.programId) : undefined);
 const trainer = () => state.trainerName || content.trainerName;
@@ -108,7 +108,7 @@ function confirmSheet({ title, body, yes, no = "Renunță", onYes, danger = fals
 function welcomeView() {
   return `<section class="welcome">${photo("start")}
     <div class="welcome__body"><h1>Mișcare, zi de zi</h1>
-    <p>Alegi un program de la ${h(trainer())}, iar aplicația îți spune ce ai de făcut în fiecare zi.</p>
+    <p>Alegi un program de la ${h(ui.received?.trainer || trainer())}, iar aplicația îți spune ce ai de făcut în fiecare zi.</p>
     <form data-form="welcome">
       <label class="field"><span>Cum te cheamă?</span>
         <input name="name" autocomplete="given-name" maxlength="30" required /></label>
@@ -123,9 +123,9 @@ function welcomeView() {
 /** Two questions, then one suggestion. The answers live in the address, so the phone's back button works. */
 function guideView(answers = "") {
   const [goal, level] = answers.split("-");
-  const program = GOALS.some((g) => g.photo === goal) && recommendProgram(programs(), goal);
-  if (!program) {
-    return `${topbar("Ce vrei să obții?", "programe")}<ul class="choices">${GOALS.map((g) =>
+  const goals = GOALS.filter((g) => programs().some((p) => p.photo === g.photo));
+  if (!goals.some((g) => g.photo === goal)) {
+    return `${topbar("Ce vrei să obții?", "programe")}<ul class="choices">${goals.map((g) =>
       `<li><a href="#intrebari/${g.photo}">${photo(g.photo)}<span>${g.label}</span></a></li>`).join("")}</ul>
       <a class="button button--quiet" href="#programe">Vezi toate programele</a>`;
   }
@@ -134,13 +134,17 @@ function guideView(answers = "") {
     return `${topbar("Cât de des faci mișcare?", "intrebari")}<ul class="choices choices--plain">${LEVELS.map((l) =>
       `<li><a href="#intrebari/${goal}-${l.id}">${l.label}</a></li>`).join("")}</ul>`;
   }
+  const program = withWarmup(recommendProgram(programs(), goal, level, state.customPrograms.map((p) => p.id)));
+  const start = startingPoint(program, level);
   const longest = Math.max(...trainingWeekdays(program).map((d) => workoutMinutes(program.days[d])));
+  const beginning = start.easier.length ? `Programul e ${program.level === "Avansați" ? "pentru avansați" : "de nivel mediu"}, așa că începi cu variante mai ușoare ale exercițiilor`
+    : start.effort < 0 ? "Începi mai ușor decât scrie în program" : start.effort > 0 ? "Începi cu puțin mai mult decât scrie în program" : "Începi exact cum scrie în program";
   return `<section class="hero hero--program">${photo(photoOf(program))}<a class="icon-button" href="#intrebari/${goal}" aria-label="Înapoi">${icon("back")}</a>${videoButton(program)}
-      <div class="hero__text"><p>Ți se potrivește</p><h1>${h(program.name)}</h1></div></section>
-    <ul class="reasons"><li>${programLength(program)}, câte ${countLabel(trainingWeekdays(program).length, "zi", "zile")} pe săptămână</li>
-      <li>Până la ${minutesLabel(longest)} pe zi${longest > SHORT_FROM ? ", cu variantă de 5 minute în zilele pline" : ""}</li>
-      <li>${chosen.effort < 0 ? "Începi mai ușor, apoi crește" : "Se schimbă"} după cum te simți la antrenamente</li></ul>
-    ${button("Începe programul", "choose-program", { data: `data-id="${h(program.id)}" data-effort="${chosen.effort}"` })}
+      <div class="hero__text"><p>${start.easier.length ? "Cel mai aproape de ce vrei" : "Ți se potrivește"}</p><h1>${h(program.name)}</h1></div></section>
+    <ul class="reasons"><li>${beginning}.</li>
+      <li>${programLength(program)}, câte ${countLabel(trainingWeekdays(program).length, "zi", "zile")} pe săptămână, până la ${minutesLabel(longest)} pe zi.</li>
+      <li>După fiecare antrenament spui cum a fost, iar următorul se schimbă după răspuns.</li></ul>
+    ${button("Începe programul", "choose-program", { data: `data-id="${h(program.id)}" data-level="${chosen.id}"` })}
     <a class="button button--quiet" href="#program/${encodeURIComponent(program.id)}">Vezi antrenamentele</a>
     <a class="button button--quiet" href="#programe">Vezi toate programele</a>
     <p class="hint">Oprește-te dacă te doare ceva. Dacă ai o problemă de sănătate, întreabă întâi medicul.</p>`;
@@ -151,7 +155,7 @@ function guideView(answers = "") {
 const SHORT_FROM = 7; // minutes from which a workout also has a five-minute version
 
 const DAY_LABEL = {
-  done: "terminat", planned: "planificat", today: "de făcut azi", rest: "odihnă", before: "înainte de start", missed: "sărit", saved: "sărit, serie salvată",
+  done: "terminat", planned: "planificat", today: "de făcut azi", rest: "odihnă", before: "înainte de start", missed: "sărit", saved: "sărit, serie salvată", moved: "te-ai antrenat",
 };
 
 const weekStrip = (week, selected) => `<div class="strip" role="group" aria-label="Săptămâna ta">${week.map((d) =>
@@ -171,13 +175,14 @@ function dayHero(day, program) {
   const facts = `${minutesLabel(workoutMinutes(day.workout))}, ${countLabel(day.workout.exercises.length, "exercițiu", "exerciții")}`;
   const line = {
     done: day.isToday && next ? `Gata pe azi. Ne vedem ${WEEKDAYS[weekdayOf(next) - 1]}.` : "Terminat",
-    missed: "Sărit. Îl poți recupera azi.", saved: "Sărit, dar seria a rămas. Îl poți recupera azi.", before: "Înainte de start",
+    missed: "Sărit. Îl poți recupera azi.", saved: "Sărit, dar seria a rămas. Îl poți recupera azi.", moved: "Te-ai antrenat în ziua asta, cu alt antrenament.", before: "Înainte de start",
   }[day.status] ?? facts;
   const open = ["today", "missed", "saved"].includes(day.status);
   const left = open && unfinishedWorkout(day);
+  const warm = left?.short ? shortWorkout(day.workout).warmup?.length ?? 0 : day.workout.warmup?.length ?? 0;
   const main = !open ? "" : left ? "Continuă" : day.status === "today" ? "Începe" : "Recuperează";
   const short = open && !left && workoutMinutes(day.workout) > SHORT_FROM;
-  return `<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>${name}</p><h2>${h(day.workout.title)}</h2><p>${left ? `Ai rămas la exercițiul ${left.index + 1} din ${left.total}` : line}</p>
+  return `<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>${name}</p><h2>${h(day.workout.title)}</h2><p>${left ? (left.index < warm ? "Ai rămas la încălzire" : `Ai rămas la exercițiul ${left.index + 1 - warm} din ${left.total - warm}`) : line}</p>
     <div class="hero__actions">${main ? button(main, left ? "resume-workout" : "start-workout", { data: `data-date="${day.date}"` }) : ""}
     ${button("Vezi exercițiile", "preview", { kind: "button--clear", data: `data-date="${day.date}"` })}</div>
     ${short ? `<button type="button" class="text-link" data-action="start-workout" data-date="${day.date}" data-short="1">Am doar 5 minute</button>` : ""}</div></section>`;
@@ -227,7 +232,7 @@ function todayView() {
   const head = `<header class="page-head"><h1>Bună, ${h(state.name)}</h1><button type="button" class="chip-streak" data-action="explain-streak" aria-label="Serie de ${state.streak}">${icon("flame")}<b>${state.streak}</b></button></header>`;
   if (!program) return `${head}<p class="lead">Alege un program și îți așezăm antrenamentele pe zile.</p>${guideLink()}${programCards()}`;
   const done = sessionsDone(state);
-  const total = totalSessions(program);
+  const total = sessionsTotal(state, program);
   if (state.active.finishedOn) {
     return `${head}<section class="hero">${photo(photoOf(program))}<div class="hero__text"><p>Program terminat</p><h2>${h(program.name)}</h2>
       <p>${countLabel(total, "antrenament", "antrenamente")} până la capăt. Seria te așteaptă.</p><a class="button" href="#programe">Alege următorul program</a></div></section>${statPanels()}`;
@@ -251,7 +256,7 @@ function easierSwitch(e, { program, day, index, date }) {
   if (state.active?.programId !== program || state.active.finishedOn) return "";
   const move = e.instead ?? e.move;
   if (!EASIER[move]) return "";
-  const label = e.instead ? `Revino la ${MOVES[move].name}` : `Prea greu? Fă ${MOVES[EASIER[move]].name}`;
+  const label = e.instead ? `Revino la ${h(e.full.name)}` : `Prea greu? Fă ${MOVES[EASIER[move]].name}`;
   return button(label, "toggle-easier", { kind: "button--soft", data: `data-move="${move}" data-program="${h(program)}" data-day="${day}" data-index="${index}" data-date="${date}"` });
 }
 
@@ -295,8 +300,10 @@ function openPreview(date) {
   const day = describeWeek(state, program, today()).find((d) => d.date === date);
   if (!day?.workout) return;
   const canStart = ["today", "missed", "saved"].includes(day.status);
+  const share = Math.round((shareOf(state, program) - 1) * 100);
   openSheet(`<p class="sheet__kicker">${capital(WEEKDAYS[day.weekday - 1])}, ${minutesLabel(workoutMinutes(day.workout))}${roundsLabel(day.workout)}</p><h2>${h(day.workout.title)}</h2>
-    ${effortOf(state) ? `<p class="sheet__kicker">${effortOf(state) > 0 ? "Puțin mai mult" : "Puțin mai ușor"} decât la început, după cum te-ai simțit.</p>` : ""}
+    ${share ? `<p class="sheet__kicker">Adaptat pentru tine: cu ${Math.abs(share)}% mai ${share > 0 ? "mult" : "puțin"} decât scrie în program.</p>` : ""}
+    ${day.workout.warmup ? '<p class="sheet__kicker">Începe cu încălzirea: mers pe loc, brațe sus, genuflexiuni mici.</p>' : ""}
     ${exerciseList(program, day.weekday, date)}
     ${canStart ? button(day.status === "today" ? "Începe" : "Recuperează acum", "start-workout", { data: `data-date="${date}" autofocus` }) : ""}
     ${button("Închide", "close-sheet", { kind: "button--quiet" })}`);
@@ -305,7 +312,7 @@ function openPreview(date) {
 // ---------- programs ----------
 
 function programCards() {
-  return `<ul class="programs">${programs().map((p) => {
+  return `<ul class="programs">${programs().map(withWarmup).map((p) => {
     const longest = Math.max(...trainingWeekdays(p).map((d) => workoutMinutes(p.days[d])));
     const isActive = state.active?.programId === p.id && !state.active.finishedOn;
     return `<li><a class="hero hero--card ${p.name.length > 24 ? "hero--long" : ""}" href="#program/${encodeURIComponent(p.id)}">${photo(photoOf(p))}${programVideo(p) ? `<span class="tag tag--video">${icon("play")}Video</span>` : ""}
@@ -334,10 +341,11 @@ function programView(id) {
     <div class="sticky-action">${isActive ? '<a class="button" href="#azi">Continuă programul</a>' : button("Începe programul", "choose-program", { data: `data-id="${h(id)}"` })}</div>`;
 }
 
-function chooseProgram(id, effort = 0) {
+function chooseProgram(id, level) {
   const program = programById(id);
   const begin = () => {
-    update(startProgram(state, program, today(), Number(effort)));
+    const start = startingPoint(program, level);
+    update({ ...startProgram(state, program, today(), start.effort), easier: [...new Set([...state.easier, ...start.easier])] });
     navigator.storage?.persist?.().catch(() => {}); // asks the phone not to clear the history
     ui.afterPage = () => openReminderSheet(true);
     go("azi");
@@ -352,6 +360,7 @@ function chooseProgram(id, effort = 0) {
 function openReminderSheet(isStart = false) {
   openSheet(`<h2>${isStart ? "Când vrei să te antrenezi?" : "Ora de antrenament"}</h2>
     <p>Pune antrenamentele în calendarul telefonului și primești o alertă în fiecare zi de program.</p>
+    ${state.calendar ? `<p class="hint">Ai pus deja în calendar alertele pentru ${h(state.calendar)}. Șterge-le de acolo înainte să adaugi altele.</p>` : ""}
     <label class="field"><span>Ora</span><input type="time" id="reminder-time" value="${h(state.reminderTime)}" required /></label>
     ${button("Pune în calendar", "add-calendar")}${button(isStart ? "Mai târziu" : "Salvează doar ora", "save-time", { kind: "button--quiet" })}`);
 }
@@ -441,7 +450,10 @@ const SOUNDS = {
 const keepAwake = () => navigator.wakeLock?.request("screen").then((lock) => { wakeLock = lock; }).catch(() => {});
 
 /** The voice waits for the tone to end. Silent when sound is off or the phone has no Romanian voice. */
-const speak = (words, delay = 700) => { if (state.sound && state.voice) say(words, delay); };
+const speak = (words, delay = 700) => {
+  if (state.sound && state.voice && canSpeak()) say(words, delay);
+  else document.getElementById("spoken").textContent = words; // for people who use a screen reader
+};
 const spokenAmount = (e) => (e.seconds ? countLabel(e.seconds, "secundă", "secunde") : countLabel(e.reps, "repetare", "repetări"));
 
 // A stopped workout can be picked up later the same day.
@@ -474,7 +486,7 @@ function startPlayer(player) {
   wakeSound();
   ui.player = { index: 0, paused: false, played: 0, startedOn: today(), ...player };
   const first = ui.player.exercises[ui.player.index];
-  if (player.kind === "workout") speak(`${player.index ? "Continuăm" : "Începem"} cu ${first.name}. ${spokenAmount(first)}.`, 0);
+  if (player.kind === "workout") speak(`${first.warmup ? "Întâi ne încălzim. " : ""}${player.index ? "Continuăm" : "Începem"} cu ${first.name}. ${spokenAmount(first)}.`, 0);
   keepAwake();
   beginPhase("ready");
   go("antrenament");
@@ -495,7 +507,7 @@ function beginPhase(phase) {
   if (player.phase && player.phase !== "ready") player.played += secondsIn();
   player.phase = phase;
   player.paused = false;
-  player.total = { ready: READY_SECONDS, rest: REST_SECONDS }[phase] ?? exerciseSeconds(player.exercises[player.index]);
+  player.total = phase === "ready" ? READY_SECONDS : phase === "rest" ? restBefore(player.exercises[player.index + 1]) : exerciseSeconds(player.exercises[player.index]);
   player.endAt = Date.now() + player.total * 1000;
   player.beeped = 4; // the last three seconds are counted out loud
   player.switched = false;
@@ -556,14 +568,14 @@ function advance() {
   if (player.phase === "work") {
     if (player.index === player.exercises.length - 1) {
       SOUNDS.finish();
-      if (player.kind === "workout") speak("Gata. Bravo!", 1300);
       player.played += secondsIn();
+      if (player.kind === "workout" && countsAsDone(player.exercises, player.played)) speak("Gata. Bravo!", 1300);
       return finishPlayer();
     }
     SOUNDS.rest();
     beginPhase("rest");
     const next = shownExercise();
-    speak(`Pauză. Urmează ${next.name}. ${spokenAmount(next)}.`);
+    speak(next.warmup ? `Urmează ${next.name}.` : `Pauză. Urmează ${next.name}. ${spokenAmount(next)}.`);
   } else {
     if (player.phase === "rest") player.index += 1;
     SOUNDS.go();
@@ -593,6 +605,18 @@ function goEasier() {
   render();
 }
 
+/** Back to the full move, for someone who changed their mind. */
+function goFull() {
+  const { player } = ui;
+  const { instead } = shownExercise();
+  if (!instead) return;
+  update({ ...state, easier: state.easier.filter((m) => m !== instead) });
+  player.exercises = player.exercises.map((e) => (e.instead === instead ? e.full : e));
+  player.switched = false;
+  speak(`${shownExercise().name}.`, 0);
+  render();
+}
+
 function stopPlayer() {
   clearInterval(ticker);
   wakeLock?.release().catch(() => {});
@@ -601,7 +625,7 @@ function stopPlayer() {
 }
 
 function finishPlayer() {
-  const { kind, date, short, played, startedOn } = ui.player;
+  const { kind, date, short, played, startedOn, exercises } = ui.player;
   stopPlayer();
   if (kind === "breathing") {
     update(completeBreathing(state, today()));
@@ -609,12 +633,17 @@ function finishPlayer() {
     return go("azi");
   }
   forgetPlace();
+  if (!countsAsDone(exercises, played)) {
+    ui.afterPage = () => openSheet(`<h2>Nu l-am trecut la terminate</h2><p>Ai sărit peste mai mult de jumătate din antrenament. Seria crește când îl faci, chiar și în varianta scurtă.</p>
+      ${button("Ia-l de la capăt", "start-workout", { data: `data-date="${date}"${short ? ' data-short="1"' : ""}` })}${button("Mai târziu", "close-sheet", { kind: "button--quiet" })}`);
+    return go("azi");
+  }
   const minutes = Math.max(1, Math.round(played / 60)); // pauses do not count
   const program = activeProgram();
   // The workout belongs to the day it began, even if it ends after midnight.
   const { state: next, result } = completeWorkout(state, program, { plannedDate: date, today: startedOn, minutes, short });
   update(settle(next, activeProgram(), today()));
-  ui.result = result;
+  ui.result = result && { ...result, gentle: [...new Set(exercises.map((e) => e.instead).filter(Boolean))] };
   go(result ? "gata" : "azi");
 }
 
@@ -624,14 +653,16 @@ function playerView() {
   const exercise = shownExercise();
   const total = exercises.length;
   const doneSteps = index + (phase === "rest" ? 1 : 0);
-  const easier = player.kind === "workout" && phase !== "ready" && EASIER[exercise.move];
-  const title = { ready: index ? "Pregătește-te. Continuăm cu" : "Pregătește-te. Începem cu", rest: "Pauză. Urmează" }[phase] ?? `Exercițiul ${index + 1} din ${total}`;
+  const swap = player.kind !== "workout" || phase === "ready" ? "" : exercise.instead ? ["go-full", "Revino la varianta întreagă"] : EASIER[exercise.move] ? ["go-easier", "Prea greu? Fă varianta mai ușoară"] : "";
+  const warm = exercises.filter((e) => e.warmup).length;
+  const working = exercise.warmup ? "Încălzire" : `Exercițiul ${index + 1 - warm} din ${total - warm}`;
+  const title = { ready: index ? "Pregătește-te. Continuăm cu" : exercise.warmup ? "Întâi ne încălzim" : "Pregătește-te. Începem cu", rest: exercise.warmup ? "Încălzire. Urmează" : "Pauză. Urmează" }[phase] ?? working;
   const skip = { ready: "Începe acum", rest: "Sari peste pauză" }[phase] ?? "Sari peste";
   const music = player.kind === "workout" && `href="${h(musicLink(activeProgram()))}" target="_blank" rel="noopener noreferrer"`;
   return `<section class="player ${phase === "work" ? "" : "player--rest"}">
     <div class="player__stage ${switched ? "is-flipped" : ""}">
       <header><button type="button" class="icon-button" data-action="leave-workout" aria-label="Oprește antrenamentul">${icon("close")}</button>
-        <div class="segments" role="img" aria-label="Exercițiul ${index + 1} din ${total}">${Array.from({ length: total }, (_, i) => `<i class="${i < doneSteps ? "is-on" : ""}"></i>`).join("")}</div>
+        <div class="segments" role="img" aria-label="${working}">${Array.from({ length: total }, (_, i) => `<i class="${i < doneSteps ? "is-on" : ""}"></i>`).join("")}</div>
         ${music ? `<a class="icon-button" ${music} aria-label="Muzică în Spotify">${icon("music")}</a>` : ""}
         <button type="button" class="icon-button" data-action="toggle-sound" aria-pressed="${state.sound}" aria-label="Sunet">${icon(state.sound ? "sound" : "mute")}</button></header>
       ${figureSvg(exercise.move) || `<p class="player__nofigure">${h(exercise.name)}</p>`}</div>
@@ -640,7 +671,7 @@ function playerView() {
       <h1>${h(exercise.name)}</h1>
       ${phase === "ready" && music ? `<a class="text-link" ${music}>Pornește muzica în Spotify</a>` : `<p class="player__cue">${h(exercise.cue)}</p>`}
       ${exercise.video && isSafeLink(exercise.video) ? videoLink(exercise.video) : ""}
-      ${easier ? `<button type="button" class="text-link" data-action="go-easier">Prea greu? Fă ${MOVES[easier].name}</button>` : ""}
+      ${swap ? `<button type="button" class="text-link" data-action="${swap[0]}">${swap[1]}</button>` : ""}
       <div class="player__count"><p class="number number--huge" data-time>${timeLabel(secondsLeft())}</p>
         <p class="unit" data-pace>${paceLabel()}</p><div class="scale" data-ring style="--done:${1 - secondsLeft() / player.total}"></div></div>
       <div class="player__actions"><button type="button" class="button button--grey" data-action="step-back" aria-label="Ia exercițiul de la început">${icon("again")}</button>${button(skip, "next-step", { kind: "button--grey" })}${button(paused ? "Continuă" : "Pauză", "toggle-pause")}</div></div>
@@ -676,6 +707,7 @@ function resultView() {
     <fieldset class="feeling"><legend>Cum a fost?</legend>${["Ușor", "Potrivit", "Greu"].map((f) =>
       `<button type="button" class="chip" data-action="feeling" data-value="${f}" aria-pressed="${ui.feeling === f}">${f}</button>`).join("")}</fieldset>
     ${ui.feeling && !r.finished ? `<p role="status">${{ "Ușor": "Data viitoare facem puțin mai mult.", "Potrivit": "Păstrăm ritmul.", "Greu": "Data viitoare facem puțin mai puțin." }[ui.feeling]}</p>` : ""}
+    ${ui.feeling === "Ușor" && r.gentle.length && !r.finished ? button("Treci la exercițiile întregi", "full-next-time", { kind: "button--white" }) : ""}
     <a class="button" href="#azi">Gata pe azi</a>${button("Distribuie seria", "share-streak", { kind: "button--quiet" })}</section>`;
 }
 
@@ -690,7 +722,7 @@ function mealsView() {
   return `<section class="hero hero--meals">${photo("mese")}<div class="hero__text"><h1>Mese</h1><p>${h(meals().note)}</p></div></section>${dayPicker(ui.mealDay, "meal-day")}
     ${list.map((m) => `<details class="meal"><summary><span>${h(m.slot)}</span><strong>${h(m.title)}</strong><span class="meal__time"><b>${m.minutes}</b> min</span></summary>
       <ul>${m.ingredients.map((i) => `<li>${h(i)}</li>`).join("")}</ul></details>`).join("") || "<p>Nicio masă pentru ziua asta.</p>"}
-    <a class="button" href="#cumparaturi">Lista de cumpărături</a>`;
+    <a class="button button--soft" href="#cumparaturi">Lista de cumpărături</a>`;
 }
 
 function shoppingView() {
@@ -722,6 +754,16 @@ function monthCalendar() {
     <ul class="legend"><li class="legend--done">Făcut</li><li class="legend--saved">Salvat</li><li class="legend--missed">Sărit</li></ul></section>`;
 }
 
+/** A reached reward is shown to the trainer, who has it marked as used, so it is given once. */
+function rewardItem(r, isNext) {
+  const used = state.usedRewards.find((u) => u.title === r.title);
+  if (used) return `<li><strong>${h(r.title)}</strong><span>Folosită pe ${Number(used.on.slice(8))}.${used.on.slice(5, 7)}.${used.on.slice(0, 4)}</span></li>`;
+  if (state.points >= r.points) {
+    return `<li class="is-open"><strong>${h(r.title)}</strong><span>Câștigată. Arată ecranul acesta la ${h(trainer())}.</span>${button("Marchează ca folosită", "use-reward", { kind: "button--white", data: `data-title="${h(r.title)}"` })}</li>`;
+  }
+  return `<li><strong>${h(r.title)}</strong><span>${isNext ? `Încă ${countLabel(r.points - state.points, "punct", "puncte")}` : `La ${countLabel(r.points, "punct", "puncte")}`}</span><div class="scale" style="--done:${state.points / r.points}"></div></li>`;
+}
+
 function progressView() {
   const { stats } = state;
   const weeks = weeklyMinutes(state, today());
@@ -732,12 +774,11 @@ function progressView() {
     <section class="grid"><div class="panel panel--tall"><h2>Ultimele 30 de zile</h2>${streakDial()}</div>
       <div class="panel"><h2>Antrenamente</h2><p class="number">${stats.workouts}</p><p class="panel__note">${minutesLabel(stats.minutes)} în total</p></div>
       <div class="panel"><h2>Cea mai lungă serie</h2><p class="number">${stats.bestStreak}</p></div></section>
-    <section class="hero__actions">${button("Scrie antrenorului", "send-report")}${state.streak ? button("Distribuie seria", "share-streak", { kind: "button--soft" }) : ""}</section>
+    <section class="hero__actions">${stats.workouts ? button("Scrie antrenorului", "send-report") : ""}${state.streak ? button("Distribuie seria", "share-streak", { kind: "button--soft" }) : ""}</section>
     ${monthCalendar()}
     <section class="panel"><h2>Recompense de la ${h(trainer())}</h2>
       <p class="number number--big">${state.points} <small>puncte</small></p>
-      <ul class="rewards">${rewards().map((r) => { const open = state.points >= r.points; return `<li class="${open ? "is-open" : ""}"><strong>${h(r.title)}</strong>
-        <span>${open ? `Câștigată. Arată ecranul acesta la ${h(trainer())}.` : r === reward ? `Încă ${countLabel(r.points - state.points, "punct", "puncte")}` : `La ${countLabel(r.points, "punct", "puncte")}`}</span>${open ? "" : `<div class="scale" style="--done:${state.points / r.points}"></div>`}</li>`; }).join("")}</ul></section>
+      <ul class="rewards">${rewards().map((r) => rewardItem(r, r === reward)).join("")}</ul></section>
     <section class="badges-section"><h2>Insigne</h2><ul class="badges">${BADGES.map((b) => { const on = state.badges.includes(b.id); return `<li class="${on ? "is-on" : ""}">${badgeArt(b)}<strong>${b.name}</strong><span>${on ? "Câștigată" : b.hint}</span></li>`; }).join("")}</ul></section>`;
 }
 
@@ -768,9 +809,9 @@ function studioView() {
     <section class="panel send-all"><h2>Trimite totul clienților</h2><p>Un singur link cu numele, telefonul, programele, mesele și recompensele tale. După ce schimbi ceva, trimite-l din nou.</p>${button("Trimite linkul", "send-setup")}</section>
     <section><h2>Programe</h2><ul class="studio-list">${programs().map((p) => `<li><div><strong>${h(p.name)}</strong><span>${daysLabel(p)}. ${programLength(p)}.</span></div>
       <div class="studio-list__actions"><a class="button button--soft button--small" href="#editor/${encodeURIComponent(p.id)}">Editează</a>${button("Trimite", "send-program", { kind: "button--soft button--small", data: `data-id="${h(p.id)}"` })}</div></li>`).join("")}</ul>
-      ${button("Program nou", "new-program")}</section>
+      ${button("Program nou", "new-program")}${deletedBuiltIns(state, content.programs).length ? button("Pune înapoi programele șterse", "restore-programs", { kind: "button--quiet" }) : ""}</section>
     <section><h2>Mese</h2><a class="button button--soft" href="#editor-mese">Editează planul de mese</a></section>
-    <section><h2>Recompense</h2><p>Se deblochează când clientul strânge punctele. Un antrenament aduce între 55 și 100.</p>
+    <section><h2>Recompense</h2><p>Se deblochează când clientul strânge punctele. Un antrenament aduce între 55 și 100, unul scurt între 30 și 75. Contează doar dacă e făcut măcar pe jumătate.</p>
       <ul class="reward-edit">${rewards().map((r, i) => `<li><label class="field"><span>Recompensa ${i + 1}</span><input data-reward="${i}" data-field="title" maxlength="60" value="${h(r.title)}" /></label>
         <label class="field"><span>Puncte</span><input data-reward="${i}" data-field="points" type="number" inputmode="numeric" min="50" step="50" value="${r.points}" /></label></li>`).join("")}</ul></section>`;
 }
@@ -791,6 +832,8 @@ function exerciseEditor(e, day, i) {
       <label class="field"><span>Indicație</span><input data-bind="${path}.cue" value="${h(e.cue)}" maxlength="200" /></label>
       <label class="field"><span>Link video</span><input data-bind="${path}.video" type="url" inputmode="url" placeholder="https://" value="${h(e.video)}" /></label></details></li>`;
 }
+
+const moveOptions = (gentle) => Object.entries(MOVES).filter(([, m]) => Boolean(m.gentle) === gentle).map(([key, m]) => `<option value="${key}">${m.name}</option>`).join("");
 
 function editorView(id) {
   if (ui.draft?.id !== id) {
@@ -813,11 +856,13 @@ function editorView(id) {
     <label class="field"><span>Playlist Spotify</span><input data-bind="music" type="url" inputmode="url" placeholder="https://open.spotify.com/playlist/" value="${h(d.music)}" /></label>
     <div class="field field--row"><span>Săptămâni</span>${stepper("weeks", d.weeks, 1, "Săptămâni")}</div>
     <h2>Zile</h2><p>Atinge o zi ca să îi pui un antrenament. Săptămâna se repetă până la finalul programului.</p>
+    <div class="rows"><button type="button" role="switch" aria-checked="${d.warmup !== false}" data-action="toggle-draft" data-key="warmup"><span>Încălzire de două minute la început</span><i class="switch"></i></button>
+      <button type="button" role="switch" aria-checked="${d.progress !== false}" data-action="toggle-draft" data-key="progress"><span>Puțin mai mult în fiecare săptămână</span><i class="switch"></i></button></div>
     <div class="strip strip--letters strip--edit" role="group" aria-label="Zilele săptămânii">${WEEKDAYS_SHORT.map((label, i) => `<button type="button" class="strip__day ${d.days[i + 1] ? "has-workout" : ""}" data-action="edit-day" data-day="${i + 1}" aria-pressed="${day === i + 1}" aria-label="${WEEKDAYS[i]}${d.days[i + 1] ? ", are antrenament" : ""}">${label}</button>`).join("")}</div>
     ${workout ? `<section class="day-edit"><label class="field"><span>Antrenamentul de ${WEEKDAYS[day - 1]}</span><input data-bind="days.${day}.title" maxlength="60" placeholder="De exemplu: Spate mobil" value="${h(workout.title)}" /></label>
       <div class="field field--row"><span>De câte ori se repetă lista</span>${stepper(`days.${day}.rounds`, workout.rounds ?? 1, 1, "Ture")}</div>
       <ul>${workout.exercises.map((e, i) => exerciseEditor(e, day, i)).join("")}</ul>
-      <label class="field"><span>Adaugă un exercițiu</span><select data-add="${day}"><option value="">Alege din listă</option><option value="nou">Exercițiu nou, scrii tu numele</option>${Object.entries(MOVES).map(([key, m]) => `<option value="${key}">${m.name}</option>`).join("")}</select></label>
+      <label class="field"><span>Adaugă un exercițiu</span><select data-add="${day}"><option value="">Alege din listă</option><option value="nou">Exercițiu nou, scrii tu numele</option>${moveOptions(false)}<optgroup label="Variante mai ușoare">${moveOptions(true)}</optgroup></select></label>
       ${button("Fă din ea zi de odihnă", "remove-day", { kind: "button--quiet", data: `data-day="${day}"` })}</section>` : ""}
     <div id="problems" class="problems" role="alert" tabindex="-1">${ui.problems.map((text) => `<p>${h(text)}</p>`).join("")}</div>
     <div class="sticky-action">${button("Salvează programul", "save-program")}</div>
@@ -872,6 +917,7 @@ async function openReceived(code) {
   } catch {
     ui.received = null;
   }
+  ui.receivedLink = `${location.origin}${location.pathname}#primit/${code}`;
   if (ui.received) return go("primit");
   toast("Linkul nu e întreg. Cere-l din nou de la antrenor.");
   go("azi");
@@ -968,7 +1014,8 @@ function receivedView() {
   return `<section class="result result--plain"><div class="sheet__icon">${icon("programs")}</div><h1>Ai primit ceva de la ${h(setup.trainer || "antrenor")}</h1>
     ${parts.length ? `<ul class="reasons">${parts.map((t) => `<li>${t}</li>`).join("")}</ul>` : ""}
     <p class="lead">Seria, punctele și istoricul tău nu se schimbă. Un program cu același nume e înlocuit cu varianta nouă.</p>
-    ${button("Adaugă în aplicație", "accept-setup")}${button("Nu acum", "decline-setup", { kind: "button--quiet" })}</section>`;
+    ${button("Adaugă în aplicație", "accept-setup")}${button("Nu acum", "decline-setup", { kind: "button--quiet" })}
+    ${isApple() && !isInstalled() ? `<p class="hint">Ai deja aplicația pe ecranul principal? Copiază linkul, deschide aplicația de acolo și alege Programe, apoi „Am primit ceva de la antrenor”.</p>${button("Copiază linkul", "copy-received", { kind: "button--soft" })}` : ""}</section>`;
 }
 
 const TABS = [["azi", "Azi", "today"], ["programe", "Programe", "programs"], ["mese", "Mese", "meals"], ["progres", "Progres", "progress"]];
@@ -1056,6 +1103,8 @@ const actions = {
   "resume-workout": (d) => startWorkout(d.date, { resume: true }),
   "step-back": () => stepBack(),
   "go-easier": () => goEasier(),
+  "go-full": () => goFull(),
+  "full-next-time": () => { update({ ...state, easier: state.easier.filter((m) => !ui.result.gentle.includes(m)) }); ui.result.gentle = []; toast("Data viitoare faci exercițiile întregi."); render(); },
   "toggle-easier": (d) => {
     const others = state.easier.filter((m) => m !== d.move);
     update({ ...state, easier: others.length === state.easier.length ? [...others, d.move] : others });
@@ -1075,6 +1124,20 @@ const actions = {
   "send-setup": () => sendSetup(),
   "send-report": () => sendReport(),
   "share-streak": () => shareStreak(),
+  "use-reward": (d) => confirmSheet({ title: "Ai folosit recompensa?", body: `${h(d.title)}. Fă asta împreună cu ${h(trainer())}, pentru că nu se poate anula.`, yes: "Da, am folosit-o", onYes: () => {
+    update({ ...state, usedRewards: [...state.usedRewards, { title: d.title, on: today() }] });
+    render();
+  } }),
+  "toggle-draft": (d) => { ui.draft[d.key] = ui.draft[d.key] === false; render(); },
+  "restore-programs": () => {
+    const back = deletedBuiltIns(state, content.programs).map((p) => p.id);
+    update({ ...state, removedPrograms: state.removedPrograms.filter((id) => !back.includes(id)) });
+    toast("Programele sunt din nou în listă.");
+    render();
+  },
+  "copy-received": async () => {
+    try { await navigator.clipboard.writeText(ui.receivedLink); toast("Link copiat."); } catch { toast("Linkul nu s-a putut copia. Copiază-l din mesaj."); }
+  },
   "save-backup": () => shareFile("zi-de-zi-copie.json", "application/json", packBackup(state)),
   "open-restore": () => openRestore(),
   install: () => openInstall(),
@@ -1093,7 +1156,7 @@ const actions = {
     render();
   },
   feeling: (d) => { ui.feeling = d.value; update(setFeeling(state, d.value)); render(); },
-  "choose-program": (d) => chooseProgram(d.id, d.effort),
+  "choose-program": (d) => chooseProgram(d.id, d.level),
   "open-reminder": () => openReminderSheet(),
   "save-time": () => { readTime(); sheet.close(); render(); },
   "add-calendar": async () => {
@@ -1103,6 +1166,7 @@ const actions = {
     sheet.close();
     render();
     if (!file) return toast("Alege întâi un program.");
+    update({ ...state, calendar: activeProgram().name });
     await shareFile("zi-de-zi.ics", "text/calendar", file);
   },
   "toggle-notifications": async () => { await toggleNotifications(); render(); },
@@ -1120,7 +1184,7 @@ const actions = {
   "save-program": () => saveDraft(),
   "delete-program": (d) => {
     if (state.active?.programId === d.id && !state.active.finishedOn) return toast("Programul e în desfășurare. Schimbă întâi programul activ.");
-    confirmSheet({ title: "Ștergi programul?", body: `${h(programById(d.id).name)} dispare din listă. Istoricul rămâne.`, yes: "Șterge programul", danger: true, onYes: () => {
+    confirmSheet({ title: "Ștergi programul?", body: `${h(programById(d.id).name)} dispare din listă. Istoricul rămâne. ${content.programs.some((p) => p.id === d.id) ? "Îl poți pune înapoi din Zona antrenorului, în forma de la început." : "Nu se poate recupera."}`, yes: "Șterge programul", danger: true, onYes: () => {
       update({ ...state, customPrograms: state.customPrograms.filter((p) => p.id !== d.id), removedPrograms: [...state.removedPrograms, d.id] });
       go("studio");
     } });

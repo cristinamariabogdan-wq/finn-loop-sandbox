@@ -27,6 +27,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--black); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+#spoken { position: fixed; top: 0; }
 #view:focus, #problems:focus { outline: none; box-shadow: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -136,7 +137,7 @@ button.text-link { border: 0; background: none; text-align: left; text-decoratio
 .choices a:active { background: var(--orange); }
 .reasons { display: grid; gap: .25rem; margin-bottom: .5rem; }
 .reasons li { padding: .875rem; border-radius: var(--round-m); background: var(--panel); line-height: 1.3; }
-.guide-link { gap: .125rem; margin-bottom: .25rem; background: var(--black); color: #fff; }
+.panel.guide-link { gap: .125rem; margin-bottom: .25rem; background: var(--black); color: #fff; }
 .guide-link strong { font-size: 1.1875rem; font-weight: 600; }
 .install .hero__actions { width: 100%; }
 .how { display: grid; gap: .75rem; padding-left: 1.25rem; list-style: decimal; }
@@ -146,7 +147,7 @@ button.text-link { border: 0; background: none; text-align: left; text-decoratio
 .strip__day { display: grid; justify-items: center; gap: .125rem; min-height: 4.25rem; padding: .5rem 0 .4375rem; border: 0; background: var(--panel); font-size: .8125rem; line-height: 1.2; }
 .strip__day b { font-size: 1.1875rem; font-weight: 500; }
 .strip__day i { width: 1.375rem; height: .25rem; }
-.strip__day--done i { background: var(--orange); }
+.strip__day--done i, .strip__day--moved i { background: var(--orange); }
 .strip__day--today i, .strip__day--planned i { background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat; }
 .strip__day--missed i { background: repeating-linear-gradient(90deg, currentColor 0 .25rem, transparent .25rem .5625rem); }
 .strip__day--saved i { background: linear-gradient(90deg, var(--orange) 50%, currentColor 50%); }
@@ -309,6 +310,7 @@ summary::-webkit-details-marker { display: none; }
 .rewards span { color: var(--muted); font-size: .9375rem; }
 .rewards .is-open { padding: .875rem; border: 0; background: var(--black); color: #fff; }
 .rewards .is-open span { color: #d0d0d0; }
+.rewards .button { margin-top: .5rem; }
 .badges-section h2 { margin: .75rem .25rem .5rem; }
 .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; }
 .badges li { display: flex; flex-direction: column; min-height: 9.5rem; padding: .75rem; background: var(--panel); line-height: 1.2; }
