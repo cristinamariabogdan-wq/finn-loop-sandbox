@@ -21,14 +21,15 @@
       {
         "heading": "Cazurile",
         "paragraphs": [
-          "Cazul se află punând întrebarea potrivită. Nu te lua după prepoziție: aceeași prepoziție poate apărea în cazuri diferite."
+          "Cazul se află punând întrebarea potrivită. Nu te lua după prepoziție: aceeași prepoziție poate apărea în cazuri diferite.",
+          "Același caz poate avea mai multe funcții sintactice. Acuzativul le are pe cele mai multe, fiindcă stă lângă aproape orice prepoziție."
         ],
         "table": {
           "caption": "Cele cinci cazuri și întrebările lor",
-          "headers": ["Caz", "Întrebare", "Exemplu", "Funcție frecventă"],
+          "headers": ["Caz", "Întrebare", "Exemplu", "Funcții sintactice"],
           "rows": [
-            ["Nominativ", "cine? ce?", "Elevul învață.", "subiect, nume predicativ"],
-            ["Acuzativ", "pe cine? ce? cu cine?", "Îl văd pe elev.", "complement direct, circumstanțial"],
+            ["Nominativ", "cine? ce?", "Elevul învață. Colegul meu, Andrei, a câștigat.", "subiect, nume predicativ, atribut substantival apozițional"],
+            ["Acuzativ", "pe cine? ce? cu cine? unde? când? cum?", "Îl văd pe elev. Merg la școală. Masa este din lemn.", "complement direct, complement prepozițional, circumstanțial de loc, de timp, de mod, atribut substantival prepozițional, nume predicativ (cu prepoziție)"],
             ["Genitiv", "a cui? al cui?", "Cartea elevului", "atribut substantival genitival"],
             ["Dativ", "cui?", "I-am dat elevului o carte.", "complement indirect"],
             ["Vocativ", "—", "Elevule, vino!", "chemare, fără funcție sintactică"]
@@ -49,7 +50,9 @@
       "Neutrul nu are formă proprie: se recunoaște doar comparând singularul (un) cu pluralul (două). „Un caiet — două caiete” = neutru, nu masculin.",
       "„O” poate fi articol nehotărât („o carte stă pe raft”), numeral („am o carte, nu două”) sau pronume personal („o văd”). Decide după context, nu după formă.",
       "Genitivul răspunde la „a cui?” și stă lângă un substantiv; dativul răspunde la „cui?” și stă lângă un verb. Formele sunt identice — „elevului” — doar întrebarea le desparte.",
-      "Vocativul nu are funcție sintactică și se desparte prin virgulă: „Andrei, vino!”"
+      "Vocativul nu are funcție sintactică și se desparte prin virgulă: „Andrei, vino!”",
+      "Numele predicativ stă în nominativ după „a fi” („Tata este medic”), dar în acuzativ când are prepoziție („Inelul este din aur”).",
+      "Atributul substantival apozițional (apoziția) stă în nominativ, indiferent de cazul substantivului determinat: „I-am spus colegului meu, Radu” — „Radu”, nu „lui Radu”."
     ],
     "quiz": [
       {
