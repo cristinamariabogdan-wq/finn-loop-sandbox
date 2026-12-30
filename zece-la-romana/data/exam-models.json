@@ -1,0 +1,529 @@
+[
+  {
+    "id": "model-1",
+    "title": "Model 1 — Zmeul",
+    "minutes": 50,
+    "texts": [
+      {
+        "label": "Textul A — text literar",
+        "title": "Zmeul lui Matei",
+        "note": "Text scris pentru această simulare.",
+        "paragraphs": [
+          "În dimineața aceea, Matei s-a trezit înaintea tuturor. Vântul bătea dinspre deal, exact cum spusese bunicul, iar zmeul de hârtie aștepta rezemat de ușa șurii, cu coada lui lungă, făcută din fâșii de pânză albastră.",
+          "Bunicul a ieșit în curte cu mâinile în buzunare și a privit cerul îndelung, ca un om care citește o carte cunoscută.",
+          "— Îl ținem de sfoară până trece de plopi, a zis el. Pe urmă îl lăsăm să tragă singur.",
+          "Matei a alergat prin iarba udă, cu zmeul după el. De două ori hârtia s-a izbit de pământ și băiatul a simțit cum i se strânge inima. A treia oară, vântul a intrat sub ea ca o palmă caldă, iar zmeul s-a ridicat deasupra gardului, apoi deasupra plopilor, tot mai sus, până a devenit o pată roșie pe cerul alb.",
+          "Sfoara îi ardea degetele. Bunicul s-a apropiat, i-a pus mâna peste mână și au ținut zmeul împreună, fără să spună nimic. Peste gard, vecinii se opreau și priveau în sus.",
+          "Când au strâns sfoara, soarele era deja sus. Matei a dus zmeul în șură și l-a rezemat la locul lui, cu grijă, ca pe un lucru viu."
+        ]
+      },
+      {
+        "label": "Textul B — text nonliterar",
+        "title": "Festivalul Zmeielor",
+        "note": "Anunț scris pentru această simulare.",
+        "paragraphs": [
+          "Festivalul Zmeielor are loc în fiecare an, în prima sâmbătă din septembrie, pe platoul de lângă Muzeul Satului. Intrarea este liberă.",
+          "Programul începe la ora 10:00, cu un atelier de construit zmeie din hârtie, lemn ușor și sfoară. Atelierul este recomandat copiilor între 7 și 14 ani, iar materialele sunt asigurate de organizatori.",
+          "De la ora 13:00 începe concursul: zmeul care rezistă cel mai mult timp în aer primește premiul publicului.",
+          "Participanții sunt rugați să vină cu o sfoară de cel puțin 50 de metri. În caz de ploaie, festivalul se amână cu o săptămână."
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "I",
+        "label": "Subiectul I — Lectura textelor",
+        "points": 40,
+        "items": [
+          {
+            "id": "m1-i-1",
+            "points": 5,
+            "prompt": "Ce îl face pe Matei să simtă „cum i se strânge inima”?",
+            "options": [
+              "Faptul că zmeul se izbește de pământ",
+              "Faptul că bunicul pleacă din curte",
+              "Faptul că vecinii se opresc și privesc",
+              "Faptul că vântul se oprește brusc"
+            ],
+            "correctIndex": 0,
+            "explanation": "În al patrulea paragraf: „De două ori hârtia s-a izbit de pământ și băiatul a simțit cum i se strânge inima.” Celelalte variante nu apar în text."
+          },
+          {
+            "id": "m1-i-2",
+            "points": 5,
+            "prompt": "Cu ce este comparat vântul care ridică zmeul?",
+            "options": [
+              "Cu o carte cunoscută",
+              "Cu o palmă caldă",
+              "Cu o pată roșie",
+              "Cu un lucru viu"
+            ],
+            "correctIndex": 1,
+            "explanation": "„vântul a intrat sub ea ca o palmă caldă”. Celelalte comparații există în text, dar se referă la bunic, la zmeul văzut de departe și la felul în care este așezat zmeul la loc."
+          },
+          {
+            "id": "m1-i-3",
+            "points": 5,
+            "prompt": "Secvența „a privit cerul îndelung, ca un om care citește o carte cunoscută” arată că bunicul:",
+            "options": [
+              "citește des cărți despre vreme",
+              "nu știe ce să facă cu zmeul",
+              "cunoaște bine semnele vremii",
+              "este supărat pe nepotul său"
+            ],
+            "correctIndex": 2,
+            "explanation": "Comparația spune că bunicul „citește” cerul ușor, ca pe ceva știut dinainte: are experiență, recunoaște semnele vremii."
+          },
+          {
+            "id": "m1-i-4",
+            "points": 5,
+            "prompt": "Textul A este:",
+            "options": [
+              "un text narativ, cu narator la persoana a III-a",
+              "un text narativ, cu narator la persoana I",
+              "un text descriptiv, fără acțiune",
+              "un text informativ, fără personaje"
+            ],
+            "correctIndex": 0,
+            "explanation": "Se povestește o întâmplare, iar naratorul vorbește despre personaje la persoana a III-a: „Matei s-a trezit”, „bunicul a ieșit”. La persoana I ar fi apărut „m-am trezit”."
+          },
+          {
+            "id": "m1-i-5",
+            "points": 5,
+            "prompt": "Potrivit textului B, cui îi este recomandat atelierul de construit zmeie?",
+            "options": [
+              "Tuturor vizitatorilor muzeului",
+              "Copiilor între 7 și 14 ani",
+              "Doar participanților la concurs",
+              "Elevilor de clasa a VIII-a"
+            ],
+            "correctIndex": 1,
+            "explanation": "„Atelierul este recomandat copiilor între 7 și 14 ani.” Informația este dată direct în al doilea paragraf."
+          },
+          {
+            "id": "m1-i-6",
+            "points": 5,
+            "prompt": "Ce se întâmplă cu festivalul în caz de ploaie?",
+            "options": [
+              "Se mută în interiorul muzeului",
+              "Se anulează pentru anul acela",
+              "Se amână cu o săptămână",
+              "Se scurtează la o singură oră"
+            ],
+            "correctIndex": 2,
+            "explanation": "Ultima propoziție a textului B: „În caz de ploaie, festivalul se amână cu o săptămână.”"
+          },
+          {
+            "id": "m1-i-7",
+            "points": 5,
+            "prompt": "Scopul textului B este:",
+            "options": [
+              "să emoționeze cititorul",
+              "să povestească o întâmplare trăită",
+              "să descrie un personaj",
+              "să informeze publicul despre un eveniment"
+            ],
+            "correctIndex": 3,
+            "explanation": "Textul dă date exacte — loc, oră, condiții de participare — fără personaje și fără figuri de stil. Este un text nonliterar, cu scop informativ."
+          },
+          {
+            "id": "m1-i-8",
+            "points": 5,
+            "prompt": "Ce au în comun cele două texte?",
+            "options": [
+              "Amândouă se referă la zmeie de hârtie",
+              "Amândouă se petrec în aceeași zi",
+              "Amândouă au același personaj principal",
+              "Amândouă sunt scrise la persoana I"
+            ],
+            "correctIndex": 0,
+            "explanation": "Tema comună este zmeul de hârtie. Textul A povestește o întâmplare, textul B anunță un eveniment: personajele, timpul și persoana nu coincid."
+          }
+        ]
+      },
+      {
+        "id": "II",
+        "label": "Subiectul al II-lea — Limba română",
+        "points": 50,
+        "items": [
+          {
+            "id": "m1-ii-1",
+            "points": 5,
+            "prompt": "În secvența „deasupra plopilor”, substantivul „plopilor” este în cazul:",
+            "options": ["nominativ", "acuzativ", "genitiv", "dativ"],
+            "correctIndex": 2,
+            "explanation": "„Deasupra” este o prepoziție care cere genitivul: „deasupra a ce? a cui?”. La dativ ar fi răspuns la întrebarea „cui?”, pe lângă un verb."
+          },
+          {
+            "id": "m1-ii-2",
+            "points": 5,
+            "prompt": "Verbul „a alergat” din „Matei a alergat prin iarba udă” este la timpul:",
+            "options": ["imperfect", "perfect compus", "perfect simplu", "mai-mult-ca-perfect"],
+            "correctIndex": 1,
+            "explanation": "Este format din auxiliarul „a” (de la „a avea”) plus participiul „alergat” — perfect compus. Imperfectul ar fi „alerga”, iar mai-mult-ca-perfectul „alergase”."
+          },
+          {
+            "id": "m1-ii-3",
+            "points": 5,
+            "prompt": "În structura „coada lui lungă”, cuvântul „lungă” este:",
+            "options": [
+              "adjectiv propriu-zis",
+              "adverb de mod",
+              "substantiv comun",
+              "pronume posesiv"
+            ],
+            "correctIndex": 0,
+            "explanation": "„Lungă” se acordă în gen, număr și caz cu substantivul „coada” și arată o însușire a lui, deci este adjectiv. Un adverb nu s-ar acorda."
+          },
+          {
+            "id": "m1-ii-4",
+            "points": 5,
+            "prompt": "În propoziția „Zmeul s-a ridicat deasupra gardului”, cuvântul „zmeul” are funcția sintactică de:",
+            "options": [
+              "complement direct",
+              "nume predicativ",
+              "subiect",
+              "atribut substantival"
+            ],
+            "correctIndex": 2,
+            "explanation": "Răspunde la întrebarea „cine s-a ridicat?” pe lângă predicatul „s-a ridicat” — este subiect, în cazul nominativ."
+          },
+          {
+            "id": "m1-ii-5",
+            "points": 5,
+            "prompt": "În „Matei a dus zmeul în șură”, structura „în șură” este:",
+            "options": [
+              "circumstanțial de loc",
+              "circumstanțial de timp",
+              "complement indirect",
+              "atribut substantival prepozițional"
+            ],
+            "correctIndex": 0,
+            "explanation": "Arată unde a fost dus zmeul: „a dus unde?” — circumstanțial de loc, în cazul acuzativ, cerut de prepoziția „în”."
+          },
+          {
+            "id": "m1-ii-6",
+            "points": 5,
+            "prompt": "Fraza „Când au strâns sfoara, soarele era deja sus.” conține:",
+            "options": [
+              "o singură propoziție",
+              "două propoziții, dintre care una subordonată circumstanțială de timp",
+              "două propoziții principale, legate prin virgulă",
+              "trei propoziții"
+            ],
+            "correctIndex": 1,
+            "explanation": "Sunt două predicate — „au strâns” și „era” — deci două propoziții. Prima răspunde la întrebarea „când?” și este subordonată circumstanțială de timp."
+          },
+          {
+            "id": "m1-ii-7",
+            "points": 5,
+            "prompt": "Un sinonim potrivit pentru „îndelung” din „a privit cerul îndelung” este:",
+            "options": ["pe furiș", "mult timp", "dintr-o dată", "cu teamă"],
+            "correctIndex": 1,
+            "explanation": "„Îndelung” înseamnă „vreme lungă, mult timp”. Celelalte variante schimbă sensul propoziției."
+          },
+          {
+            "id": "m1-ii-8",
+            "points": 5,
+            "prompt": "Antonimul cuvântului „ușor” din „lemn ușor” este:",
+            "options": ["greu", "moale", "subțire", "mic"],
+            "correctIndex": 0,
+            "explanation": "În text „ușor” se referă la greutate, deci antonimul este „greu”. Dacă ar fi însemnat „simplu”, antonimul ar fi fost „greu, dificil” — tot după sensul din context."
+          },
+          {
+            "id": "m1-ii-9",
+            "points": 5,
+            "prompt": "Cuvântul „iarba” conține:",
+            "options": [
+              "un diftong",
+              "un triftong",
+              "un hiat",
+              "numai vocale în hiat"
+            ],
+            "correctIndex": 0,
+            "explanation": "Grupul „ia” se pronunță într-o singură silabă: iar-ba. O semivocală plus o vocală în aceeași silabă formează un diftong."
+          },
+          {
+            "id": "m1-ii-10",
+            "points": 5,
+            "prompt": "Cuvântul „vecinii” are:",
+            "options": ["două silabe", "trei silabe", "patru silabe", "o silabă"],
+            "correctIndex": 1,
+            "explanation": "Se desparte ve-ci-nii, deci are trei silabe. Cei doi „i” finali formează împreună o singură silabă cu grupul „ni”."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "model-2",
+    "title": "Model 2 — Biblioteca",
+    "minutes": 50,
+    "texts": [
+      {
+        "label": "Textul A — text literar",
+        "title": "Cartea cu colțul îndoit",
+        "note": "Text scris pentru această simulare.",
+        "paragraphs": [
+          "Ana intra în bibliotecă doar iarna, când mâinile îi înghețau pe drumul spre casă. Sala mirosea a hârtie caldă și a lemn vechi, iar lămpile de pe mese aruncau cercuri galbene peste rafturi.",
+          "Bibliotecara o cunoștea după pași. Îi lăsa mereu același loc, lângă fereastra dinspre curte, și nu-i spunea nimic până când fata nu ridica singură ochii din carte.",
+          "În ziua aceea, Ana a găsit pe raftul de jos un volum subțire, cu coperta roasă. Cineva îndoise colțul unei pagini, demult, iar hârtia păstrase urma ca pe o cicatrice.",
+          "A citit pagina aceea de trei ori. Era despre un om care pleca dintr-un oraș fără să închidă ușa în urma lui. Afară începuse să ningă, dar fata nu observase.",
+          "— Închidem, a spus bibliotecara, mai blând decât de obicei.",
+          "Ana a pus cartea la loc, apoi s-a întors și a luat-o cu ea. Pe drum, a mers încet, deși era frig, și a îndoit la rândul ei colțul paginii următoare."
+        ]
+      },
+      {
+        "label": "Textul B — text nonliterar",
+        "title": "Clubul de lectură",
+        "note": "Afiș scris pentru această simulare.",
+        "paragraphs": [
+          "Biblioteca Orășenească deschide, din 5 ianuarie, un club de lectură pentru elevii de gimnaziu. Întâlnirile au loc în fiecare joi, între orele 17:00 și 18:30, în sala de la etajul întâi.",
+          "La fiecare întâlnire se discută o singură carte, aleasă prin vot de participanți la sfârșitul întâlnirii precedente. Cărțile pot fi împrumutate gratuit de la bibliotecă, în limita exemplarelor disponibile.",
+          "Înscrierile se fac la ghișeu sau pe adresa de e-mail a bibliotecii, până pe 20 decembrie. Numărul de locuri este limitat la 15.",
+          "Participanții care lipsesc de la trei întâlniri consecutive pierd locul în club."
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "id": "I",
+        "label": "Subiectul I — Lectura textelor",
+        "points": 40,
+        "items": [
+          {
+            "id": "m2-i-1",
+            "points": 5,
+            "prompt": "Când intra Ana în bibliotecă?",
+            "options": [
+              "În fiecare joi",
+              "Doar iarna",
+              "În fiecare dimineață",
+              "Doar când ningea"
+            ],
+            "correctIndex": 1,
+            "explanation": "Prima propoziție: „Ana intra în bibliotecă doar iarna, când mâinile îi înghețau pe drumul spre casă.”"
+          },
+          {
+            "id": "m2-i-2",
+            "points": 5,
+            "prompt": "Cu ce este comparată urma lăsată de colțul îndoit al paginii?",
+            "options": [
+              "Cu un cerc galben",
+              "Cu o fereastră",
+              "Cu o cicatrice",
+              "Cu o ninsoare"
+            ],
+            "correctIndex": 2,
+            "explanation": "„hârtia păstrase urma ca pe o cicatrice”. Comparația arată că semnul este vechi și nu mai poate fi șters."
+          },
+          {
+            "id": "m2-i-3",
+            "points": 5,
+            "prompt": "Faptul că bibliotecara „o cunoștea după pași” arată că:",
+            "options": [
+              "Ana venea rar la bibliotecă",
+              "Ana făcea zgomot când intra",
+              "bibliotecara nu o vedea bine",
+              "Ana venea des, de multă vreme"
+            ],
+            "correctIndex": 3,
+            "explanation": "Recunoști pe cineva după pași doar dacă îl auzi de multe ori. Detaliul arată obișnuința, nu o singură vizită."
+          },
+          {
+            "id": "m2-i-4",
+            "points": 5,
+            "prompt": "Ce face Ana la sfârșitul textului?",
+            "options": [
+              "Îndoaie colțul paginii următoare",
+              "Rupe pagina cu colțul îndoit",
+              "Lasă cartea pe raftul de jos",
+              "Îi dăruiește cartea bibliotecarei"
+            ],
+            "correctIndex": 0,
+            "explanation": "Ultimul paragraf: ia cartea cu ea și „a îndoit la rândul ei colțul paginii următoare” — continuă gestul celui de dinaintea ei."
+          },
+          {
+            "id": "m2-i-5",
+            "points": 5,
+            "prompt": "Potrivit textului B, cum este aleasă cartea discutată la fiecare întâlnire?",
+            "options": [
+              "O alege bibliotecara",
+              "Prin vot, la sfârșitul întâlnirii precedente",
+              "Prin tragere la sorți",
+              "Fiecare participant citește ce vrea"
+            ],
+            "correctIndex": 1,
+            "explanation": "„se discută o singură carte, aleasă prin vot de participanți la sfârșitul întâlnirii precedente”."
+          },
+          {
+            "id": "m2-i-6",
+            "points": 5,
+            "prompt": "Ce se întâmplă cu participanții care lipsesc de la trei întâlniri consecutive?",
+            "options": [
+              "Plătesc o taxă",
+              "Trec pe lista de așteptare",
+              "Pierd locul în club",
+              "Nu mai pot împrumuta cărți"
+            ],
+            "correctIndex": 2,
+            "explanation": "Ultima propoziție a afișului spune exact asta. Celelalte variante nu apar în text."
+          },
+          {
+            "id": "m2-i-7",
+            "points": 5,
+            "prompt": "Care este diferența dintre cele două texte?",
+            "options": [
+              "Textul A prezintă o întâmplare, textul B dă informații practice",
+              "Textul A dă informații practice, textul B prezintă o întâmplare",
+              "Amândouă prezintă întâmplări trăite",
+              "Amândouă conțin figuri de stil"
+            ],
+            "correctIndex": 0,
+            "explanation": "Textul A are personaje, acțiune și comparații — este literar. Textul B dă date exacte: zile, ore, termene, număr de locuri."
+          },
+          {
+            "id": "m2-i-8",
+            "points": 5,
+            "prompt": "Ce detaliu arată că Ana era absorbită de lectură?",
+            "options": [
+              "Mirosul de hârtie caldă din sală",
+              "Faptul că nu observase că ninge",
+              "Faptul că bibliotecara vorbea blând",
+              "Faptul că lămpile erau aprinse"
+            ],
+            "correctIndex": 1,
+            "explanation": "„Afară începuse să ningă, dar fata nu observase.” Un cititor care nu vede ninsoarea de la fereastră este cufundat în carte."
+          }
+        ]
+      },
+      {
+        "id": "II",
+        "label": "Subiectul al II-lea — Limba română",
+        "points": 50,
+        "items": [
+          {
+            "id": "m2-ii-1",
+            "points": 5,
+            "prompt": "În secvența „Îi lăsa mereu același loc”, pronumele „îi” are funcția sintactică de:",
+            "options": [
+              "subiect",
+              "complement direct",
+              "complement indirect",
+              "atribut pronominal"
+            ],
+            "correctIndex": 2,
+            "explanation": "Răspunde la întrebarea „cui lăsa?” — complement indirect, în cazul dativ. Complementul direct ar fi răspuns la „pe cine? ce?”: „același loc”."
+          },
+          {
+            "id": "m2-ii-2",
+            "points": 5,
+            "prompt": "Verbul „intra” din „Ana intra în bibliotecă doar iarna” este la timpul:",
+            "options": ["prezent", "imperfect", "perfect simplu", "viitor"],
+            "correctIndex": 1,
+            "explanation": "Arată o acțiune trecută, repetată — imperfect. La prezent ar fi „intră”, iar la perfect simplu „intră” tot așa, dar cu sens de acțiune încheiată; aici indiciul este repetarea („doar iarna”)."
+          },
+          {
+            "id": "m2-ii-3",
+            "points": 5,
+            "prompt": "În „Sala mirosea a hârtie caldă”, cuvântul „caldă” este:",
+            "options": [
+              "adjectiv, acordat cu „hârtie”",
+              "adverb de mod",
+              "nume predicativ",
+              "substantiv în acuzativ"
+            ],
+            "correctIndex": 0,
+            "explanation": "„Caldă” este la feminin singular, ca „hârtie”, pe care o determină. Un nume predicativ ar fi cerut un verb copulativ („hârtia este caldă”)."
+          },
+          {
+            "id": "m2-ii-4",
+            "points": 5,
+            "prompt": "În „coperta roasă a volumului”, structura „a volumului” este:",
+            "options": [
+              "complement indirect, în dativ",
+              "atribut substantival genitival",
+              "circumstanțial de loc",
+              "nume predicativ"
+            ],
+            "correctIndex": 1,
+            "explanation": "Răspunde la întrebarea „coperta a cui?” și stă lângă un substantiv — atribut substantival genitival."
+          },
+          {
+            "id": "m2-ii-5",
+            "points": 5,
+            "prompt": "Fraza „A citit pagina aceea de trei ori, deși era târziu.” conține o subordonată:",
+            "options": [
+              "circumstanțială de timp",
+              "circumstanțială de cauză",
+              "circumstanțială concesivă",
+              "atributivă"
+            ],
+            "correctIndex": 2,
+            "explanation": "„Deși” introduce o concesivă: acțiunea se petrece în ciuda unei piedici. O cauzală ar fi fost introdusă prin „fiindcă”, „pentru că”."
+          },
+          {
+            "id": "m2-ii-6",
+            "points": 5,
+            "prompt": "În „Ana a pus cartea la loc”, cuvântul „cartea” are funcția sintactică de:",
+            "options": [
+              "subiect",
+              "complement direct",
+              "complement prepozițional",
+              "nume predicativ"
+            ],
+            "correctIndex": 1,
+            "explanation": "Răspunde la întrebarea „a pus ce?” pe lângă verbul „a pus” — complement direct, în acuzativ."
+          },
+          {
+            "id": "m2-ii-7",
+            "points": 5,
+            "prompt": "Care pereche conține paronime?",
+            "options": [
+              "original — originar",
+              "carte — volum",
+              "cald — rece",
+              "a citi — a lectura"
+            ],
+            "correctIndex": 0,
+            "explanation": "Paronimele sunt cuvinte asemănătoare ca formă, dar cu sensuri diferite: „original” (nou, neimitat) și „originar” (care provine din). Celelalte perechi sunt sinonime sau antonime."
+          },
+          {
+            "id": "m2-ii-8",
+            "points": 5,
+            "prompt": "Care cuvânt face parte din familia lexicală a lui „carte”?",
+            "options": ["cartier", "cărticică", "cartof", "cartelă"],
+            "correctIndex": 1,
+            "explanation": "„Cărticică” este format de la „carte” cu sufixul diminutival -icică. Celelalte cuvinte seamănă doar ca formă, dar au cu totul alt înțeles."
+          },
+          {
+            "id": "m2-ii-9",
+            "points": 5,
+            "prompt": "Cuvântul „ploaie” conține:",
+            "options": [
+              "un diftong",
+              "un triftong",
+              "un hiat",
+              "doi diftongi"
+            ],
+            "correctIndex": 1,
+            "explanation": "Se desparte plo-aie, iar grupul „oai” din ultima silabă are două semivocale și o vocală pronunțate împreună — triftong."
+          },
+          {
+            "id": "m2-ii-10",
+            "points": 5,
+            "prompt": "Cuvântul „bibliotecă” se desparte corect în silabe astfel:",
+            "options": [
+              "bib-li-o-te-că",
+              "bi-bli-o-te-că",
+              "bi-blio-te-că",
+              "bibl-io-te-că"
+            ],
+            "correctIndex": 1,
+            "explanation": "Grupul „bl” trece întreg la silaba următoare, iar „i” și „o” sunt în hiat, deci se despart: bi-bli-o-te-că."
+          }
+        ]
+      }
+    ]
+  }
+]

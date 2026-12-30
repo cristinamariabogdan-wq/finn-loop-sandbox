@@ -30,9 +30,17 @@ import {
   buildSummaryMessage,
   serializeProgress,
   deserializeProgress,
+  MODEL_BONUS_POINTS,
+  validateExamModelBank,
+  flattenModelItems,
+  computeModelResult,
+  formatModelMark,
+  recordModelRun,
+  describeModelProgress,
 } from "../zece-la-romana/app.js";
 import bank from "../zece-la-romana/data/questions.json";
 import lessonBank from "../zece-la-romana/data/lessons.json";
+import modelBank from "../zece-la-romana/data/exam-models.json";
 
 const makeQuestion = (overrides = {}) => ({
   id: "q1",
@@ -771,5 +779,160 @@ describe("serializare progres", () => {
     const progress = deserializeProgress(raw);
     expect(progress.categories).toEqual({ sintaxa: { sessions: 2, bestScore: 9 } });
     expect(progress.wrongIds).toEqual(["m01"]);
+  });
+});
+
+const makeModelItem = (overrides = {}) => ({
+  id: "mi1",
+  points: 5,
+  prompt: "Enunț de probă?",
+  options: ["a", "b", "c", "d"],
+  correctIndex: 0,
+  explanation: "Pentru că da.",
+  ...overrides,
+});
+
+const makeModel = (overrides = {}) => ({
+  id: "model-proba",
+  title: "Model de probă",
+  minutes: 50,
+  texts: [{ label: "Textul A", title: "Probă", paragraphs: ["Un paragraf."] }],
+  parts: [
+    {
+      id: "I",
+      label: "Subiectul I",
+      points: 10,
+      items: [makeModelItem(), makeModelItem({ id: "mi2", correctIndex: 1 })],
+    },
+  ],
+  ...overrides,
+});
+
+describe("banca de modele reală", () => {
+  it("trece validarea de schemă", () => {
+    expect(validateExamModelBank(modelBank)).toEqual([]);
+  });
+
+  it("are cel puțin două modele, fiecare de 100 de puncte și cu două texte", () => {
+    expect(modelBank.length).toBeGreaterThanOrEqual(2);
+    for (const model of modelBank) {
+      const result = computeModelResult(model, {});
+      expect(result.maxPoints, `${model.id} nu totalizează 100 de puncte`).toBe(100);
+      expect(model.texts.length, `${model.id} sub două texte`).toBeGreaterThanOrEqual(2);
+      expect(model.parts.length, `${model.id} sub două subiecte`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("dă nota 10 la toate răspunsurile corecte și 1 la niciunul", () => {
+    for (const model of modelBank) {
+      const items = flattenModelItems(model);
+      const allRight = Object.fromEntries(items.map((item) => [item.id, item.correctIndex]));
+      const perfect = computeModelResult(model, allRight);
+      expect(formatModelMark(perfect.points, perfect.maxPoints), model.id).toBe("10");
+      const blank = computeModelResult(model, {});
+      expect(formatModelMark(blank.points, blank.maxPoints), model.id).toBe("1");
+    }
+  });
+});
+
+describe("validateExamModelBank", () => {
+  it("acceptă un model corect", () => {
+    expect(validateExamModelBank([makeModel()])).toEqual([]);
+  });
+
+  it("respinge un model fără texte", () => {
+    expect(validateExamModelBank([makeModel({ texts: [] })])).toContainEqual(
+      expect.stringContaining("cel puțin un text")
+    );
+  });
+
+  it("respinge punctajul anunțat care nu este suma itemilor", () => {
+    const model = makeModel();
+    model.parts[0].points = 40;
+    expect(validateExamModelBank([model])).toContainEqual(
+      expect.stringContaining("nu este suma itemilor")
+    );
+  });
+
+  it("respinge id-uri de item duplicate, chiar între modele diferite", () => {
+    const second = makeModel({ id: "model-doi" });
+    expect(validateExamModelBank([makeModel(), second])).toContainEqual(
+      expect.stringContaining("id duplicat")
+    );
+  });
+
+  it("respinge un item fără punctaj pozitiv", () => {
+    const model = makeModel();
+    model.parts[0].items[0].points = 0;
+    expect(validateExamModelBank([model])).toContainEqual(
+      expect.stringContaining("points trebuie să fie un număr întreg pozitiv")
+    );
+  });
+});
+
+describe("computeModelResult", () => {
+  it("numără punctele itemilor corecți și adaugă punctele din oficiu", () => {
+    const model = makeModel();
+    const result = computeModelResult(model, { mi1: 0, mi2: 3 });
+    expect(result.points).toBe(5 + MODEL_BONUS_POINTS);
+    expect(result.maxPoints).toBe(10 + MODEL_BONUS_POINTS);
+    expect(result.correct).toBe(1);
+    expect(result.missed.map((item) => item.id)).toEqual(["mi2"]);
+  });
+
+  it("tratează itemii fără răspuns ca greșiți, dar îi numără separat", () => {
+    const result = computeModelResult(makeModel(), { mi1: 0 });
+    expect(result.unanswered).toBe(1);
+    expect(result.missed).toHaveLength(1);
+  });
+
+  it("dă punctajul pe fiecare subiect", () => {
+    const result = computeModelResult(makeModel(), { mi1: 0, mi2: 1 });
+    expect(result.parts).toEqual([
+      { id: "I", label: "Subiectul I", points: 10, earned: 10 },
+    ]);
+  });
+
+  it("păstrează subiectul în fiecare item, pentru barem", () => {
+    expect(flattenModelItems(makeModel())[0].partLabel).toBe("Subiectul I");
+  });
+});
+
+describe("formatModelMark", () => {
+  it("împarte punctajul la zece, ca la examen", () => {
+    expect(formatModelMark(100, 100)).toBe("10");
+    expect(formatModelMark(85, 100)).toBe("8.5");
+    expect(formatModelMark(10, 100)).toBe("1");
+  });
+
+  it("nu cade pe un model gol", () => {
+    expect(formatModelMark(0, 0)).toBe("1");
+  });
+});
+
+describe("progresul pe modele", () => {
+  it("ține minte cel mai bun punctaj și numărul de rezolvări", () => {
+    let progress = createProgress();
+    progress = recordModelRun(progress, "model-1", { points: 72 });
+    progress = recordModelRun(progress, "model-1", { points: 64 });
+    expect(progress.models["model-1"]).toEqual({ runs: 2, bestPoints: 72 });
+    expect(describeModelProgress(progress, "model-1", 100)).toContain("72/100");
+    expect(describeModelProgress(progress, "model-1", 100)).toContain("nota 7.2");
+  });
+
+  it("nu spune nimic despre un model nerezolvat", () => {
+    expect(describeModelProgress(createProgress(), "model-2", 100)).toBeNull();
+  });
+
+  it("supraviețuiește unui progres salvat înainte de modele", () => {
+    const old = JSON.stringify({ categories: {}, wrongIds: [], lessons: {} });
+    expect(deserializeProgress(old).models).toEqual({});
+  });
+
+  it("păstrează punctajele pe modele la salvare și reîncărcare", () => {
+    let progress = createProgress();
+    progress = recordModelRun(progress, "model-2", { points: 90 });
+    const restored = deserializeProgress(serializeProgress(progress));
+    expect(restored.models["model-2"]).toEqual({ runs: 1, bestPoints: 90 });
   });
 });

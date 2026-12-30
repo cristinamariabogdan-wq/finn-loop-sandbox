@@ -48,7 +48,65 @@
           </div>
           <button id="exam-open" class="button" type="button">Începe simularea</button>
         </div>
+        <div id="models-card" class="exam-card" hidden>
+          <div>
+            <h3 class="exam-card__title">Modele de examen</h3>
+            <p class="exam-card__blurb">Lucrări întregi, pe structura Evaluării Naționale: două texte, Subiectul I și Subiectul al II-lea, punctaj și notă.</p>
+            <p class="exam-card__scope">Grilă, cu 10 puncte din oficiu. Modelele acoperă toată materia, indiferent de filtru.</p>
+            <div id="models-list" class="models-list"></div>
+          </div>
+        </div>
         <p id="load-error" class="load-error" hidden></p>
+      </section>
+
+      <section id="view-model-intro" class="view" hidden>
+        <h2 id="model-intro-title" class="view__heading"></h2>
+        <ul class="exam-rules">
+          <li><strong id="model-intro-items"></strong> cu patru variante de răspuns, pe două subiecte.</li>
+          <li><strong id="model-intro-minutes"></strong> Când timpul expiră, lucrarea se predă singură.</li>
+          <li><strong>Textele rămân pe ecran</strong> cât timp lucrezi.</li>
+          <li><strong>Fără feedback pe parcurs.</strong> Baremul apare la final, item cu item.</li>
+          <li>Ai 10 puncte din oficiu, ca la examen. Nota este punctajul împărțit la 10.</li>
+          <li><strong>Dacă închizi pagina, lucrarea se pierde</strong> — nu se salvează.</li>
+        </ul>
+        <div class="exam-intro__actions">
+          <button id="model-start" class="button" type="button">Începe</button>
+          <button id="model-cancel" class="button button--ghost" type="button">Renunț</button>
+        </div>
+      </section>
+
+      <section id="view-model" class="view" hidden>
+        <div class="exam-bar">
+          <span id="model-clock" class="exam-bar__clock" aria-live="off">00:00</span>
+          <span id="model-step" class="exam-bar__step"></span>
+        </div>
+        <p id="model-remaining" class="exam-bar__remaining"></p>
+        <details id="model-texts" class="model-texts" open>
+          <summary class="model-texts__summary">Textele</summary>
+          <div id="model-texts-body" class="model-texts__body"></div>
+        </details>
+        <p id="model-part" class="model-part"></p>
+        <p id="model-prompt" class="quiz-prompt"></p>
+        <div id="model-options" class="quiz-options"></div>
+        <div class="exam-nav">
+          <button id="model-prev" class="button button--ghost" type="button">Înapoi</button>
+          <button id="model-next" class="button button--ghost" type="button">Înainte</button>
+          <button id="model-submit" class="button" type="button">Predă lucrarea</button>
+        </div>
+        <p id="model-confirm" class="exam-confirm" hidden></p>
+      </section>
+
+      <section id="view-model-result" class="view" hidden>
+        <p class="summary__label">Rezultatul lucrării</p>
+        <p id="model-score" class="summary__score"></p>
+        <p id="model-mark" class="exam-result__mark"></p>
+        <div id="model-parts" class="model-parts"></div>
+        <p class="exam-result__note">Punctaj calculat ca la barem: fiecare item valorează punctele scrise în dreptul lui, plus 10 puncte din oficiu.</p>
+        <div id="model-review" class="exam-review"></div>
+        <div class="summary__actions">
+          <button id="model-again" class="button" type="button">Refă lucrarea</button>
+          <button id="model-home" class="button button--ghost" type="button">Înapoi la început</button>
+        </div>
       </section>
 
       <section id="view-exam-intro" class="view" hidden>
