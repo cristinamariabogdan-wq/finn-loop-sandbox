@@ -1,0 +1,1623 @@
+/* Zece la română: caietul elevului. În stânga liniei roșii scrie profesorul
+   (puncte, note, bife), în dreapta scrie copilul. */
+
+:root {
+  color-scheme: light;
+  --hartie: #fcfdff;
+  --linie: #cfddee;
+  --margine: #e5484d;
+  --cerneala: #16204a;
+  --sters: #56618a;
+  --pix: #1f49c9;
+  --pe-pix: #ffffff;
+  --coperta: #23418f;
+  --pe-coperta: #ffffff;
+  --eticheta: #fcfdff;
+  --pe-eticheta: #16204a;
+  --rosu: #c8232c;
+  --bine: #1c7a4b;
+  --camp: #ffffff;
+  --contur: #8391b5;
+  --pliu: rgb(22 32 74 / 0.13);
+
+  --scris: "Playwrite RO", "Segoe Script", "Bradley Hand", cursive;
+  --tipar: "Andika", "Trebuchet MS", system-ui, sans-serif;
+
+  --col: 3.5rem;
+  --pas: 1rem;
+  --rand: 2rem;
+  --liniatura: 3rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="caiet"]) {
+    color-scheme: dark;
+    --hartie: #1f3b34;
+    --linie: #355a50;
+    --margine: #d98a8a;
+    --cerneala: #f1f5ee;
+    --sters: #b7cbc2;
+    --pix: #f4d774;
+    --pe-pix: #1c2f2a;
+    --coperta: #0f211c;
+    --pe-coperta: #f1f5ee;
+    --eticheta: #1f3b34;
+    --pe-eticheta: #f1f5ee;
+    --rosu: #ff9a8f;
+    --bine: #a6e3b0;
+    --camp: #1a332d;
+    --contur: #7fa195;
+  --pliu: rgb(0 0 0 / 0.28);
+  }
+}
+
+/* Aceleași valori ca mai sus, pentru tema aleasă din Setări. */
+:root[data-tema="tabla"] {
+  color-scheme: dark;
+  --hartie: #1f3b34;
+  --linie: #355a50;
+  --margine: #d98a8a;
+  --cerneala: #f1f5ee;
+  --sters: #b7cbc2;
+  --pix: #f4d774;
+  --pe-pix: #1c2f2a;
+  --coperta: #0f211c;
+  --pe-coperta: #f1f5ee;
+  --eticheta: #1f3b34;
+  --pe-eticheta: #f1f5ee;
+  --rosu: #ff9a8f;
+  --bine: #a6e3b0;
+  --camp: #1a332d;
+  --contur: #7fa195;
+  --pliu: rgb(0 0 0 / 0.28);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--hartie);
+  color: var(--cerneala);
+  font: 400 1.0625rem/1.6 var(--tipar);
+  --jos: calc(5rem + env(safe-area-inset-bottom));
+}
+
+body.focus-mode {
+  --jos: calc(2rem + env(safe-area-inset-bottom));
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+a,
+.link {
+  color: var(--pix);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pix);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+main:focus,
+h1:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--pix);
+  color: var(--pe-pix);
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+.boot {
+  padding: 3rem 1.25rem;
+  text-align: center;
+  color: var(--sters);
+}
+
+/* Navigare --------------------------------------------------------------- */
+
+.nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.125rem;
+  padding: 0 0.375rem calc(0.375rem + env(safe-area-inset-bottom));
+  background: var(--coperta);
+}
+
+.nav a {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.5rem 0 0.375rem;
+  border-radius: 0 0 0.625rem 0.625rem;
+  color: var(--pe-coperta);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.nav__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Fila deschisă iese din pagină, ca un semn de carte. */
+.nav a[aria-current] {
+  background: var(--hartie);
+  color: var(--cerneala);
+  font-weight: 700;
+}
+
+.nav a:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+
+/* Foaia și marginea ------------------------------------------------------ */
+
+.sheet {
+  flex: 1;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 0 var(--jos);
+  background: linear-gradient(var(--margine), var(--margine)) var(--col) 0 / 2px 100% no-repeat;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  padding: 0.875rem 0;
+}
+
+.sheet > .row:first-child,
+.leaf:first-child > .row:first-child {
+  padding-top: 1.5rem;
+}
+
+.sheet--focus > .row:first-child {
+  padding-top: 1rem;
+}
+
+.row--first {
+  padding: 1.25rem 0 0.375rem;
+}
+
+.row--tight {
+  padding-block: 0.5rem;
+}
+
+.row--gap {
+  padding-top: 2rem;
+}
+
+.row--back {
+  padding-bottom: 0;
+}
+
+.row--ruled {
+  background: linear-gradient(var(--linie), var(--linie)) 0 100% / 100% 1px no-repeat;
+}
+
+.row__margin {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-inline: 0.125rem;
+}
+
+.row__margin > .pen {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.row__body {
+  min-width: 0;
+  padding-inline: 1rem 1.125rem;
+}
+
+.row__body > * + * {
+  margin-top: 0.625rem;
+}
+
+.row__body > .split + .note {
+  margin-top: 0.25rem;
+}
+
+.title {
+  font: 400 1.75rem/1.5 var(--scris);
+  text-wrap: balance;
+}
+
+/* Literele legate cer spații mai largi între cuvinte. */
+.title,
+.heading,
+.label__title,
+.written {
+  word-spacing: 0.14em;
+}
+
+.lead {
+  color: var(--sters);
+  max-width: 62ch;
+}
+
+.heading {
+  font: 400 1.1875rem/1.6 var(--scris);
+  text-wrap: balance;
+}
+
+.heading--red {
+  color: var(--rosu);
+}
+
+.item-title {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.item-title a:not(:hover) {
+  text-decoration-color: var(--linie);
+}
+
+.row__body p {
+  max-width: 66ch;
+}
+
+.note,
+.row__body .note {
+  color: var(--sters);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.item-title + .note {
+  margin-top: 0.125rem;
+}
+
+.back {
+  font-size: 0.9375rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.links a,
+.links .link {
+  padding-block: 0.25rem;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  align-items: center;
+}
+
+.row__body > .actions {
+  margin-top: 1rem;
+}
+
+.problem {
+  color: var(--rosu);
+  font-weight: 700;
+}
+
+.problem:empty {
+  display: none;
+}
+
+.ok-text {
+  color: var(--bine);
+  font-weight: 700;
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.split > :first-child {
+  flex: 1 1 8.5rem;
+}
+
+.split--always > :first-child {
+  flex-basis: 9rem;
+}
+
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.75rem;
+  align-items: center;
+}
+
+/* Butoane și câmpuri ----------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--pix);
+  border-radius: 0.375rem;
+  background: var(--pix);
+  color: var(--pe-pix);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--main {
+  flex: 1 1 100%;
+  min-height: 3.5rem;
+  font-size: 1.1875rem;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.button--quiet {
+  background: transparent;
+  color: var(--pix);
+}
+
+.button--danger {
+  border-color: var(--rosu);
+  color: var(--rosu);
+}
+
+.button--small {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  background: transparent;
+  color: var(--pix);
+}
+
+.button:has(input:focus-visible) {
+  outline: 3px solid var(--pix);
+  outline-offset: 2px;
+}
+
+select,
+.input {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--contur);
+  border-radius: 0.375rem;
+  background: var(--camp);
+  color: var(--cerneala);
+  font-size: 1rem;
+}
+
+.input--short {
+  width: 6rem;
+}
+
+.check {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--pix);
+}
+
+/* Stiloul profesorului --------------------------------------------------- */
+
+.pen {
+  fill: none;
+  stroke: var(--rosu);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.pen--tick {
+  stroke: var(--bine);
+}
+
+.pen path {
+  stroke-dasharray: 1;
+  animation: scrie 0.35s ease-out both;
+}
+
+@keyframes scrie {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.points {
+  font: 400 0.8125rem/1.9 var(--scris);
+  color: var(--sters);
+  white-space: nowrap;
+}
+
+.points--red,
+.points--bad {
+  color: var(--rosu);
+}
+
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  color: var(--rosu);
+  font: 400 0.9375rem/1 var(--scris);
+}
+
+.mark .pen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2;
+}
+
+.mark--small {
+  min-width: 0;
+  height: auto;
+  line-height: 1.9;
+}
+
+.mark--big {
+  min-width: 6.5rem;
+  height: 6.5rem;
+  font-size: 1.75rem;
+}
+
+.mark--best {
+  margin-top: -0.5rem;
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+
+.bang {
+  color: var(--rosu);
+  font: 400 1.5rem/1.1 var(--scris);
+}
+
+/* Coperta ---------------------------------------------------------------- */
+
+.cover {
+  padding: 1.25rem;
+  background: var(--coperta);
+}
+
+.label {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 1.125rem;
+  border-radius: 0.25rem;
+  background: var(--eticheta);
+  color: var(--pe-eticheta);
+  box-shadow: inset 0 0 0 4px var(--eticheta), inset 0 0 0 5px var(--margine);
+}
+
+.label__title {
+  font: 400 1.875rem/1.6 var(--scris);
+  text-align: center;
+}
+
+.label__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 0.75rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.label select {
+  border-color: transparent;
+  background-color: transparent;
+  color: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.label select option {
+  background: var(--camp);
+  color: var(--cerneala);
+}
+
+/* Căsuța din margine, bifată când partea aceea e gata. */
+.box {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--contur);
+  border-radius: 0.25rem;
+}
+
+.box .pen {
+  flex: none;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin: -0.5rem 0 0 0.375rem;
+  stroke-width: 4;
+}
+
+/* Săptămâna -------------------------------------------------------------- */
+
+.week {
+  display: flex;
+  gap: 0.375rem;
+  max-width: 24rem;
+}
+
+.week__day {
+  position: relative;
+  flex: 1;
+  text-align: center;
+}
+
+.week__box {
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  border: 1px solid var(--linie);
+  background: var(--camp);
+}
+
+.week__box .pen {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.week__name {
+  color: var(--sters);
+  font-size: 0.875rem;
+}
+
+.week__day--today .week__box {
+  border: 2px solid var(--cerneala);
+}
+
+.week__day--today .week__name {
+  color: var(--cerneala);
+  font-weight: 700;
+}
+
+/* Exersează -------------------------------------------------------------- */
+
+.fold > summary {
+  width: fit-content;
+  padding-block: 0.5rem;
+  color: var(--pix);
+  cursor: pointer;
+}
+
+.topics li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topics .link {
+  min-height: 2.75rem;
+}
+
+/* Zece căsuțe: plină verde la corect, jumătate roșie la greșit, goală dacă n-ai ajuns acolo. */
+.recent {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+  align-items: flex-end;
+}
+
+.recent i {
+  width: 0.4375rem;
+  height: 1.125rem;
+  border: 1px solid var(--linie);
+  border-radius: 1px;
+}
+
+.recent i.ok {
+  border-color: var(--bine);
+  background: var(--bine);
+}
+
+.recent i.no {
+  height: 0.5625rem;
+  border-color: var(--rosu);
+  background: var(--rosu);
+}
+
+/* Întrebarea ------------------------------------------------------------- */
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  color: var(--sters);
+}
+
+.track {
+  display: block;
+  width: 100%;
+  height: 0.375rem;
+  border: 0;
+  appearance: none;
+  background: var(--linie);
+}
+
+.track::-webkit-progress-bar {
+  background: var(--linie);
+}
+
+.track::-webkit-progress-value {
+  background: var(--pix);
+}
+
+.track::-moz-progress-bar {
+  background: var(--pix);
+}
+
+.prompt {
+  font-size: 1.3125rem;
+  line-height: 1.5;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+
+/* Propoziția de analizat, scrisă pe liniatură. */
+.written {
+  display: block;
+  margin: 0 -1.125rem 1rem -1rem;
+  padding-inline: 1rem 1.125rem;
+  background: repeating-linear-gradient(transparent 0 calc(var(--liniatura) - 1px), var(--linie) calc(var(--liniatura) - 1px) var(--liniatura));
+  font: 400 1.4375rem/var(--liniatura) var(--scris);
+  text-wrap: wrap;
+}
+
+.written__line {
+  display: block;
+}
+
+.written u {
+  text-decoration-color: var(--rosu);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+}
+
+.written + .ask {
+  font-size: 1.1875rem;
+}
+
+.gap {
+  display: inline-block;
+  min-width: 3.5em;
+  border-bottom: 2px solid currentColor;
+  line-height: 1.2;
+}
+
+.gap--filled {
+  min-width: 0;
+  padding-inline: 0.15em;
+  color: var(--bine);
+}
+
+.prompt--small {
+  font-size: 1.125rem;
+}
+
+.options {
+  margin-block: 0.5rem;
+  border-top: 1px solid var(--linie);
+}
+
+.option {
+  display: grid;
+  grid-template-columns: var(--col) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: 0.625rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--linie);
+  background: transparent;
+  text-align: left;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option__letter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto;
+  font-weight: 700;
+}
+
+.option__letter .pen {
+  position: absolute;
+  inset: 0;
+  stroke: var(--pix);
+}
+
+.option__text {
+  padding-inline: 1rem 1.125rem;
+  font-size: 1.125rem;
+}
+
+.option--right .option__letter {
+  color: var(--bine);
+}
+
+.option--right .option__letter .pen {
+  stroke: var(--bine);
+}
+
+.option--right .option__text {
+  font-weight: 700;
+}
+
+.option--wrong .option__letter {
+  color: var(--rosu);
+}
+
+.option--wrong .option__letter .pen {
+  stroke: var(--rosu);
+}
+
+.option--wrong .option__text {
+  text-decoration: line-through;
+  text-decoration-color: var(--rosu);
+  text-decoration-thickness: 2px;
+}
+
+.option--off {
+  color: var(--sters);
+}
+
+@media (hover: hover) {
+  .option:not(:disabled):hover .option__letter {
+    color: var(--pix);
+  }
+  .option:not(:disabled):hover .option__text {
+    text-decoration: underline;
+    text-decoration-color: var(--linie);
+    text-underline-offset: 0.25em;
+  }
+}
+
+.verdict > * + * {
+  margin-top: 0.625rem;
+}
+
+.verdict:focus {
+  outline: none;
+}
+
+.bar__title {
+  font: inherit;
+}
+
+.verdict__title {
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.verdict--right .verdict__title {
+  color: var(--bine);
+}
+
+.verdict--wrong .verdict__title {
+  color: var(--rosu);
+}
+
+.verdict .actions {
+  margin-top: 1.125rem;
+}
+
+.review__prompt {
+  font-weight: 700;
+}
+
+.review li + li {
+  margin-top: 0.375rem;
+}
+
+.review__right,
+.review__ok strong,
+.review__no strong {
+  color: var(--bine);
+}
+
+.review__no s {
+  color: var(--rosu);
+}
+
+.row--traps {
+  margin-block: 0.75rem;
+  background: color-mix(in srgb, var(--margine) 9%, transparent);
+}
+
+/* Lecții ----------------------------------------------------------------- */
+
+.bullets {
+  max-width: 66ch;
+  padding-left: 1.125rem;
+  list-style: "\2013\00a0\00a0";
+}
+
+.bullets li + li {
+  margin-top: 0.375rem;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+/* Pe telefon, un tabel cu 3-4 coloane devine o listă: nicio coloană nu iese din ecran. */
+@media screen and (max-width: 40rem) {
+  .table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table--stack table,
+  .table--stack caption,
+  .table--stack tbody,
+  .table--stack tr,
+  .table--stack td {
+    display: block;
+  }
+
+  .table--stack tr {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--linie);
+  }
+
+  .table--stack td {
+    padding: 0.125rem 0;
+    border: 0;
+  }
+
+  .table--stack td:first-child {
+    font-weight: 700;
+  }
+
+  .table--stack td:not(:first-child)::before {
+    content: attr(data-label) ": ";
+    color: var(--sters);
+  }
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+caption {
+  padding-bottom: 0.375rem;
+  color: var(--sters);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--linie);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 700;
+}
+
+/* Texte și scris --------------------------------------------------------- */
+
+.sheet--wide {
+  max-width: 78rem;
+}
+
+.text {
+  max-width: 62ch;
+}
+
+.text p + p {
+  margin-top: 0.75rem;
+}
+
+.text__title {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.text__note {
+  color: var(--sters);
+  font-size: 0.9375rem;
+}
+
+.text__label {
+  color: var(--sters);
+  font-size: 0.9375rem;
+}
+
+.fold--texts .text + .text__label {
+  margin-top: 1.5rem;
+}
+
+.ruled {
+  display: block;
+  width: 100%;
+  min-height: calc(var(--rand) * 7 + 2px);
+  padding: 0 0.5rem;
+  border: 1px solid var(--linie);
+  border-radius: 0;
+  background: repeating-linear-gradient(transparent 0 calc(var(--rand) - 1px), var(--linie) calc(var(--rand) - 1px) var(--rand)) local, var(--camp);
+  color: var(--cerneala);
+  font-size: 1.0625rem;
+  line-height: var(--rand);
+  resize: vertical;
+  field-sizing: content;
+}
+
+.ruled--long {
+  min-height: calc(var(--rand) * 14 + 2px);
+}
+
+.ruled::placeholder {
+  color: var(--sters);
+}
+
+.skeleton {
+  padding-left: 1.375rem;
+  list-style: decimal;
+}
+
+.skeleton li + li {
+  margin-top: 0.375rem;
+}
+
+.own {
+  max-width: 66ch;
+}
+
+.own p + p {
+  margin-top: 0.75rem;
+}
+
+.barem legend {
+  padding: 0;
+  color: var(--sters);
+}
+
+.barem__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.barem__row > :first-child {
+  flex: 1 1 15rem;
+}
+
+.barem__row--locked {
+  color: var(--sters);
+}
+
+.barem__auto {
+  min-width: 2.75rem;
+  color: var(--rosu);
+  text-align: center;
+}
+
+.steps,
+.pair {
+  display: inline-flex;
+  gap: 0.375rem;
+}
+
+.step {
+  position: relative;
+  display: inline-block;
+}
+
+.step input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.step span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--contur);
+  border-radius: 0.375rem;
+  background: var(--camp);
+}
+
+.step input:checked + span {
+  border-color: var(--pix);
+  background: var(--pix);
+  color: var(--pe-pix);
+  font-weight: 700;
+}
+
+.barem .step input:checked + span {
+  border-color: var(--rosu);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--rosu);
+  color: var(--rosu);
+}
+
+.step input:disabled + span {
+  opacity: 0.4;
+}
+
+.step input:focus-visible + span {
+  outline: 3px solid var(--pix);
+  outline-offset: 2px;
+}
+
+/* Examen ----------------------------------------------------------------- */
+
+.structure > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--linie);
+}
+
+.structure dd {
+  text-align: right;
+}
+
+.structure dd:not(.note) {
+  font-weight: 700;
+}
+
+.structure dd.note {
+  grid-column: 1 / -1;
+  text-align: left;
+}
+
+.row--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(var(--margine), var(--margine)) var(--col) 0 / 2px 100% no-repeat, var(--hartie);
+  border-bottom: 1px solid var(--linie);
+}
+
+.clock {
+  margin-right: auto;
+  color: var(--cerneala);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock--low {
+  color: var(--rosu);
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.items__one {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--contur);
+  border-radius: 0.25rem;
+  background: transparent;
+}
+
+.items__one--done {
+  border-color: transparent;
+  background: var(--linie);
+}
+
+.items__one[aria-current] {
+  box-shadow: 0 0 0 2px var(--pix);
+  font-weight: 700;
+}
+
+.fill {
+  line-height: 3;
+}
+
+.fill .input {
+  width: 9.5rem;
+  line-height: 1.5;
+}
+
+.pair .step span {
+  line-height: 1.4;
+}
+
+.pair {
+  margin-inline: 0.25rem;
+  vertical-align: middle;
+}
+
+/* Progres ---------------------------------------------------------------- */
+
+.report {
+  max-width: 100%;
+  padding: 0.75rem 0 0.75rem 1rem;
+  border-left: 1px solid var(--contur);
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 22rem) {
+  .title,
+  .label__title {
+    font-size: 1.4375rem;
+  }
+
+  .nav a {
+    font-size: 0.75rem;
+  }
+
+  .label__line {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .wide {
+    display: none;
+  }
+}
+
+/* Ecrane late ------------------------------------------------------------ */
+
+@media (min-width: 46rem) {
+  :root {
+    --col: 5.5rem;
+  }
+
+  body {
+    --jos: 3rem;
+  }
+
+  main {
+    min-height: calc(100vh - 3.25rem);
+  }
+
+  /* Caietul deschis stă pe coperta lui. */
+  body {
+    background: var(--coperta);
+  }
+
+  .boot {
+    color: var(--pe-coperta);
+  }
+
+  .sheet {
+    flex: 1 0 auto;
+    width: calc(100% - 3rem);
+    margin-bottom: 1.5rem;
+    border-radius: 0 0 0.375rem 0.375rem;
+    background-color: var(--hartie);
+  }
+
+  .sheet:not(.sheet--focus) {
+    border-radius: 0.375rem;
+  }
+
+  .nav {
+    position: sticky;
+    inset: 0 0 auto;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem 0;
+  }
+
+  .nav a {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.625rem 1.125rem;
+    border-radius: 0.625rem 0.625rem 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+  }
+
+  .nav__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .cover {
+    padding: 1.75rem 1.5rem 0.5rem calc(var(--col) + 1.75rem);
+    background: none;
+  }
+
+  .label {
+    margin: 0;
+    box-shadow: inset 0 0 0 2px var(--coperta), inset 0 0 0 6px var(--eticheta), inset 0 0 0 7px var(--margine);
+  }
+
+  :root {
+    --liniatura: 3.5rem;
+  }
+
+  .written {
+    margin-inline: -1.75rem -1.5rem;
+    padding-inline: 1.75rem 1.5rem;
+    font-size: 1.75rem;
+  }
+
+  .heading {
+    font-size: 1.3125rem;
+  }
+
+  .button--main {
+    flex: 0 1 auto;
+    padding-inline: 2rem;
+  }
+
+  .label__title {
+    font-size: 2.125rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .row__body,
+  .option__text {
+    padding-inline: 1.75rem 1.5rem;
+  }
+
+  .points {
+    font-size: 0.9375rem;
+  }
+
+  .mark {
+    min-width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.125rem;
+  }
+
+  .mark--small {
+    min-width: 0;
+    height: auto;
+    font-size: 1rem;
+  }
+
+  .mark--big {
+    min-width: 7.5rem;
+    height: 7.5rem;
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .sheet--spread {
+    --col: 4rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 76rem;
+    padding-bottom: 0;
+    background: linear-gradient(90deg, transparent calc(50% - 2.5rem), var(--pliu) 50%, transparent calc(50% + 2.5rem)), var(--hartie);
+  }
+
+  .leaf {
+    padding-bottom: 3rem;
+    background: linear-gradient(var(--margine), var(--margine)) var(--col) 0 / 2px 100% no-repeat;
+  }
+
+  .leaf > .row:first-child {
+    padding-top: 1.5rem;
+  }
+
+  .desk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .desk__texts {
+    position: sticky;
+    top: 4.25rem;
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+  }
+
+  .desk__work .row,
+  .desk__work .option {
+    --col: 3.5rem;
+  }
+
+  .desk__work {
+    --col: 3.5rem;
+    min-height: calc(100vh - 7rem);
+    background: linear-gradient(var(--margine), var(--margine)) var(--col) 0 / 2px 100% no-repeat;
+  }
+}
+
+/* Bifele și notele vechi stau pe loc: se desenează doar ce tocmai s-a întâmplat. */
+.week .pen path,
+.box .pen path,
+.mark--best .pen path {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pen path {
+    animation: none;
+  }
+}
+
+/* Printare --------------------------------------------------------------- */
+
+.print {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+
+  :root,
+  :root[data-tema="tabla"],
+  :root:not([data-tema="caiet"]) {
+    color-scheme: light;
+    --hartie: #fff;
+    --cerneala: #000;
+    --sters: #444;
+    --linie: #999;
+    --camp: #fff;
+  }
+
+  body {
+    padding: 0;
+    background: #fff;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .nav,
+  .actions,
+  .skip {
+    display: none !important;
+  }
+
+  body.printing > main {
+    display: none;
+  }
+
+  body.printing > .print {
+    display: block;
+  }
+
+  .print h1 {
+    font-size: 18pt;
+  }
+
+  .print h2 {
+    margin-top: 14pt;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .print p,
+  .print ul,
+  .print ol,
+  .print table {
+    margin-top: 6pt;
+  }
+
+  .print ul {
+    padding-left: 16pt;
+    list-style: disc;
+  }
+
+  .print .text {
+    max-width: none;
+  }
+
+  .print__item {
+    margin-top: 12pt;
+    break-inside: avoid;
+  }
+
+  .print__item:has(.print__lines i:nth-child(20)) {
+    break-inside: auto;
+  }
+
+  .print__label,
+  .print .text__title {
+    break-after: avoid;
+  }
+
+  .print__points {
+    white-space: nowrap;
+  }
+
+  .print__options {
+    padding-left: 18pt;
+    list-style: upper-alpha;
+  }
+
+  .print__fill {
+    line-height: 2.2;
+  }
+
+  .print__gap {
+    display: inline-block;
+    width: 38mm;
+    border-bottom: 1px solid #000;
+  }
+
+  .print__wide {
+    width: 60%;
+  }
+
+  .print__lines i {
+    display: block;
+    height: 8.5mm;
+    border-bottom: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  .print__barem {
+    break-before: page;
+  }
+}

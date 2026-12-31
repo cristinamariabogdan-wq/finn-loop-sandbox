@@ -1,0 +1,982 @@
+[
+  {
+    "id": "en-1",
+    "title": "Bicicleta",
+    "subtitle": "text narativ",
+    "minutes": 120,
+    "texts": [
+      {
+        "label": "Textul 1",
+        "title": "Bicicleta",
+        "note": "Text scris pentru această lucrare.",
+        "paragraphs": [
+          "Sandu își ținea bicicleta în magazie, sub o pătură veche, ca pe un cal de rasă. În fiecare seară îi ștergea spițele cu o cârpă moale, îi verifica frânele și abia apoi se ducea la culcare. Nimeni din curte nu avea voie s-o atingă.",
+          "De aceea, când Ilinca a sunat la poartă, cu obrajii roșii de alergătură, Sandu a știut că urmează ceva neplăcut.",
+          "— Dă-mi, te rog, bicicleta! Bunicul are nevoie de medicamente, iar farmacia se închide într-un sfert de oră.",
+          "— Bicicleta mea? a întrebat el, de parcă ar fi existat mai multe.",
+          "— Până la farmacie sunt trei kilometri. Pe jos nu ajung.",
+          "Sandu s-a uitat spre magazie. Ploua de dimineață, iar drumul spre farmacie era plin de gropi și de noroi. A văzut, în gând, spițele murdare și vopseaua zgâriată.",
+          "— Are un cauciuc cam moale, a mințit el, privindu-și vârful pantofilor.",
+          "Ilinca n-a spus nimic. A dat din cap, și-a strâns gluga sub bărbie și a luat-o la fugă prin ploaie. Pașii ei plescăiau tot mai încet, până când strada a rămas goală.",
+          "În casă, ceasul din hol ticăia ca un ciocan. Sandu a deschis cartea, dar literele fugeau de sub ochii lui. După câteva minute s-a ridicat, a aruncat pătura la o parte și a scos bicicleta în ploaie.",
+          "A ajuns-o din urmă lângă pod.",
+          "— Urcă! a strigat el. Ține-te bine!",
+          "— Și cauciucul?",
+          "— Cauciucul n-a avut niciodată nimic.",
+          "Au intrat în farmacie cu două minute înainte de închidere, uzi leoarcă și plini de noroi până la genunchi. La întoarcere, ploaia se oprise. Bicicleta avea o zgârietură lungă pe cadru, iar una dintre spițe se îndoise.",
+          "Seara, Sandu a coborât în magazie cu cârpa moale în mână. A șters noroiul, a îndreptat spița, apoi s-a oprit în dreptul zgârieturii și a zâmbit. Pe aceea a lăsat-o acolo. Pătura veche a împăturit-o și a pus-o pe un raft."
+        ]
+      },
+      {
+        "label": "Textul 2",
+        "title": "Biblioteca de obiecte",
+        "note": "Text scris pentru această lucrare.",
+        "paragraphs": [
+          "În multe case, o bormașină este folosită doar câteva minute pe an. Restul timpului stă într-un dulap. Din această observație simplă au apărut bibliotecile de obiecte: locuri din care oamenii împrumută lucruri, nu cărți.",
+          "Într-o bibliotecă de obiecte găsești unelte, corturi, jocuri de societate, instrumente muzicale sau aparate de bucătărie. Regulile seamănă cu cele ale unei biblioteci obișnuite: te înscrii, alegi obiectul, îl folosești câteva zile și îl aduci înapoi curat și întreg. Dacă s-a stricat, anunți, iar un voluntar încearcă să îl repare.",
+          "Avantajele sunt mai multe. Cine împrumută economisește bani și spațiu. Se fabrică mai puține lucruri noi, deci se consumă mai puține materiale. În plus, vecinii ajung să se cunoască, fiindcă o bormașină împrumutată vine, de obicei, cu o discuție și cu un sfat.",
+          "Există și greutăți. Unele obiecte se întorc târziu, altele se întorc zgâriate. De aceea, cei care organizează astfel de biblioteci spun că lucrul cel mai important de pe raft nu se vede: este încrederea."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "label": "Subiectul I, Partea I",
+        "items": [
+          {
+            "id": "en1-a1",
+            "type": "gaps",
+            "points": 2,
+            "prompt": "Completează spațiile punctate cu informațiile din textul 1.",
+            "template": "Sandu își ține bicicleta în ___, acoperită cu o pătură ___.",
+            "answers": [
+              [
+                "magazie",
+                "magazia"
+              ],
+              [
+                "veche"
+              ]
+            ],
+            "explanation": "Prima frază a textului: „Sandu își ținea bicicleta în magazie, sub o pătură veche”."
+          },
+          {
+            "id": "en1-a2",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Replica „Are un cauciuc cam moale” arată că Sandu:",
+            "options": [
+              "își cunoaște foarte bine bicicleta și se teme de un accident",
+              "glumește ca să o liniștească pe Ilinca",
+              "caută un pretext ca să nu-și împrumute bicicleta",
+              "vrea să repare bicicleta înainte de a o împrumuta"
+            ],
+            "correctIndex": 2,
+            "explanation": "Naratorul spune direct „a mințit el”, iar gestul de a-și privi pantofii arată rușinea. Mai târziu, Sandu recunoaște: „Cauciucul n-a avut niciodată nimic”."
+          },
+          {
+            "id": "en1-a3",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Potrivit textului 2, dacă un obiect împrumutat se strică:",
+            "options": [
+              "cel care l-a împrumutat plătește o amendă",
+              "trebuie anunțat, iar un voluntar încearcă să îl repare",
+              "este aruncat și înlocuit cu unul nou",
+              "nu mai poate fi adus înapoi"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraful al doilea: „Dacă s-a stricat, anunți, iar un voluntar încearcă să îl repare”. Despre amendă textul nu spune nimic."
+          },
+          {
+            "id": "en1-a4",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Potrivit textului 2, vecinii ajung să se cunoască deoarece:",
+            "options": [
+              "locuiesc în aceeași clădire cu biblioteca",
+              "sunt obligați să participe la întâlniri",
+              "repară împreună obiectele stricate",
+              "împrumutul unui obiect prilejuiește o discuție"
+            ],
+            "correctIndex": 3,
+            "explanation": "„O bormașină împrumutată vine, de obicei, cu o discuție și cu un sfat.”"
+          },
+          {
+            "id": "en1-a5",
+            "type": "truefalse",
+            "points": 6,
+            "prompt": "Marchează dacă fiecare enunț este adevărat sau fals, pe baza informațiilor din cele două texte.",
+            "statements": [
+              {
+                "group": "Textul 1",
+                "text": "Ilinca are nevoie de bicicletă ca să ajungă la farmacie.",
+                "answer": true
+              },
+              {
+                "group": "Textul 1",
+                "text": "Cei doi copii ajung la farmacie după ora închiderii.",
+                "answer": false
+              },
+              {
+                "group": "Textul 1",
+                "text": "Seara, Sandu acoperă cu vopsea zgârietura de pe cadru.",
+                "answer": false
+              },
+              {
+                "group": "Textul 2",
+                "text": "Dintr-o bibliotecă de obiecte se pot împrumuta și instrumente muzicale.",
+                "answer": true
+              },
+              {
+                "group": "Textul 2",
+                "text": "Obiectele împrumutate se întorc întotdeauna la timp.",
+                "answer": false
+              },
+              {
+                "group": "Textul 2",
+                "text": "Împrumutul reduce consumul de materiale.",
+                "answer": true
+              }
+            ],
+            "explanation": "Copiii ajung „cu două minute înainte de închidere”; zgârietura „a lăsat-o acolo”; „unele obiecte se întorc târziu”."
+          },
+          {
+            "id": "en1-a6",
+            "type": "open",
+            "points": 6,
+            "minSentences": 2,
+            "prompt": "Precizează, în minimum două enunțuri, o trăsătură a tiparului textual narativ, identificată în textul 1, ilustrând-o cu o secvență relevantă.",
+            "criteria": [
+              {
+                "label": "Ai numit o trăsătură a tiparului narativ",
+                "points": 2
+              },
+              {
+                "label": "Ai ilustrat-o cu o secvență potrivită din text",
+                "points": 2
+              },
+              {
+                "label": "Ortografie și punctuație: cel mult o greșeală",
+                "points": 1
+              },
+              {
+                "label": "Ai scris minimum două enunțuri",
+                "points": 1
+              }
+            ],
+            "model": "O trăsătură a tiparului textual narativ este succesiunea de acțiuni, redată prin verbe la perfect compus. Aceasta se observă în secvența „s-a ridicat, a aruncat pătura la o parte și a scos bicicleta în ploaie”, în care faptele lui Sandu se înlănțuie în timp."
+          },
+          {
+            "id": "en1-a7",
+            "type": "open",
+            "points": 6,
+            "minWords": 30,
+            "prompt": "Compară, în minimum 30 de cuvinte, atitudinea lui Sandu din textul 1 și a celor care folosesc bibliotecile de obiecte din textul 2 față de împrumutul lucrurilor, valorificând câte o secvență relevantă din fiecare text.",
+            "criteria": [
+              {
+                "label": "Ai precizat o asemănare sau o deosebire între cele două atitudini",
+                "points": 2
+              },
+              {
+                "label": "Ai prezentat atitudinea din textul 1, cu o secvență potrivită",
+                "points": 1
+              },
+              {
+                "label": "Ai prezentat atitudinea din textul 2, cu o secvență potrivită",
+                "points": 1
+              },
+              {
+                "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+                "points": 1,
+                "gated": true
+              },
+              {
+                "label": "Ai scris minimum 30 de cuvinte",
+                "points": 1,
+                "auto": "words",
+                "gated": true
+              }
+            ],
+            "model": "Între cele două atitudini există o deosebire. La început, Sandu se teme să-și împrumute bicicleta și minte că „are un cauciuc cam moale”, fiindcă îi pasă mai mult de lucru decât de om. În schimb, cei din textul 2 împrumută cu ușurință, deoarece știu că lucrul cel mai important „este încrederea”."
+          },
+          {
+            "id": "en1-a8",
+            "type": "open",
+            "points": 6,
+            "minWords": 50,
+            "maxWords": 100,
+            "prompt": "Crezi că oamenii ar trebui să împrumute mai des lucruri unii de la alții? Motivează, în 50-100 de cuvinte, răspunsul la întrebarea dată, valorificând textul 2.",
+            "criteria": [
+              {
+                "label": "Ai răspuns la întrebare",
+                "points": 1
+              },
+              {
+                "label": "Ai motivat răspunsul",
+                "points": 1
+              },
+              {
+                "label": "Ai valorificat textul 2",
+                "points": 2,
+                "partial": true
+              },
+              {
+                "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+                "points": 1,
+                "gated": true
+              },
+              {
+                "label": "Te-ai încadrat în 50-100 de cuvinte",
+                "points": 1,
+                "auto": "words",
+                "gated": true
+              }
+            ],
+            "model": "Consider că oamenii ar trebui să împrumute mai des lucruri unii de la alții, deoarece astfel economisesc și se apropie. Textul 2 arată că o bormașină este folosită „doar câteva minute pe an”, așa că nu are rost ca fiecare familie să cumpere una. În plus, împrumutul aduce cu sine o discuție și un sfat, iar vecinii ajung să se cunoască. Prin urmare, câștigăm nu doar un obiect, ci și încrederea celor din jur."
+          },
+          {
+            "id": "en1-a9",
+            "type": "open",
+            "points": 6,
+            "minWords": 50,
+            "maxWords": 100,
+            "prompt": "Asociază textul „Bicicleta” cu un text literar studiat la clasă sau citit ca lectură suplimentară, prezentând, în 50-100 de cuvinte, o valoare comună, prin referire la câte o secvență relevantă din fiecare text.",
+            "criteria": [
+              {
+                "label": "Ai numit o valoare din textul dat",
+                "points": 1
+              },
+              {
+                "label": "Ai precizat titlul și autorul unui text literar potrivit",
+                "points": 1
+              },
+              {
+                "label": "Ai prezentat valoarea comună, cu câte o secvență din fiecare text",
+                "points": 2,
+                "partial": true
+              },
+              {
+                "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+                "points": 1,
+                "gated": true
+              },
+              {
+                "label": "Te-ai încadrat în 50-100 de cuvinte",
+                "points": 1,
+                "auto": "words",
+                "gated": true
+              }
+            ],
+            "model": "O valoare comună textului „Bicicleta” și romanului „Micul Prinț” de Antoine de Saint-Exupéry este grija față de prieteni. Sandu renunță la teama pentru lucrul lui și pornește prin ploaie după Ilinca, strigându-i: „Ține-te bine!”. În mod asemănător, Micul Prinț învață de la vulpe că este răspunzător pentru cei de care s-a legat și hotărăște să se întoarcă la floarea lui. Amândoi înțeleg că oamenii dragi valorează mai mult decât liniștea proprie."
+          }
+        ]
+      },
+      {
+        "label": "Subiectul I, Partea a II-a",
+        "items": [
+          {
+            "id": "en1-b1",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Conțin diftong ambele cuvinte din seria:",
+            "options": [
+              "„ploaia”, „noroi”",
+              "„farmacie”, „seara”",
+              "„ceasul”, „noroi”",
+              "„alergătură”, „poartă”"
+            ],
+            "correctIndex": 0,
+            "explanation": "Ploa-ia și no-roi conțin diftongi. „Farmacie” se încheie cu hiat (ci-e), în „ceasul” grupul „ce” notează un singur sunet, iar „alergătură” nu are vocale alăturate."
+          },
+          {
+            "id": "en1-b2",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Cuvintele „neplăcut” (1) și „alergătură” (2) s-au format prin:",
+            "options": [
+              "compunere (1), derivare (2)",
+              "derivare cu sufix (1), conversiune (2)",
+              "conversiune (1), compunere (2)",
+              "derivare cu prefix (1), derivare cu sufix (2)"
+            ],
+            "correctIndex": 3,
+            "explanation": "„Neplăcut” are prefixul „ne-” și baza „plăcut”. „Alergătură” are baza „a alerga” și sufixul „-ătură”."
+          },
+          {
+            "id": "en1-b3",
+            "type": "choice",
+            "points": 2,
+            "prompt": "În fragmentul „a luat-o la fugă prin ploaie”, expresia „a luat-o la fugă” are sensul de:",
+            "options": [
+              "a luat bicicleta",
+              "a început să alerge",
+              "a renunțat",
+              "s-a rătăcit"
+            ],
+            "correctIndex": 1,
+            "explanation": "Este o expresie cu sens unitar. Pronumele „o” nu înlocuiește aici niciun substantiv."
+          },
+          {
+            "id": "en1-b4",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Sunt omonime cuvintele puse între ghilimele din seria:",
+            "options": [
+              "drumul era „plin” de gropi; paharul este „gol”",
+              "„s-a uitat” spre magazie; „a privit” spre casă",
+              "un cal de „rasă”; călugărul purta o „rasă” neagră",
+              "„ceasul” din hol; am așteptat un „ceas” la poartă"
+            ],
+            "correctIndex": 2,
+            "explanation": "„Rasă” (soi) și „rasă” (haină călugărească) au aceeași formă și sensuri fără legătură. „Plin” și „gol” sunt antonime, „a se uita” și „a privi” sinonime, iar „ceas” este polisemantic: aparatul și ora."
+          },
+          {
+            "id": "en1-b5",
+            "type": "match",
+            "points": 6,
+            "prompt": "Menționează valoarea morfologică a cuvintelor: „cu o cârpă moale (1)”, „n-a spus nimic (2)”, „plescăiau tot mai încet (3)”.",
+            "rows": [
+              {
+                "label": "moale (1)",
+                "answer": "adjectiv propriu-zis"
+              },
+              {
+                "label": "nimic (2)",
+                "answer": "pronume negativ"
+              },
+              {
+                "label": "încet (3)",
+                "answer": "adverb de mod"
+              }
+            ],
+            "choices": [
+              "adjectiv propriu-zis",
+              "adjectiv pronominal negativ",
+              "adverb de mod",
+              "adverb de timp",
+              "pronume negativ",
+              "pronume nehotărât",
+              "substantiv comun"
+            ],
+            "explanation": "„Moale” determină substantivul „cârpă”, „nimic” ține locul unui substantiv, iar „încet” determină verbul „plescăiau”. La examen, răspunsul „adverb”, fără fel, nu se punctează."
+          },
+          {
+            "id": "en1-b6",
+            "type": "open",
+            "points": 6,
+            "prompt": "Alcătuiește o propoziție interogativă în care substantivul „bicicletă” să fie în cazul genitiv (1) și un enunț exclamativ în care adverbul „acum” să fie circumstanțial de timp (2).",
+            "criteria": [
+              {
+                "label": "(1) Propoziția este interogativă",
+                "points": 1
+              },
+              {
+                "label": "(1) „Bicicletă” este în genitiv",
+                "points": 1
+              },
+              {
+                "label": "(1) Nicio greșeală",
+                "points": 1,
+                "needs": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "label": "(2) Enunțul este exclamativ",
+                "points": 1
+              },
+              {
+                "label": "(2) „Acum” determină un verb și arată timpul",
+                "points": 1
+              },
+              {
+                "label": "(2) Nicio greșeală",
+                "points": 1,
+                "needs": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "model": "(1) Ce culoare are cadrul bicicletei?\n(2) Ce tare plouă acum!"
+          },
+          {
+            "id": "en1-b7",
+            "type": "open",
+            "points": 6,
+            "prompt": "Transcrie două propoziții subordonate de feluri diferite din secvența următoare, precizând felul acestora: „Când Ilinca a sunat la poartă, Sandu a știut că urmează ceva neplăcut.”",
+            "criteria": [
+              {
+                "label": "Ai transcris corect prima subordonată",
+                "points": 1
+              },
+              {
+                "label": "Ai precizat corect felul ei",
+                "points": 2
+              },
+              {
+                "label": "Ai transcris corect a doua subordonată",
+                "points": 1
+              },
+              {
+                "label": "Ai precizat corect felul ei",
+                "points": 2
+              }
+            ],
+            "model": "„Când Ilinca a sunat la poartă” — circumstanțială de timp\n„că urmează ceva neplăcut” — completivă directă"
+          },
+          {
+            "id": "en1-b8",
+            "type": "forms",
+            "points": 6,
+            "prompt": "Alege forma corectă a cuvintelor din mesajul lui Sandu.",
+            "template": "Nu ___ supărată, ___, pe ___ ___ le-ai cerut ajutorul! Te rog, ___ bunicului să ___ grijă de bicicletă.",
+            "pairs": [
+              [
+                "fi",
+                "fii"
+              ],
+              [
+                "Ilinca",
+                "Ilinc-o"
+              ],
+              [
+                "cei",
+                "ce-i"
+              ],
+              [
+                "cărora",
+                "care"
+              ],
+              [
+                "spune-i",
+                "spunei"
+              ],
+              [
+                "aibă",
+                "aibe"
+              ]
+            ],
+            "answers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "explanation": "Imperativul negativ folosește infinitivul (nu fi). „Cei” este un singur cuvânt, „cărora” este dativ plural, iar „spune-i” unește două cuvinte."
+          }
+        ]
+      },
+      {
+        "label": "Subiectul al II-lea",
+        "items": [
+          {
+            "id": "en1-c1",
+            "type": "essay",
+            "points": 20,
+            "minWords": 150,
+            "prompt": "Scrie un text de minimum 150 de cuvinte, în care să prezinți o semnificație sau un mesaj al textului „Bicicleta”.",
+            "bullets": [
+              "precizează mesajul textului, prin referire la temă",
+              "prezintă două elemente specifice textului narativ prin care se construiește mesajul",
+              "interpretează două secvențe din text, relevante pentru mesaj",
+              "menționează o emoție sau un sentiment al unui personaj și justifică-ți alegerea"
+            ],
+            "kind": "narativ",
+            "model": "Textul „Bicicleta” are ca temă prietenia și transmite mesajul că oamenii sunt mai importanți decât lucrurile, oricât de mult am ține la ele.\n\nUn prim element specific textului narativ este personajul principal. Sandu este caracterizat indirect, prin fapte: la început își ascunde bicicleta sub o pătură și minte ca să nu o împrumute, apoi pornește prin ploaie să-și ajute prietena. Schimbarea lui construiește mesajul. Al doilea element este conflictul interior. Băiatul oscilează între grija pentru bicicletă și rușinea de a o fi refuzat pe Ilinca.\n\nO secvență relevantă este „ceasul din hol ticăia ca un ciocan”. Comparația sugerează că fiecare secundă îl apasă pe Sandu, care știe că a greșit. O altă secvență importantă apare la final: băiatul vede zgârietura, zâmbește și „a lăsat-o acolo”. Urma devine o amintire a faptei bune, nu un defect.\n\nSentimentul lui Sandu din final este mulțumirea. El zâmbește și pune pătura pe raft, semn că nu mai are nevoie să-și ascundă bicicleta.\n\nAșadar, textul arată că un lucru capătă valoare abia când îl folosim pentru cineva."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en-2",
+    "title": "Noapte bună",
+    "subtitle": "text liric",
+    "minutes": 120,
+    "texts": [
+      {
+        "label": "Textul 1",
+        "title": "Somnoroase păsărele",
+        "note": "Mihai Eminescu",
+        "verse": true,
+        "paragraphs": [
+          "Somnoroase păsărele\nPe la cuiburi se adună,\nSe ascund în rămurele —\nNoapte bună!",
+          "Doar izvoarele suspină,\nPe când codrul negru tace;\nDorm și florile-n grădină —\nDormi în pace!",
+          "Trece lebăda pe ape\nÎntre trestii să se culce —\nFie-ți îngerii aproape,\nSomnul dulce!",
+          "Peste-a nopții feerie\nSe ridică mândra lună,\nTotu-i vis și armonie —\nNoapte bună!"
+        ]
+      },
+      {
+        "label": "Textul 2",
+        "title": "Cum dorm păsările",
+        "note": "Text scris pentru această lucrare.",
+        "paragraphs": [
+          "Pentru o pasăre, somnul este un risc: cât timp doarme, poate fi prinsă. De aceea, multe specii au găsit soluții surprinzătoare.",
+          "Rațele sălbatice dorm adesea în șir. Cele de la margine țin un ochi deschis, îndreptat spre exterior, iar jumătate din creier rămâne trează. Cele din mijloc, apărate de vecine, își permit să închidă amândoi ochii.",
+          "Păsările care dorm pe crengi nu cad, deoarece, atunci când își îndoaie picioarele, tendoanele strâng degetele în jurul crengii. Ca să-și dea drumul, trebuie să se ridice.",
+          "Fregatele, păsări mari de ocean, pot dormi chiar în zbor. Cercetătorii care le-au urmărit cu aparate ușoare au constatat că dorm în reprize de câteva secunde, în total mai puțin de o oră pe zi. Ajunse pe uscat, recuperează: dorm aproximativ douăsprezece ore.",
+          "Așadar, când vezi o rață cu capul sub aripă, uită-te mai atent: s-ar putea ca și ea să se uite la tine."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "label": "Subiectul I, Partea I",
+        "items": [
+          {
+            "id": "en2-a1",
+            "type": "gaps",
+            "points": 2,
+            "prompt": "Completează spațiile punctate cu informațiile din textul 1.",
+            "template": "Păsărelele se adună pe la ___ și se ascund în ___.",
+            "answers": [
+              [
+                "cuiburi",
+                "cuib"
+              ],
+              [
+                "rămurele",
+                "ramurele"
+              ]
+            ],
+            "explanation": "Prima strofă: „Pe la cuiburi se adună, / Se ascund în rămurele”."
+          },
+          {
+            "id": "en2-a2",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Reluarea versului „Noapte bună!” la finalul primei și al ultimei strofe are rolul:",
+            "options": [
+              "de a arăta că păsările se trezesc",
+              "de a sugera teama de întuneric",
+              "de a da poeziei tonul unui cântec de leagăn",
+              "de a marca schimbarea vorbitorului"
+            ],
+            "correctIndex": 2,
+            "explanation": "Urarea reluată deschide și închide poezia ca un refren blând, spus cuiva drag care adoarme."
+          },
+          {
+            "id": "en2-a3",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Potrivit textului 2, rațele de la marginea șirului:",
+            "options": [
+              "dorm cu un ochi deschis",
+              "nu dorm deloc",
+              "dorm mai adânc decât celelalte",
+              "își schimbă locul din oră în oră"
+            ],
+            "correctIndex": 0,
+            "explanation": "„Cele de la margine țin un ochi deschis, îndreptat spre exterior.”"
+          },
+          {
+            "id": "en2-a4",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Potrivit textului 2, păsările adormite nu cad de pe creangă deoarece:",
+            "options": [
+              "cuibul le sprijină",
+              "tendoanele le strâng degetele în jurul crengii",
+              "aleg numai crengi foarte groase",
+              "se trezesc la câteva secunde"
+            ],
+            "correctIndex": 1,
+            "explanation": "Paragraful al treilea explică mecanismul: când picioarele se îndoaie, tendoanele strâng degetele."
+          },
+          {
+            "id": "en2-a5",
+            "type": "truefalse",
+            "points": 6,
+            "prompt": "Marchează dacă fiecare enunț este adevărat sau fals, pe baza informațiilor din cele două texte.",
+            "statements": [
+              {
+                "group": "Textul 1",
+                "text": "Izvoarele tac odată cu pădurea.",
+                "answer": false
+              },
+              {
+                "group": "Textul 1",
+                "text": "Lebăda merge să se culce între trestii.",
+                "answer": true
+              },
+              {
+                "group": "Textul 1",
+                "text": "În ultima strofă, luna se ridică pe cer.",
+                "answer": true
+              },
+              {
+                "group": "Textul 2",
+                "text": "Fregatele dorm mai mult în zbor decât pe uscat.",
+                "answer": false
+              },
+              {
+                "group": "Textul 2",
+                "text": "Rațele din mijlocul șirului pot închide amândoi ochii.",
+                "answer": true
+              },
+              {
+                "group": "Textul 2",
+                "text": "Toate păsările pot dormi în zbor.",
+                "answer": false
+              }
+            ],
+            "explanation": "„Doar izvoarele suspină, / Pe când codrul negru tace.” Fregatele dorm mai puțin de o oră în zbor și aproximativ douăsprezece pe uscat, iar despre alte specii textul nu afirmă că ar dormi în zbor."
+          },
+          {
+            "id": "en2-a6",
+            "type": "open",
+            "points": 6,
+            "minSentences": 2,
+            "prompt": "Precizează, în minimum două enunțuri, o trăsătură a tiparului textual explicativ, identificată în textul 2, ilustrând-o cu o secvență relevantă.",
+            "criteria": [
+              {
+                "label": "Ai numit o trăsătură a tiparului explicativ",
+                "points": 2
+              },
+              {
+                "label": "Ai ilustrat-o cu o secvență potrivită din text",
+                "points": 2
+              },
+              {
+                "label": "Ortografie și punctuație: cel mult o greșeală",
+                "points": 1
+              },
+              {
+                "label": "Ai scris minimum două enunțuri",
+                "points": 1
+              }
+            ],
+            "model": "O trăsătură a tiparului textual explicativ este prezența relațiilor de cauză și efect. Aceasta se observă în secvența „nu cad, deoarece, atunci când își îndoaie picioarele, tendoanele strâng degetele în jurul crengii”, unde conjuncția „deoarece” introduce cauza."
+          },
+          {
+            "id": "en2-a7",
+            "type": "open",
+            "points": 6,
+            "minWords": 30,
+            "prompt": "Compară, în minimum 30 de cuvinte, felul în care este prezentat somnul păsărilor în cele două texte, valorificând câte o secvență relevantă din fiecare text.",
+            "criteria": [
+              {
+                "label": "Ai precizat o asemănare sau o deosebire",
+                "points": 2
+              },
+              {
+                "label": "Ai prezentat somnul din textul 1, cu o secvență potrivită",
+                "points": 1
+              },
+              {
+                "label": "Ai prezentat somnul din textul 2, cu o secvență potrivită",
+                "points": 1
+              },
+              {
+                "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+                "points": 1,
+                "gated": true
+              },
+              {
+                "label": "Ai scris minimum 30 de cuvinte",
+                "points": 1,
+                "auto": "words",
+                "gated": true
+              }
+            ],
+            "model": "Între cele două texte există o deosebire. În poezie, somnul păsărilor este liniștit și ocrotit: ele „se ascund în rămurele”, iar natura întreagă le veghează. În textul 2, somnul este prezentat ca „un risc”, pentru că păsările pot fi prinse, așa că unele dorm cu un ochi deschis."
+          },
+          {
+            "id": "en2-a8",
+            "type": "open",
+            "points": 6,
+            "minWords": 50,
+            "maxWords": 100,
+            "prompt": "Crezi că este important să cunoaștem viața animalelor din jurul nostru? Motivează, în 50-100 de cuvinte, răspunsul la întrebarea dată, valorificând textul 2.",
+            "criteria": [
+              {
+                "label": "Ai răspuns la întrebare",
+                "points": 1
+              },
+              {
+                "label": "Ai motivat răspunsul",
+                "points": 1
+              },
+              {
+                "label": "Ai valorificat textul 2",
+                "points": 2,
+                "partial": true
+              },
+              {
+                "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+                "points": 1,
+                "gated": true
+              },
+              {
+                "label": "Te-ai încadrat în 50-100 de cuvinte",
+                "points": 1,
+                "auto": "words",
+                "gated": true
+              }
+            ],
+            "model": "Cred că este important să cunoaștem viața animalelor din jurul nostru, deoarece înțelegem astfel cât de fragile și de ingenioase sunt. Din textul 2 aflăm că, pentru o pasăre, somnul este „un risc” și că rațele de la marginea șirului stau de pază cu un ochi deschis. Cine știe acest lucru nu le mai sperie fără motiv și se poartă cu mai multă grijă. Așadar, cunoașterea duce la respect."
+          },
+          {
+            "id": "en2-a9",
+            "type": "open",
+            "points": 6,
+            "minWords": 50,
+            "maxWords": 100,
+            "prompt": "Asociază poezia „Somnoroase păsărele” de Mihai Eminescu cu un alt text literar studiat la clasă sau citit ca lectură suplimentară, prezentând, în 50-100 de cuvinte, o valoare comună, prin referire la câte o secvență relevantă din fiecare text.",
+            "criteria": [
+              {
+                "label": "Ai numit o valoare din textul dat",
+                "points": 1
+              },
+              {
+                "label": "Ai precizat titlul și autorul unui text literar potrivit",
+                "points": 1
+              },
+              {
+                "label": "Ai prezentat valoarea comună, cu câte o secvență din fiecare text",
+                "points": 2,
+                "partial": true
+              },
+              {
+                "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+                "points": 1,
+                "gated": true
+              },
+              {
+                "label": "Te-ai încadrat în 50-100 de cuvinte",
+                "points": 1,
+                "auto": "words",
+                "gated": true
+              }
+            ],
+            "model": "O valoare comună poeziei „Somnoroase păsărele” și poeziei „Revedere”, tot de Mihai Eminescu, este dragostea pentru natură. În primul text, eul liric privește cu tandrețe lumea care adoarme și observă că „dorm și florile-n grădină”. În „Revedere”, el vorbește cu pădurea ca și cu un prieten vechi, adresându-i-se cu diminutive: „Codrule, codruțule”. În ambele poezii, natura nu este un simplu decor, ci o ființă apropiată, alături de care omul își găsește liniștea."
+          }
+        ]
+      },
+      {
+        "label": "Subiectul I, Partea a II-a",
+        "items": [
+          {
+            "id": "en2-b1",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Conțin hiat ambele cuvinte din seria:",
+            "options": [
+              "„noapte”, „vis”",
+              "„aproape”, „pace”",
+              "„codrul”, „floare”",
+              "„feerie”, „armonie”"
+            ],
+            "correctIndex": 3,
+            "explanation": "Fe-e-ri-e și ar-mo-ni-e au vocale alăturate în silabe diferite. „Noapte”, „aproape” și „floare” conțin diftongul „oa”."
+          },
+          {
+            "id": "en2-b2",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Cuvintele „rămurele” (1) și „așadar” (2) s-au format prin:",
+            "options": [
+              "derivare (1), compunere (2)",
+              "derivare (1), conversiune (2)",
+              "conversiune (1), derivare (2)",
+              "compunere (1), derivare (2)"
+            ],
+            "correctIndex": 0,
+            "explanation": "„Rămurele” vine de la „ramură”, cu sufix diminutival. „Așadar” unește două cuvinte care există și singure: „așa” și „dar”."
+          },
+          {
+            "id": "en2-b3",
+            "type": "choice",
+            "points": 2,
+            "prompt": "În versul „Se ridică mândra lună”, cuvântul „mândra” are sensul de:",
+            "options": [
+              "supărată",
+              "frumoasă",
+              "îngâmfată",
+              "îndepărtată"
+            ],
+            "correctIndex": 1,
+            "explanation": "În poezie, ca în limba populară, „mândru” înseamnă „frumos, strălucitor”. „Îngâmfată” este alt sens al cuvântului, nepotrivit aici."
+          },
+          {
+            "id": "en2-b4",
+            "type": "choice",
+            "points": 2,
+            "prompt": "Este formată din antonime seria:",
+            "options": [
+              "„a suspina” — „a ofta”",
+              "„codru” — „pădure”",
+              "„a adormi” — „a se trezi”",
+              "„feerie” — „vrajă”"
+            ],
+            "correctIndex": 2,
+            "explanation": "A adormi și a se trezi au sensuri opuse. Celelalte serii sunt formate din sinonime."
+          },
+          {
+            "id": "en2-b5",
+            "type": "match",
+            "points": 6,
+            "prompt": "Menționează valoarea morfologică a cuvintelor: „se (1) ascund în rămurele”, „dormi în (2) pace”, „mândra (3) lună”.",
+            "rows": [
+              {
+                "label": "se (1)",
+                "answer": "pronume reflexiv"
+              },
+              {
+                "label": "în (2)",
+                "answer": "prepoziție"
+              },
+              {
+                "label": "mândra (3)",
+                "answer": "adjectiv propriu-zis"
+              }
+            ],
+            "choices": [
+              "adjectiv propriu-zis",
+              "adverb de loc",
+              "conjuncție subordonatoare",
+              "prepoziție",
+              "pronume personal",
+              "pronume reflexiv",
+              "substantiv comun"
+            ],
+            "explanation": "„Se” are aceeași persoană cu subiectul „păsărele”, „în” leagă un substantiv de verb, iar „mândra” determină substantivul „lună”."
+          },
+          {
+            "id": "en2-b6",
+            "type": "open",
+            "points": 6,
+            "prompt": "Alcătuiește o propoziție asertivă în care substantivul „lună” să fie atribut substantival genitival (1) și un enunț exclamativ în care substantivul „lebădă” să fie subiect (2).",
+            "criteria": [
+              {
+                "label": "(1) Propoziția este asertivă",
+                "points": 1
+              },
+              {
+                "label": "(1) „Lună” este atribut în genitiv",
+                "points": 1
+              },
+              {
+                "label": "(1) Nicio greșeală",
+                "points": 1,
+                "needs": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "label": "(2) Enunțul este exclamativ",
+                "points": 1
+              },
+              {
+                "label": "(2) „Lebădă” este subiect",
+                "points": 1
+              },
+              {
+                "label": "(2) Nicio greșeală",
+                "points": 1,
+                "needs": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "model": "(1) Lumina lunii cade pe lac.\n(2) Ce frumoasă este lebăda!"
+          },
+          {
+            "id": "en2-b7",
+            "type": "open",
+            "points": 6,
+            "prompt": "Transcrie două propoziții subordonate de feluri diferite din secvența următoare, precizând felul acestora: „Cercetătorii care le-au urmărit cu aparate ușoare au constatat că dorm în reprize de câteva secunde.”",
+            "criteria": [
+              {
+                "label": "Ai transcris corect prima subordonată",
+                "points": 1
+              },
+              {
+                "label": "Ai precizat corect felul ei",
+                "points": 2
+              },
+              {
+                "label": "Ai transcris corect a doua subordonată",
+                "points": 1
+              },
+              {
+                "label": "Ai precizat corect felul ei",
+                "points": 2
+              }
+            ],
+            "model": "„care le-au urmărit cu aparate ușoare” — atributivă\n„că dorm în reprize de câteva secunde” — completivă directă"
+          },
+          {
+            "id": "en2-b8",
+            "type": "forms",
+            "points": 6,
+            "prompt": "Alege forma corectă a cuvintelor din mesajul unui copil.",
+            "template": "Nu ___ zgomot, ___, fiindcă ___ ___ le-ai dat firimituri dorm în cuibul ___, ___ sub streașină!",
+            "pairs": [
+              [
+                "face",
+                "fă"
+              ],
+              [
+                "mami",
+                "mam-i"
+              ],
+              [
+                "puii",
+                "pui"
+              ],
+              [
+                "cărora",
+                "căreia"
+              ],
+              [
+                "rândunicii",
+                "rândunicei"
+              ],
+              [
+                "așezat",
+                "așezată"
+              ]
+            ],
+            "answers": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "explanation": "Imperativul negativ folosește infinitivul (nu face). Relativul se acordă cu „puii”, la plural (cărora), iar „așezat” cu „cuibul”, la masculin-neutru singular."
+          }
+        ]
+      },
+      {
+        "label": "Subiectul al II-lea",
+        "items": [
+          {
+            "id": "en2-c1",
+            "type": "essay",
+            "points": 20,
+            "minWords": 150,
+            "prompt": "Scrie un text de minimum 150 de cuvinte, în care să prezinți o semnificație sau un mesaj al textului „Somnoroase păsărele” de Mihai Eminescu.",
+            "bullets": [
+              "precizează mesajul textului, prin referire la temă",
+              "prezintă două elemente specifice textului liric prin care se construiește mesajul",
+              "interpretează două secvențe din text, relevante pentru mesaj",
+              "menționează o emoție sau un sentiment exprimat în text și justifică-ți alegerea"
+            ],
+            "kind": "liric",
+            "model": "Poezia „Somnoroase păsărele” de Mihai Eminescu are ca temă natura și transmite mesajul că, atunci când lumea se liniștește, omul se simte ocrotit.\n\nUn prim element specific textului liric este versificația. Cele patru catrene au rimă încrucișată, iar ultimul vers al fiecărei strofe este mult mai scurt decât celelalte. Ritmul acesta seamănă cu un cântec de leagăn. Al doilea element este personificarea. În versul „Doar izvoarele suspină”, apa primește o însușire omenească, așa că natura pare vie și sensibilă.\n\nO secvență relevantă este „Fie-ți îngerii aproape, / Somnul dulce!”. Urarea se adresează unei persoane dragi și sugerează dorința de a o apăra. La fel de importantă este secvența „Totu-i vis și armonie”, care adună toate imaginile poeziei: păsările, florile și lebăda se odihnesc împreună, sub lumina lunii.\n\nSentimentul exprimat este tandrețea. El reiese din diminutivele „păsărele” și „rămurele” și din urarea reluată, „Noapte bună!”, rostită parcă în șoaptă.\n\nAșadar, poezia arată că liniștea nopții îi unește pe oameni cu natura și le aduce pace."
+          }
+        ]
+      }
+    ]
+  }
+]

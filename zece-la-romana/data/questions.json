@@ -1,0 +1,4592 @@
+[
+  {
+    "id": "m01",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "„Copilul desenează frumos.” — ce valoare morfologică are cuvântul „frumos”?",
+    "options": [
+      "adverb de mod",
+      "adjectiv propriu-zis",
+      "substantiv comun",
+      "interjecție"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Frumos” determină verbul „desenează” și arată cum se desfășoară acțiunea, deci este adverb de mod. Ca adjectiv s-ar acorda cu un substantiv: „un desen frumos”."
+  },
+  {
+    "id": "m02",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 5,
+    "prompt": "„Am citit o carte despre munți.” — cuvântul „despre” este:",
+    "options": [
+      "conjuncție subordonatoare",
+      "prepoziție",
+      "adverb de loc",
+      "articol nehotărât"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Despre” leagă substantivul „munți” de „carte” și cere cazul acuzativ."
+  },
+  {
+    "id": "m03",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 6,
+    "prompt": "„Aș merge la mare.” — verbul „aș merge” este la modul:",
+    "options": [
+      "indicativ, timpul viitor",
+      "conjunctiv, timpul prezent",
+      "condițional-optativ, timpul prezent",
+      "imperativ"
+    ],
+    "correctIndex": 2,
+    "explanation": "Structura „aș + infinitiv” exprimă o acțiune dorită sau condiționată — modul condițional-optativ, timpul prezent. Conjunctivul se recunoaște după „să”: „să merg”."
+  },
+  {
+    "id": "m04",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„Cartea elevului este nouă.” — substantivul „elevului” este în cazul:",
+    "options": [
+      "dativ",
+      "acuzativ",
+      "nominativ",
+      "genitiv"
+    ],
+    "correctIndex": 3,
+    "explanation": "Răspunde la întrebarea „a cui carte?” și exprimă posesorul — cazul genitiv. În dativ ar răspunde la „cui?” pe lângă un verb: „I-am dat elevului o carte”."
+  },
+  {
+    "id": "m05",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 5,
+    "prompt": "„Le-am trimis verișorilor o felicitare.” — cuvântul „le-” este:",
+    "options": [
+      "pronume personal în acuzativ",
+      "pronume personal în dativ",
+      "pronume reflexiv în dativ",
+      "articol hotărât"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Le” reia substantivul „verișorilor” și răspunde la „cui?”: pronume personal, formă neaccentuată de dativ."
+  },
+  {
+    "id": "m06",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 5,
+    "prompt": "„Am cumpărat două caiete.” — cuvântul „două” este:",
+    "options": [
+      "numeral ordinal",
+      "adjectiv propriu-zis",
+      "articol nehotărât",
+      "numeral cardinal"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Două” exprimă un număr precis, deci este numeral cardinal (aici cu valoare adjectivală, acordat cu „caiete”). Numeralul ordinal arată ordinea: „al doilea caiet”."
+  },
+  {
+    "id": "m07",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 5,
+    "prompt": "„Andrei este cel mai harnic din clasă.” — adjectivul „cel mai harnic” este la gradul:",
+    "options": [
+      "superlativ relativ de superioritate",
+      "comparativ de superioritate",
+      "superlativ absolut",
+      "pozitiv"
+    ],
+    "correctIndex": 0,
+    "explanation": "Construcția „cel mai + adjectiv” compară un termen cu toți ceilalți din grup — superlativ relativ de superioritate. Superlativul absolut se formează cu „foarte”: „foarte harnic”."
+  },
+  {
+    "id": "m08",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 6,
+    "prompt": "„Frunzele căzute acoperă aleea.” — cuvântul „căzute” este:",
+    "options": [
+      "verb la participiu, cu funcție de predicat",
+      "adverb de mod",
+      "adjectiv provenit din verb la participiu",
+      "substantiv comun"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Căzute” se acordă în gen, număr și caz cu „frunzele” și îl determină ca un adjectiv; provine din participiul verbului „a cădea”. Singur, participiul nu poate fi predicat."
+  },
+  {
+    "id": "m09",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 7,
+    "prompt": "„Trenul care vine de la Iași are întârziere.” — cuvântul „care” este:",
+    "options": [
+      "pronume interogativ",
+      "conjuncție subordonatoare",
+      "adjectiv pronominal",
+      "pronume relativ"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Care” ține locul substantivului „trenul” și leagă subordonata de regentă: pronume relativ."
+  },
+  {
+    "id": "m10",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "„Hai, vino mai repede!” — cuvântul „hai” este:",
+    "options": [
+      "verb la imperativ",
+      "adverb de mod",
+      "interjecție",
+      "conjuncție coordonatoare"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Hai” exprimă un îndemn și este interjecție. Deși seamănă cu un verb la imperativ, nu are conjugare completă — este o interjecție cu valoare verbală."
+  },
+  {
+    "id": "m11",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 6,
+    "prompt": "„Vecina noastră cântă la pian.” — cuvântul „noastră” este:",
+    "options": [
+      "pronume posesiv",
+      "adjectiv pronominal posesiv",
+      "pronume personal",
+      "articol hotărât"
+    ],
+    "correctIndex": 1,
+    "explanation": "Însoțește substantivul „vecina” și se acordă cu el. Ar fi pronume dacă ar sta singur: „a noastră cântă”."
+  },
+  {
+    "id": "m12",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 7,
+    "prompt": "„Învăț mult, dar obosesc repede.” — cuvântul „dar” este:",
+    "options": [
+      "conjuncție coordonatoare adversativă",
+      "conjuncție subordonatoare",
+      "prepoziție simplă",
+      "adverb de mod"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Dar” leagă două propoziții de același fel, exprimând o opoziție — conjuncție coordonatoare adversativă, ca „iar”, „însă”, „ci”."
+  },
+  {
+    "id": "m13",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 5,
+    "prompt": "„Mergeam zilnic la bunici.” — verbul „mergeam” este la timpul:",
+    "options": [
+      "imperfect",
+      "perfect compus",
+      "mai-mult-ca-perfect",
+      "perfect simplu"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Mergeam” exprimă o acțiune trecută, repetată, văzută în desfășurare — timpul imperfect. Perfectul compus ar fi „am mers”, iar mai-mult-ca-perfectul „mersesem”."
+  },
+  {
+    "id": "m14",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 6,
+    "prompt": "„Se gândește la vacanță.” — cuvântul „se” este:",
+    "options": [
+      "pronume personal",
+      "pronume demonstrativ",
+      "conjuncție subordonatoare",
+      "pronume reflexiv"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Se” are aceeași persoană cu subiectul verbului „se gândește”, deci este pronume reflexiv, formă neaccentuată de acuzativ."
+  },
+  {
+    "id": "m15",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„O barcă se apropia de mal.” — cuvântul „o” este:",
+    "options": [
+      "numeral cardinal",
+      "articol nehotărât",
+      "pronume personal",
+      "interjecție"
+    ],
+    "correctIndex": 1,
+    "explanation": "„O” prezintă un obiect încă necunoscut, fără să insiste pe număr: articol nehotărât. Pluralul este „niște bărci”."
+  },
+  {
+    "id": "m16",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„Am citit poveștile copiilor.” — în ce caz este substantivul „copiilor”?",
+    "options": [
+      "dativ",
+      "acuzativ",
+      "genitiv",
+      "nominativ"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Copiilor” stă lângă substantivul „poveștile” și răspunde la „ale cui povești?” — genitiv. Dativul ar sta lângă un verb: „Le-am citit copiilor”."
+  },
+  {
+    "id": "m17",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "Care dintre substantive este de genul neutru?",
+    "options": [
+      "frate",
+      "tren",
+      "floare",
+      "munte"
+    ],
+    "correctIndex": 1,
+    "explanation": "Proba este numărătoarea: un tren — două trenuri. Un frate — doi frați și un munte — doi munți sunt masculine, iar o floare — două flori este feminin."
+  },
+  {
+    "id": "m18",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„Ioana, adu-mi cartea!” — în ce caz este substantivul „Ioana”?",
+    "options": [
+      "vocativ",
+      "nominativ",
+      "acuzativ",
+      "dativ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vorbitorul o strigă pe Ioana, deci cazul este vocativ. Nu este subiect, ci o chemare, și de aceea se desparte prin virgulă."
+  },
+  {
+    "id": "m19",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "„Casa de lângă pădure este veche.” — în ce caz este substantivul „pădure”?",
+    "options": [
+      "genitiv",
+      "dativ",
+      "nominativ",
+      "acuzativ"
+    ],
+    "correctIndex": 3,
+    "explanation": "Prepoziția „de lângă” cere acuzativul. Nominativul nu are niciodată prepoziție înainte."
+  },
+  {
+    "id": "m20",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "„Am reușit datorită profesorului.” — în ce caz este substantivul „profesorului”?",
+    "options": [
+      "genitiv",
+      "acuzativ",
+      "dativ",
+      "vocativ"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prepozițiile „datorită”, „grație” și „mulțumită” cer dativul. Forma seamănă cu genitivul, dar prepoziția decide."
+  },
+  {
+    "id": "m21",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "„S-a așezat în fața casei.” — în ce caz este substantivul „casei”?",
+    "options": [
+      "dativ",
+      "genitiv",
+      "acuzativ",
+      "nominativ"
+    ],
+    "correctIndex": 1,
+    "explanation": "Locuțiunea prepozițională „în fața” cere genitivul: în fața cui? — a casei. La fel: „în spatele casei”, „deasupra casei”."
+  },
+  {
+    "id": "m22",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "Care dintre substantive are numai formă de plural?",
+    "options": [
+      "zori",
+      "curaj",
+      "miere",
+      "foame"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Zori” se folosește doar la plural: „zorii zilei”. „Curaj”, „miere” și „foame” au, dimpotrivă, numai singular."
+  },
+  {
+    "id": "m23",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "Substantivele „stol”, „roi” și „turmă” sunt:",
+    "options": [
+      "proprii",
+      "provenite din verbe",
+      "fără formă de plural",
+      "colective"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fiecare denumește, la singular, un grup întreg: păsări, albine, oi. Sunt substantive comune colective și au plural: stoluri, roiuri, turme."
+  },
+  {
+    "id": "m24",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 6,
+    "prompt": "„Are o rochie roz și o geantă bej.” — ce au în comun adjectivele „roz” și „bej”?",
+    "options": [
+      "sunt invariabile",
+      "sunt la gradul comparativ",
+      "provin din verbe",
+      "au patru forme"
+    ],
+    "correctIndex": 0,
+    "explanation": "Își păstrează forma indiferent de gen și număr: rochie roz, pantofi roz. Din aceeași grupă fac parte „gri”, „maro”, „kaki”."
+  },
+  {
+    "id": "m25",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 6,
+    "prompt": "„Filmul a fost extrem de interesant.” — la ce grad de comparație este adjectivul?",
+    "options": [
+      "superlativ relativ de superioritate",
+      "comparativ de superioritate",
+      "superlativ absolut",
+      "pozitiv"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Extrem de” arată însușirea la cel mai înalt nivel, fără comparație cu un grup — superlativ absolut, ca „foarte interesant”."
+  },
+  {
+    "id": "m26",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 6,
+    "prompt": "„Radu este tot atât de înalt ca fratele lui.” — la ce grad de comparație este „înalt”?",
+    "options": [
+      "comparativ de superioritate",
+      "comparativ de egalitate",
+      "superlativ relativ de superioritate",
+      "pozitiv"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Tot atât de... ca” pune cei doi termeni pe aceeași treaptă — comparativ de egalitate, ca „la fel de înalt”."
+  },
+  {
+    "id": "m27",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 6,
+    "prompt": "„Este cea mai puțin zgomotoasă stradă din oraș.” — la ce grad de comparație este adjectivul?",
+    "options": [
+      "comparativ de inferioritate",
+      "superlativ absolut",
+      "superlativ relativ de superioritate",
+      "superlativ relativ de inferioritate"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Cea mai puțin... din” compară strada cu tot grupul și o așază pe ultima treaptă — superlativ relativ de inferioritate. Comparativul ar fi „mai puțin zgomotoasă decât”."
+  },
+  {
+    "id": "m28",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 5,
+    "prompt": "„Un băiat vesel a deschis poarta.” — adjectivul „vesel” se acordă cu substantivul „băiat” în:",
+    "options": [
+      "persoană și număr",
+      "mod și timp",
+      "gen, număr și caz",
+      "gen și persoană"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adjectivul preia de la substantiv genul, numărul și cazul: băiat vesel, fată veselă, unor băieți veseli. Persoana, modul și timpul țin de verb."
+  },
+  {
+    "id": "m29",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 7,
+    "prompt": "În care enunț este „repede” adjectiv?",
+    "options": [
+      "A plecat repede spre casă.",
+      "Vorbește prea repede.",
+      "Vino repede aici!",
+      "Apa repede a râului ne-a speriat."
+    ],
+    "correctIndex": 3,
+    "explanation": "În „apa repede”, cuvântul arată cum este apa și determină un substantiv — adjectiv. În celelalte enunțuri determină un verb, deci este adverb de mod."
+  },
+  {
+    "id": "m30",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 7,
+    "prompt": "„Avea o voce tremurândă.” — cuvântul „tremurândă” este:",
+    "options": [
+      "verb la gerunziu",
+      "adjectiv provenit din verb la gerunziu",
+      "adjectiv provenit din verb la participiu",
+      "adverb de mod"
+    ],
+    "correctIndex": 1,
+    "explanation": "Provine din gerunziul „tremurând”, dar se acordă cu „voce”, deci a devenit adjectiv. Gerunziul verbal rămâne neschimbat: „vorbea tremurând”."
+  },
+  {
+    "id": "m31",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 6,
+    "prompt": "„Acesta este fratele meu.” — cuvântul „acesta” este:",
+    "options": [
+      "pronume demonstrativ",
+      "adjectiv pronominal demonstrativ",
+      "pronume personal",
+      "pronume nehotărât"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stă singur și ține locul unui substantiv — pronume demonstrativ, de apropiere. Ar fi adjectiv pronominal în „băiatul acesta”."
+  },
+  {
+    "id": "m32",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 5,
+    "prompt": "„Dumneavoastră ați sunat?” — cuvântul „dumneavoastră” este:",
+    "options": [
+      "pronume posesiv",
+      "pronume reflexiv",
+      "pronume demonstrativ",
+      "pronume personal de politețe"
+    ],
+    "correctIndex": 3,
+    "explanation": "Arată respect față de persoana cu care vorbești — pronume personal de politețe. Atenție la acord: verbul stă la plural, chiar dacă vorbești cu o singură persoană."
+  },
+  {
+    "id": "m33",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 6,
+    "prompt": "„Își pregătește ghiozdanul de seara.” — cuvântul „își” este:",
+    "options": [
+      "pronume personal în dativ",
+      "pronume reflexiv în dativ",
+      "pronume reflexiv în acuzativ",
+      "adjectiv pronominal posesiv"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Își” trimite la aceeași persoană ca subiectul — reflexiv, forma de dativ. În acuzativ ar fi „se”, iar pronumele personal „îi” ar trimite la altcineva."
+  },
+  {
+    "id": "m34",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 7,
+    "prompt": "„Cartea pe care o citesc este lungă.” — în ce caz este pronumele relativ „care”?",
+    "options": [
+      "acuzativ",
+      "nominativ",
+      "genitiv",
+      "dativ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Are prepoziția „pe” și este complement direct în subordonată („pe care o citesc”) — acuzativ. Cazul se stabilește în propoziția pe care o introduce."
+  },
+  {
+    "id": "m35",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 6,
+    "prompt": "„Unii au plecat, alții au rămas.” — cuvintele „unii” și „alții” sunt:",
+    "options": [
+      "adjective pronominale nehotărâte",
+      "pronume demonstrative",
+      "pronume nehotărâte",
+      "numerale colective"
+    ],
+    "correctIndex": 2,
+    "explanation": "Țin locul unor substantive fără să spună exact despre cine este vorba — pronume nehotărâte. Lângă substantiv ar fi adjective pronominale: „unii elevi”."
+  },
+  {
+    "id": "m36",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 5,
+    "prompt": "„Al treilea concurent a câștigat.” — „al treilea” este numeral:",
+    "options": [
+      "cardinal",
+      "ordinal",
+      "colectiv",
+      "fracționar"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arată locul în șir, ordinea — numeral ordinal. Cardinalul ar arăta numărul: „trei concurenți”."
+  },
+  {
+    "id": "m38",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 6,
+    "prompt": "„Au venit trei.” — numeralul „trei” are:",
+    "options": [
+      "valoare adjectivală",
+      "valoare adverbială",
+      "rol de articol",
+      "valoare substantivală"
+    ],
+    "correctIndex": 3,
+    "explanation": "Stă singur și ține locul substantivului, fiind și subiect. Lângă un substantiv ar avea valoare adjectivală: „au venit trei copii”."
+  },
+  {
+    "id": "m39",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 5,
+    "prompt": "Care este scrierea corectă, în litere, a numărului 28?",
+    "options": [
+      "douăzecișiopt",
+      "douăzeci-și-opt",
+      "douăzeci și opt",
+      "două zeci și opt"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Douăzeci” se scrie într-un cuvânt, iar numeralele compuse se scriu separat, legate prin „și”."
+  },
+  {
+    "id": "m40",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 5,
+    "prompt": "Care enunț folosește corect numeralul?",
+    "options": [
+      "Au trecut doisprezece ore.",
+      "Au trecut doișpe ore.",
+      "Au trecut douăsprezeci ore.",
+      "Au trecut douăsprezece ore."
+    ],
+    "correctIndex": 3,
+    "explanation": "„Oră” este feminin, deci numeralul se acordă: douăsprezece ore, dar doisprezece băieți. „Doișpe” ține de vorbirea familiară."
+  },
+  {
+    "id": "m42",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 5,
+    "prompt": "În care enunț este „un” numeral?",
+    "options": [
+      "Am un frate și două surori.",
+      "Un câine lătra în noapte.",
+      "A fost odată un împărat.",
+      "Mi-a venit un gând ciudat."
+    ],
+    "correctIndex": 0,
+    "explanation": "În serie cu „două”, cuvântul insistă pe cantitate — numeral cardinal. În celelalte enunțuri doar prezintă substantivul, deci este articol nehotărât."
+  },
+  {
+    "id": "m43",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 5,
+    "prompt": "„Voi pleca mâine.” — verbul „voi pleca” este la:",
+    "options": [
+      "modul conjunctiv, timpul prezent",
+      "modul indicativ, timpul viitor",
+      "modul condițional-optativ, timpul prezent",
+      "modul indicativ, timpul prezent"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Voi” + infinitiv formează viitorul, un timp al indicativului. Acțiunea este prezentată ca sigură, după momentul vorbirii."
+  },
+  {
+    "id": "m44",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 6,
+    "prompt": "„Ar fi venit, dar ploua.” — verbul „ar fi venit” este la modul condițional-optativ, timpul:",
+    "options": [
+      "prezent",
+      "perfect",
+      "imperfect",
+      "viitor"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Ar fi” + participiu este condițional-optativ perfect: o acțiune dorită sau posibilă în trecut. Prezentul este „ar veni”."
+  },
+  {
+    "id": "m45",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 6,
+    "prompt": "Care verb este la un mod nepersonal?",
+    "options": [
+      "citind",
+      "citeam",
+      "citește",
+      "să citesc"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Citind” este gerunziu: nu își schimbă forma după persoană și nu poate fi singur predicat. Celelalte sunt la moduri personale."
+  },
+  {
+    "id": "m46",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 5,
+    "prompt": "„Când am ajuns, trenul plecase.” — verbul „plecase” este la timpul:",
+    "options": [
+      "imperfect",
+      "perfect compus",
+      "mai-mult-ca-perfect",
+      "perfect simplu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Plecarea trenului s-a petrecut înaintea altei acțiuni trecute („am ajuns”) — mai-mult-ca-perfect. Perfectul simplu ar fi „plecă”."
+  },
+  {
+    "id": "m47",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 7,
+    "prompt": "„Bunicii sunt în grădină.” — verbul „sunt” este:",
+    "options": [
+      "verb copulativ",
+      "verb auxiliar",
+      "verb impersonal",
+      "verb predicativ"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Sunt” înseamnă aici „se află”, deci are înțeles de sine stătător: verb predicativ."
+  },
+  {
+    "id": "m48",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 7,
+    "prompt": "„Ar fi putut veni cu noi.” — cuvântul „fi” este:",
+    "options": [
+      "verb copulativ",
+      "verb predicativ",
+      "verb la conjunctiv",
+      "verb auxiliar"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ajută la formarea unui timp compus („ar fi putut”) și nu are sens propriu — verb auxiliar. Cerința apare des la examen, împreună cu „a fi” predicativ și copulativ."
+  },
+  {
+    "id": "m49",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 6,
+    "prompt": "Care enunț conține forma corectă a imperativului negativ?",
+    "options": [
+      "Nu zice nimic!",
+      "Nu zi nimic!",
+      "Nu zii nimic!",
+      "Nu zică nimic!"
+    ],
+    "correctIndex": 0,
+    "explanation": "La persoana a II-a singular, imperativul negativ se formează cu infinitivul: a zice — nu zice, a face — nu face. „Zi!” este corect doar la forma afirmativă."
+  },
+  {
+    "id": "m50",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 5,
+    "prompt": "„Citiți cu atenție!” — verbul „citiți” este la modul:",
+    "options": [
+      "conjunctiv",
+      "imperativ",
+      "infinitiv",
+      "condițional-optativ"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exprimă un îndemn sau o poruncă, iar semnul exclamării întărește intonația — modul imperativ."
+  },
+  {
+    "id": "m51",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 6,
+    "prompt": "„A ajuns înaintea colegilor.” — cuvântul „înaintea” este:",
+    "options": [
+      "adverb de timp",
+      "conjuncție",
+      "prepoziție",
+      "substantiv"
+    ],
+    "correctIndex": 2,
+    "explanation": "Leagă substantivul „colegilor” de verb și îi cere genitivul — prepoziție. Adverbul este „înainte”, fără -a: „A plecat înainte”."
+  },
+  {
+    "id": "m52",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 8,
+    "prompt": "„Dacă plouă, rămânem acasă.” — cuvântul „dacă” este:",
+    "options": [
+      "conjuncție coordonatoare",
+      "adverb de mod",
+      "conjuncție subordonatoare",
+      "prepoziție simplă"
+    ],
+    "correctIndex": 2,
+    "explanation": "Introduce o propoziție care depinde de alta — conjuncție subordonatoare, ca „că”, „să”, „fiindcă”, „deși”."
+  },
+  {
+    "id": "m54",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 7,
+    "prompt": "În care serie sunt numai adverbe?",
+    "options": [
+      "pe, lângă, spre, despre",
+      "aici, ieri, bine, totdeauna",
+      "și, dar, deci, ci",
+      "vai, of, ah, hai"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Aici” arată locul, „ieri” și „totdeauna” timpul, „bine” modul. Celelalte serii conțin prepoziții, conjuncții și interjecții."
+  },
+  {
+    "id": "m55",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 7,
+    "prompt": "„Nici Ana, nici Mihai n-au venit.” — cuvântul „nici” este:",
+    "options": [
+      "conjuncție coordonatoare adversativă",
+      "prepoziție simplă",
+      "interjecție",
+      "conjuncție coordonatoare copulativă"
+    ],
+    "correctIndex": 3,
+    "explanation": "Leagă doi termeni de același fel, adăugându-i unul altuia în propoziția negativă — coordonare copulativă, la fel ca „și” în cea afirmativă."
+  },
+  {
+    "id": "m56",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 7,
+    "prompt": "„Directoarea însăși ne-a deschis ușa.” — cuvântul „însăși” este:",
+    "options": [
+      "adjectiv pronominal de întărire",
+      "pronume personal",
+      "pronume reflexiv",
+      "adjectiv pronominal demonstrativ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Însoțește substantivul „directoarea” și îl subliniază: ea, nu altcineva."
+  },
+  {
+    "id": "m57",
+    "category": "morfologie",
+    "topic": "pronumele",
+    "grade": 6,
+    "prompt": "„Mă îmbrac repede.” / „Mama mă îmbracă.” — cuvântul „mă” este, pe rând:",
+    "options": [
+      "pronume personal, pronume reflexiv",
+      "pronume reflexiv, pronume personal",
+      "pronume reflexiv în ambele",
+      "pronume personal în ambele"
+    ],
+    "correctIndex": 1,
+    "explanation": "În primul enunț, „mă” și subiectul „eu” sunt aceeași persoană: reflexiv. În al doilea, subiectul este „mama”: personal."
+  },
+  {
+    "id": "m58",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "„Zdrang! Vaza s-a făcut cioburi.” — cuvântul „zdrang” este:",
+    "options": [
+      "adverb de mod",
+      "substantiv comun",
+      "interjecție",
+      "adjectiv propriu-zis"
+    ],
+    "correctIndex": 2,
+    "explanation": "Imită un zgomot: este o onomatopee, adică un fel de interjecție."
+  },
+  {
+    "id": "m59",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "„Iepurele țuști în tufiș!” — cuvântul „țuști” are funcția sintactică de:",
+    "options": [
+      "subiect",
+      "predicat verbal",
+      "circumstanțial de loc",
+      "atribut adverbial"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ține locul verbului „a sărit”: interjecție predicativă, cu funcția de predicat verbal."
+  },
+  {
+    "id": "m60",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "„Azi aleargă mai repede decât ieri.” — adverbul „repede” este la gradul:",
+    "options": [
+      "pozitiv",
+      "superlativ relativ de superioritate",
+      "superlativ absolut",
+      "comparativ de superioritate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Și adverbele au grade de comparație: „mai repede” compară azi cu ieri."
+  },
+  {
+    "id": "m61",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "Care cuvânt este adverb de loc?",
+    "options": [
+      "deseori",
+      "dedesubt",
+      "degeaba",
+      "devreme"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Dedesubt” răspunde la „unde?”. „Deseori” și „devreme” arată timpul, iar „degeaba” arată modul."
+  },
+  {
+    "id": "m62",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "Care substantiv are numai formă de singular?",
+    "options": [
+      "curaj",
+      "drum",
+      "prieten",
+      "floare"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nu spunem „două curaje”: este un substantiv defectiv de plural, ca „sete” sau „unt”."
+  },
+  {
+    "id": "m63",
+    "category": "morfologie",
+    "topic": "adjectivul",
+    "grade": 5,
+    "prompt": "„Elevul cel nou stă lângă mine.” — cuvântul „cel” este:",
+    "options": [
+      "articol nehotărât",
+      "articol demonstrativ",
+      "pronume personal",
+      "numeral cardinal"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Cel” leagă substantivul „elevul” de adjectivul „nou”: articol demonstrativ."
+  },
+  {
+    "id": "m64",
+    "category": "morfologie",
+    "topic": "numeralul",
+    "grade": 5,
+    "prompt": "În care enunț există un numeral ordinal?",
+    "options": [
+      "Blocul are patru etaje.",
+      "Au rămas patru.",
+      "Locuim la al patrulea etaj.",
+      "Am numărat până la patru."
+    ],
+    "correctIndex": 2,
+    "explanation": "„Al patrulea” arată locul într-o ordine. În celelalte enunțuri, „patru” arată numărul: cardinal."
+  },
+  {
+    "id": "m65",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 7,
+    "prompt": "„Mai am de rezolvat o problemă.” — „de rezolvat” este la modul:",
+    "options": [
+      "supin",
+      "infinitiv",
+      "gerunziu",
+      "conjunctiv"
+    ],
+    "correctIndex": 0,
+    "explanation": "Supinul se formează cu prepoziția „de” și forma de participiu: de rezolvat, de citit."
+  },
+  {
+    "id": "m66",
+    "category": "morfologie",
+    "topic": "verbul",
+    "grade": 7,
+    "prompt": "„Coborând scările, a scăpat cheile.” — „coborând” este la modul:",
+    "options": [
+      "participiu",
+      "infinitiv",
+      "gerunziu",
+      "supin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Terminația „-ând” sau „-ind” arată gerunziul, un mod nepersonal."
+  },
+  {
+    "id": "m67",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "„Ieri am plantat un nuc.” — cuvântul „ieri” este:",
+    "options": [
+      "adverb de loc",
+      "adverb de timp",
+      "substantiv comun",
+      "prepoziție"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Ieri” determină verbul „am plantat” și răspunde la „când?”: adverb de timp."
+  },
+  {
+    "id": "m68",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "„Zmeul zboară sus.” — cuvântul „sus” este:",
+    "options": [
+      "adverb de mod",
+      "adjectiv propriu-zis",
+      "adverb de loc",
+      "prepoziție"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Sus” determină verbul „zboară” și răspunde la „unde?”: adverb de loc."
+  },
+  {
+    "id": "m69",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "În care enunț este „rapid” adverb?",
+    "options": [
+      "Trenul rapid pleacă la opt.",
+      "Are un pas rapid.",
+      "Ne-a speriat cursul rapid al apei.",
+      "Radu a răspuns rapid."
+    ],
+    "correctIndex": 3,
+    "explanation": "În „a răspuns rapid”, cuvântul determină verbul și arată cum: adverb de mod. În celelalte enunțuri determină un substantiv (trenul, pas, cursul), deci este adjectiv."
+  },
+  {
+    "id": "m70",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "„A ajuns foarte târziu acasă.” — adverbul „târziu” este la gradul:",
+    "options": [
+      "comparativ de superioritate",
+      "superlativ relativ de superioritate",
+      "superlativ absolut",
+      "pozitiv"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Foarte” arată gradul cel mai înalt, fără să compare cu altcineva: superlativ absolut."
+  },
+  {
+    "id": "m71",
+    "category": "morfologie",
+    "topic": "adverbul",
+    "grade": 6,
+    "prompt": "„Dintre toți, Ilinca scrie cel mai ordonat.” — adverbul „ordonat” este la gradul:",
+    "options": [
+      "superlativ relativ de superioritate",
+      "comparativ de superioritate",
+      "superlativ absolut",
+      "comparativ de egalitate"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Cel mai” compară felul în care scrie Ilinca cu al întregului grup: superlativ relativ de superioritate."
+  },
+  {
+    "id": "m72",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 5,
+    "prompt": "„Pisica doarme sub pat.” — cuvântul „sub” este:",
+    "options": [
+      "adverb de loc",
+      "prepoziție",
+      "conjuncție",
+      "articol nehotărât"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Sub” leagă substantivul „pat” de verbul „doarme”: prepoziție. Un adverb ar sta singur: „doarme jos”."
+  },
+  {
+    "id": "m73",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 5,
+    "prompt": "În care serie sunt numai prepoziții?",
+    "options": [
+      "aici, acolo, sus, jos",
+      "un, o, niște, al",
+      "de, pe, lângă, fără",
+      "eu, tu, el, noi"
+    ],
+    "correctIndex": 2,
+    "explanation": "„De”, „pe”, „lângă” și „fără” leagă un cuvânt de altul. Celelalte serii conțin adverbe, articole și pronume."
+  },
+  {
+    "id": "m74",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 6,
+    "prompt": "„Un nor a rămas deasupra satului.” — prepoziția „deasupra” cere cazul:",
+    "options": [
+      "acuzativ",
+      "dativ",
+      "nominativ",
+      "genitiv"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Deasupra”, ca „înaintea”, „împotriva” și „contra”, cere genitivul: deasupra satului, deasupra casei."
+  },
+  {
+    "id": "m75",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 6,
+    "prompt": "„A vorbit cu fratele Mariei.” — prepoziția „cu” cere cazul:",
+    "options": [
+      "acuzativ",
+      "genitiv",
+      "dativ",
+      "nominativ"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Cu” se leagă de „fratele” și cere acuzativul. „Mariei” este în genitiv, dar nu din cauza prepoziției: arată al cui este fratele."
+  },
+  {
+    "id": "m76",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 6,
+    "prompt": "„Am terminat la timp mulțumită surorii mele.” — prepoziția „mulțumită” cere cazul:",
+    "options": [
+      "genitiv",
+      "dativ",
+      "acuzativ",
+      "vocativ"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Mulțumită”, „datorită” și „grație” cer dativul."
+  },
+  {
+    "id": "m77",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 5,
+    "prompt": "Care enunț conține o prepoziție?",
+    "options": [
+      "Vin imediat.",
+      "Plec mâine dimineață.",
+      "Merg la bibliotecă.",
+      "Citesc mult."
+    ],
+    "correctIndex": 2,
+    "explanation": "„La” leagă substantivul „bibliotecă” de verbul „merg”. În celelalte enunțuri, cuvintele se leagă direct de verb."
+  },
+  {
+    "id": "m78",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 5,
+    "prompt": "„Casa din deal are obloane verzi.” — prepoziția „din” leagă:",
+    "options": [
+      "substantivul „deal” de verbul „are”",
+      "adjectivul „verzi” de substantivul „obloane”",
+      "substantivul „deal” de substantivul „casa”",
+      "două propoziții"
+    ],
+    "correctIndex": 2,
+    "explanation": "Întrebi „care casă?” și răspunzi „casa din deal”: prepoziția leagă „deal” de „casa”."
+  },
+  {
+    "id": "m79",
+    "category": "morfologie",
+    "topic": "prepozitia",
+    "grade": 5,
+    "prompt": "„Cartea a căzut ___ raft.” — forma corectă este:",
+    "options": [
+      "depe",
+      "de-pe",
+      "dă pe",
+      "de pe"
+    ],
+    "correctIndex": 3,
+    "explanation": "Prepoziția „de pe” se scrie în două cuvinte, fără cratimă, ca „de la” și „pe la”. „Despre”, „dinspre” și „printre” se scriu într-un cuvânt."
+  },
+  {
+    "id": "m80",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 7,
+    "prompt": "„N-a plouat, ci a nins.” — cuvântul „ci” este:",
+    "options": [
+      "conjuncție coordonatoare copulativă",
+      "conjuncție coordonatoare adversativă",
+      "conjuncție coordonatoare disjunctivă",
+      "conjuncție coordonatoare conclusivă"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Ci” pune în opoziție ce s-a negat și ce s-a întâmplat de fapt: conjuncție coordonatoare adversativă. Apare numai după o negație."
+  },
+  {
+    "id": "m81",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 7,
+    "prompt": "„Vii cu noi sau rămâi acasă?” — cuvântul „sau” este:",
+    "options": [
+      "conjuncție coordonatoare disjunctivă",
+      "conjuncție coordonatoare adversativă",
+      "conjuncție coordonatoare copulativă",
+      "conjuncție coordonatoare conclusivă"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Sau” te pune să alegi una dintre două variante: conjuncție coordonatoare disjunctivă, ca „ori” și „fie”."
+  },
+  {
+    "id": "m82",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 7,
+    "prompt": "„Am terminat tema, așadar pot ieși.” — cuvântul „așadar” este:",
+    "options": [
+      "conjuncție coordonatoare adversativă",
+      "conjuncție coordonatoare disjunctivă",
+      "conjuncție coordonatoare copulativă",
+      "conjuncție coordonatoare conclusivă"
+    ],
+    "correctIndex": 3,
+    "explanation": "A doua propoziție este concluzia primeia: conjuncție coordonatoare conclusivă, ca „deci”."
+  },
+  {
+    "id": "m83",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 8,
+    "prompt": "„Știu că ai dreptate.” — cuvântul „că” este:",
+    "options": [
+      "pronume relativ",
+      "conjuncție coordonatoare",
+      "conjuncție subordonatoare",
+      "prepoziție"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Că” leagă propoziția „că ai dreptate” de verbul „știu”, de care depinde: conjuncție subordonatoare."
+  },
+  {
+    "id": "m84",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 8,
+    "prompt": "În care serie sunt numai conjuncții subordonatoare?",
+    "options": [
+      "și, dar, sau, deci",
+      "că, să, dacă, deoarece",
+      "care, cine, ce, cât",
+      "unde, când, cum, încotro"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Că”, „să”, „dacă” și „deoarece” introduc subordonate. „Și”, „dar”, „sau”, „deci” sunt coordonatoare, „care” și „cine” sunt pronume relative, iar „unde” și „când” sunt adverbe relative."
+  },
+  {
+    "id": "m85",
+    "category": "morfologie",
+    "topic": "conjunctia",
+    "grade": 7,
+    "prompt": "În care enunț este „și” conjuncție?",
+    "options": [
+      "Vino și tu!",
+      "Și-a pierdut mănușa.",
+      "Ana și Dan joacă șah.",
+      "Și mie îmi place."
+    ],
+    "correctIndex": 2,
+    "explanation": "În „Ana și Dan”, cuvântul leagă două subiecte: conjuncție. În „vino și tu” și „și mie” înseamnă „de asemenea”, deci este adverb, iar în „și-a pierdut” este pronume reflexiv."
+  },
+  {
+    "id": "m86",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "„Vai, ce frig s-a făcut!” — cuvântul „vai” este:",
+    "options": [
+      "adverb de mod",
+      "interjecție",
+      "conjuncție coordonatoare",
+      "verb la imperativ"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Vai” exprimă o emoție și nu leagă nimic: interjecție."
+  },
+  {
+    "id": "m87",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "Care dintre cuvinte este o onomatopee?",
+    "options": [
+      "bravo",
+      "hai",
+      "vai",
+      "miau"
+    ],
+    "correctIndex": 3,
+    "explanation": "Onomatopeea imită un sunet: „miau”. „Bravo”, „hai” și „vai” sunt tot interjecții, dar exprimă o laudă, un îndemn, o emoție."
+  },
+  {
+    "id": "m88",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "În care enunț există o interjecție predicativă?",
+    "options": [
+      "Iată trenul!",
+      "Of, ce greu e!",
+      "Ah, ce surpriză ne-ai făcut!",
+      "Brr, ce frig este!"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Iată” ține locul unui verb („priviți trenul!”), deci este predicat. În celelalte enunțuri există un verb, iar interjecția exprimă doar o stare."
+  },
+  {
+    "id": "m89",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "„Hai la joacă!” — predicatul propoziției este:",
+    "options": [
+      "„hai”, interjecție predicativă",
+      "„la joacă”",
+      "„joacă”, verb la imperativ",
+      "propoziția nu are predicat"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Hai” ține locul verbului „veniți”, deci este predicat verbal. „Joacă” este aici substantiv, după prepoziția „la”."
+  },
+  {
+    "id": "m90",
+    "category": "morfologie",
+    "topic": "interjectia",
+    "grade": 7,
+    "prompt": "În care enunț este despărțită corect interjecția?",
+    "options": [
+      "Of iar, am uitat umbrela!",
+      "Of iar am uitat, umbrela!",
+      "Of, iar am uitat umbrela!",
+      "Of iar am uitat umbrela."
+    ],
+    "correctIndex": 2,
+    "explanation": "Interjecția care exprimă o emoție se desparte prin virgulă de restul enunțului, iar tonul cere semnul exclamării."
+  },
+  {
+    "id": "m91",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„Pâinea este caldă.” — în cuvântul „pâinea”, „-a” este:",
+    "options": [
+      "articol hotărât",
+      "articol nehotărât",
+      "articol demonstrativ",
+      "pronume personal"
+    ],
+    "correctIndex": 0,
+    "explanation": "Forma fără articol este „pâine”. Articolul hotărât se lipește la sfârșit: pâine — pâinea."
+  },
+  {
+    "id": "m92",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„Am văzut niște berze.” — cuvântul „niște” este:",
+    "options": [
+      "articol hotărât",
+      "articol demonstrativ",
+      "prepoziție",
+      "articol nehotărât"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Niște” este pluralul articolului nehotărât: o barză — niște berze."
+  },
+  {
+    "id": "m93",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "„Niște vecini ai bunicii au sosit.” — cuvântul „ai” este:",
+    "options": [
+      "articol posesiv-genitival",
+      "verb auxiliar",
+      "articol hotărât",
+      "articol demonstrativ"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Ai” leagă substantivul „vecini” de genitivul „bunicii”: articol posesiv-genitival (al, a, ai, ale). Verb auxiliar ar fi în „ai sosit”."
+  },
+  {
+    "id": "m94",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 6,
+    "prompt": "„Două prietene ___ Mariei au venit.” — forma corectă este:",
+    "options": [
+      "al",
+      "ale",
+      "a",
+      "ai"
+    ],
+    "correctIndex": 1,
+    "explanation": "Articolul posesiv-genitival se acordă cu ce este posedat: „prietene” este feminin plural, deci „ale”."
+  },
+  {
+    "id": "m95",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "În care enunț este „o” articol nehotărât?",
+    "options": [
+      "Am citit o poveste.",
+      "O ascult cu atenție.",
+      "Am găsit-o în sertar.",
+      "O cunosc de mult."
+    ],
+    "correctIndex": 0,
+    "explanation": "„O poveste”: stă înaintea unui substantiv și îl prezintă ca necunoscut. În celelalte enunțuri ține locul unui nume, lângă verb: pronume personal."
+  },
+  {
+    "id": "m96",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "În care serie sunt toate substantivele articulate hotărât?",
+    "options": [
+      "elev, floare, copaci",
+      "un elev, o floare, niște copaci",
+      "elevii, flori, un copac",
+      "elevul, floarea, copacii"
+    ],
+    "correctIndex": 3,
+    "explanation": "Articolul hotărât este lipit la sfârșit: elevul, floarea, copacii."
+  },
+  {
+    "id": "m97",
+    "category": "morfologie",
+    "topic": "substantivul",
+    "grade": 5,
+    "prompt": "„Copacii cei bătrâni au înflorit.” — cuvântul „cei” este:",
+    "options": [
+      "pronume personal",
+      "articol nehotărât",
+      "articol posesiv-genitival",
+      "articol demonstrativ"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Cei” leagă substantivul „copacii” de adjectivul „bătrâni”: articol demonstrativ (cel, cea, cei, cele)."
+  },
+  {
+    "id": "s01",
+    "category": "sintaxa",
+    "topic": "subiectul",
+    "grade": 5,
+    "prompt": "„Mi-e sete de azi-dimineață.” — subiectul propoziției este:",
+    "options": [
+      "„mi”",
+      "„azi-dimineață”",
+      "„sete”",
+      "subînțeles, „eu”"
+    ],
+    "correctIndex": 2,
+    "explanation": "În construcții ca „mi-e sete” sau „mi-e somn”, substantivul este subiectul. „Mi” este complement indirect, în dativ."
+  },
+  {
+    "id": "s02",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 5,
+    "prompt": "„Maria este eleva mea.” — predicatul propoziției este:",
+    "options": [
+      "„este” — predicat verbal",
+      "„eleva mea” — subiect",
+      "propoziția nu are predicat",
+      "„este eleva” — predicat nominal"
+    ],
+    "correctIndex": 3,
+    "explanation": "„A fi” este aici verb copulativ și, împreună cu numele predicativ „eleva”, formează predicatul nominal. „A fi” e predicativ doar când înseamnă „a exista, a se afla”: „Cartea este pe masă”."
+  },
+  {
+    "id": "s03",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 6,
+    "prompt": "„Cartea de povești e veche.” — „de povești” are funcția sintactică de:",
+    "options": [
+      "complement prepozițional",
+      "circumstanțial de loc",
+      "atribut substantival prepozițional",
+      "nume predicativ"
+    ],
+    "correctIndex": 2,
+    "explanation": "„De povești” determină substantivul „cartea” („care carte?”) — deci e atribut; fiind exprimat prin substantiv cu prepoziție, este atribut substantival prepozițional."
+  },
+  {
+    "id": "s04",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 6,
+    "prompt": "„O ascult pe Ilinca.” — „pe Ilinca” are funcția sintactică de:",
+    "options": [
+      "complement direct",
+      "complement indirect",
+      "complement prepozițional",
+      "circumstanțial de loc"
+    ],
+    "correctIndex": 0,
+    "explanation": "Răspunde la „pe cine ascult?”. „O” anticipează același complement, nu adaugă unul nou."
+  },
+  {
+    "id": "s05",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 6,
+    "prompt": "„Renunțăm la excursie.” — „la excursie” are funcția sintactică de:",
+    "options": [
+      "complement direct",
+      "complement prepozițional",
+      "complement indirect",
+      "circumstanțial de timp"
+    ],
+    "correctIndex": 1,
+    "explanation": "Verbul „a renunța” cere prepoziția „la”. Nu este vorba despre un loc, deci nu este circumstanțial."
+  },
+  {
+    "id": "s06",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 6,
+    "prompt": "„Le-am mulțumit colegilor.” — „colegilor” are funcția sintactică de:",
+    "options": [
+      "complement direct",
+      "complement indirect",
+      "atribut substantival",
+      "subiect"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Colegilor” e substantiv în dativ și răspunde la întrebarea „cui am mulțumit?” — complement indirect, dublat de forma pronominală „le-”."
+  },
+  {
+    "id": "s07",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 6,
+    "prompt": "„Mâine plecăm la munte.” — „mâine” are funcția sintactică de:",
+    "options": [
+      "circumstanțial de loc",
+      "circumstanțial de mod",
+      "circumstanțial de timp",
+      "subiect"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Mâine” arată când se petrece acțiunea („când plecăm?”) — circumstanțial de timp, exprimat prin adverb de timp."
+  },
+  {
+    "id": "s08",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 7,
+    "prompt": "„Văd că ai terminat desenul.” — propoziția „că ai terminat desenul” este:",
+    "options": [
+      "propoziție completivă directă",
+      "propoziție subiectivă",
+      "propoziție atributivă",
+      "propoziție circumstanțială de cauză"
+    ],
+    "correctIndex": 0,
+    "explanation": "Răspunde la „ce văd?” și ține locul unui complement direct."
+  },
+  {
+    "id": "s10",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 7,
+    "prompt": "„Am citit cartea pe care mi-ai recomandat-o.” — propoziția „pe care mi-ai recomandat-o” este:",
+    "options": [
+      "propoziție completivă directă",
+      "propoziție subiectivă",
+      "propoziție atributivă",
+      "propoziție circumstanțială de loc"
+    ],
+    "correctIndex": 2,
+    "explanation": "Subordonata determină substantivul „cartea” („care carte?”) — atributivă. Subordonata introdusă prin pronume relativ după un substantiv este, de regulă, atributivă."
+  },
+  {
+    "id": "s11",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 8,
+    "prompt": "„N-am mers la antrenament pentru că eram răcit.” — propoziția „pentru că eram răcit” este:",
+    "options": [
+      "propoziție circumstanțială de cauză",
+      "propoziție circumstanțială de scop",
+      "propoziție completivă directă",
+      "propoziție circumstanțială de timp"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subordonata arată motivul: din ce cauză n-am mers? Este introdusă prin „pentru că”. Scopul arată intenția și folosește „ca să”."
+  },
+  {
+    "id": "s12",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "„Sper că ai mâncat, dar pot să încălzesc supa.” — câte propoziții are fraza?",
+    "options": [
+      "două",
+      "patru",
+      "trei",
+      "cinci"
+    ],
+    "correctIndex": 1,
+    "explanation": "Numără predicatele: „sper”, „ai mâncat”, „pot”, „să încălzesc”. Patru predicate, patru propoziții."
+  },
+  {
+    "id": "s13",
+    "category": "sintaxa",
+    "topic": "subiectul",
+    "grade": 5,
+    "prompt": "„Coborâm la prima stație.” — subiectul propoziției este:",
+    "options": [
+      "exprimat: „noi”",
+      "subînțeles",
+      "propoziția nu are subiect",
+      "inclus"
+    ],
+    "correctIndex": 3,
+    "explanation": "Terminația verbului arată persoana: noi. La persoanele I și a II-a, subiectul neexprimat este inclus."
+  },
+  {
+    "id": "s14",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 5,
+    "prompt": "„Fratele meu a devenit inginer.” — „inginer” are funcția sintactică de:",
+    "options": [
+      "complement direct",
+      "subiect",
+      "nume predicativ",
+      "atribut substantival"
+    ],
+    "correctIndex": 2,
+    "explanation": "„A deveni” este întotdeauna verb copulativ; „inginer” îi completează sensul și formează cu el predicatul nominal „a devenit inginer” — deci e nume predicativ."
+  },
+  {
+    "id": "s15",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 8,
+    "prompt": "„A plecat în oraș ca să cumpere pâine.” — propoziția „ca să cumpere pâine” este:",
+    "options": [
+      "propoziție circumstanțială de scop",
+      "propoziție circumstanțială de cauză",
+      "propoziție completivă directă",
+      "propoziție atributivă"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subordonata arată intenția acțiunii („cu ce scop a plecat?”) — circumstanțială de scop (finală), introdusă prin „ca să”. Cauzala ar arăta motivul: „pentru că nu mai avea pâine”."
+  },
+  {
+    "id": "s16",
+    "category": "sintaxa",
+    "topic": "subiectul",
+    "grade": 5,
+    "prompt": "„Au sosit bunicii din Sibiu.” — subiectul propoziției este:",
+    "options": [
+      "„din Sibiu”",
+      "„au sosit”",
+      "neexprimat",
+      "„bunicii”"
+    ],
+    "correctIndex": 3,
+    "explanation": "Răspunde la „cine a sosit?”. Subiectul poate sta și după predicat, nu doar la începutul propoziției."
+  },
+  {
+    "id": "s17",
+    "category": "sintaxa",
+    "topic": "subiectul",
+    "grade": 5,
+    "prompt": "„Ana a intrat în clasă. A salutat.” — ce fel de subiect are a doua propoziție?",
+    "options": [
+      "subînțeles",
+      "inclus",
+      "exprimat simplu",
+      "exprimat multiplu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Subiectul „Ana” se înțelege din propoziția dinainte — subînțeles. Inclus este doar la persoanele I și a II-a: „Am salutat”."
+  },
+  {
+    "id": "s18",
+    "category": "sintaxa",
+    "topic": "subiectul",
+    "grade": 5,
+    "prompt": "„Mihai și Ioana cântă la chitară.” — subiectul propoziției este:",
+    "options": [
+      "simplu",
+      "multiplu",
+      "inclus",
+      "subînțeles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Este format din doi termeni coordonați prin „și”, amândoi făcând aceeași acțiune — subiect multiplu."
+  },
+  {
+    "id": "s20",
+    "category": "sintaxa",
+    "topic": "subiectul",
+    "grade": 5,
+    "prompt": "„Nu mi-a plăcut filmul.” — subiectul propoziției este:",
+    "options": [
+      "„filmul”",
+      "„mi-”",
+      "inclus: „eu”",
+      "„nu”"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ce nu a plăcut? — filmul. „Mi-” arată cui și este complement indirect. La verbele „a plăcea”, „a trebui”, „a durea”, subiectul este lucrul, nu persoana."
+  },
+  {
+    "id": "s21",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 5,
+    "prompt": "„Cerul era senin.” — predicatul propoziției este:",
+    "options": [
+      "verbal: „era”",
+      "nominal: „cerul era”",
+      "verbal: „era senin”",
+      "nominal: „era senin”"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Era” este verb copulativ și are nevoie de numele predicativ „senin”; împreună formează predicatul nominal."
+  },
+  {
+    "id": "s22",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 6,
+    "prompt": "În care propoziție predicatul este nominal?",
+    "options": [
+      "Fratele meu doarme mult.",
+      "Fratele meu pare obosit.",
+      "Fratele meu este acasă.",
+      "Fratele meu a plecat devreme."
+    ],
+    "correctIndex": 1,
+    "explanation": "„A părea” este copulativ, iar „obosit” este nume predicativ. În „este acasă”, verbul înseamnă „se află”, deci predicatul este verbal."
+  },
+  {
+    "id": "s23",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 6,
+    "prompt": "„Ana a rămas la bibliotecă.” — predicatul propoziției este:",
+    "options": [
+      "nominal: „a rămas la bibliotecă”",
+      "nominal: „Ana a rămas”",
+      "verbal: „a rămas”",
+      "verbal: „la bibliotecă”"
+    ],
+    "correctIndex": 2,
+    "explanation": "„A rămas” înseamnă aici „a stat” și are înțeles de sine stătător — predicat verbal. Copulativ ar fi în „Ana a rămas tăcută”."
+  },
+  {
+    "id": "s24",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 6,
+    "prompt": "„Florile sunt ale mamei.” — „ale mamei” are funcția sintactică de:",
+    "options": [
+      "atribut substantival genitival",
+      "nume predicativ",
+      "complement indirect",
+      "subiect"
+    ],
+    "correctIndex": 1,
+    "explanation": "Este legat de subiect prin verbul copulativ „sunt” — nume predicativ, exprimat prin substantiv în genitiv. Ar fi atribut în „florile mamei”."
+  },
+  {
+    "id": "s26",
+    "category": "sintaxa",
+    "topic": "predicatul",
+    "grade": 5,
+    "prompt": "Câte predicate are enunțul „Vine, vede și pleacă.”?",
+    "options": [
+      "unul",
+      "două",
+      "patru",
+      "trei"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fiecare verb la un mod personal este un predicat: „vine”, „vede”, „pleacă”. Sunt trei predicate, deci trei propoziții."
+  },
+  {
+    "id": "s27",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 6,
+    "prompt": "„Casa veche scârțâie noaptea.” — „veche” are funcția sintactică de:",
+    "options": [
+      "nume predicativ",
+      "circumstanțial de mod",
+      "atribut adjectival",
+      "atribut adverbial"
+    ],
+    "correctIndex": 2,
+    "explanation": "Este un adjectiv care determină direct substantivul „casa” („care casă?”). Ar fi nume predicativ în „casa este veche”."
+  },
+  {
+    "id": "s28",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 6,
+    "prompt": "„Drumul spre casă e lung.” — „spre casă” are funcția sintactică de:",
+    "options": [
+      "circumstanțial de loc",
+      "complement prepozițional",
+      "atribut substantival prepozițional",
+      "nume predicativ"
+    ],
+    "correctIndex": 2,
+    "explanation": "Determină substantivul „drumul” („care drum?”) — atribut. Ar fi circumstanțial de loc lângă un verb: „Merge spre casă”."
+  },
+  {
+    "id": "s29",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 7,
+    "prompt": "„Mâncarea de ieri era bună.” — „de ieri” are funcția sintactică de:",
+    "options": [
+      "circumstanțial de timp",
+      "atribut substantival prepozițional",
+      "complement prepozițional",
+      "atribut adverbial"
+    ],
+    "correctIndex": 3,
+    "explanation": "Determină substantivul „mâncarea” și este exprimat prin adverbul „ieri” cu prepoziție — atribut adverbial. Nu te lua după întrebarea „când?”."
+  },
+  {
+    "id": "s31",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 7,
+    "prompt": "„Satul unde m-am născut e liniștit.” — propoziția „unde m-am născut” este:",
+    "options": [
+      "atributivă",
+      "circumstanțială de loc",
+      "subiectivă",
+      "completivă directă"
+    ],
+    "correctIndex": 0,
+    "explanation": "Determină substantivul „satul” („care sat?”) — atributivă. „Unde” introduce o circumstanțială doar când subordonata determină un verb: „Merg unde vreau”."
+  },
+  {
+    "id": "s32",
+    "category": "sintaxa",
+    "topic": "atributul",
+    "grade": 6,
+    "prompt": "„Cartea aceasta e a mea.” — „aceasta” are funcția sintactică de:",
+    "options": [
+      "subiect",
+      "atribut adjectival",
+      "nume predicativ",
+      "atribut pronominal"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Aceasta” însoțește substantivul „cartea”, deci este adjectiv pronominal, iar funcția lui este atribut adjectival. Atributul pronominal se exprimă prin pronume: „cartea lui”."
+  },
+  {
+    "id": "s33",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 6,
+    "prompt": "„Am văzut un film bun.” — „un film” are funcția sintactică de:",
+    "options": [
+      "complement direct",
+      "subiect",
+      "complement indirect",
+      "complement prepozițional"
+    ],
+    "correctIndex": 0,
+    "explanation": "Răspunde la „ce am văzut?” pe lângă un verb — complement direct. Subiectul este inclus: „eu”."
+  },
+  {
+    "id": "s34",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 7,
+    "prompt": "„Nu știu unde am pus cheia.” — propoziția „unde am pus cheia” este:",
+    "options": [
+      "circumstanțială de loc",
+      "atributivă",
+      "completivă directă",
+      "subiectivă"
+    ],
+    "correctIndex": 2,
+    "explanation": "Răspunde la „ce nu știu?” și ține locul complementului direct. Adverbul „unde” nu decide singur felul propoziției."
+  },
+  {
+    "id": "s35",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 7,
+    "prompt": "„Mă gândesc să plec.” — propoziția „să plec” este:",
+    "options": [
+      "completivă directă",
+      "circumstanțială de scop",
+      "subiectivă",
+      "completivă prepozițională"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verbul cere prepoziția „la”: mă gândesc la ce? — la plecare. Subordonata ține locul unui complement prepozițional."
+  },
+  {
+    "id": "s36",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 6,
+    "prompt": "„Îi place Mariei muzica.” — „Mariei” are funcția sintactică de:",
+    "options": [
+      "subiect",
+      "complement indirect",
+      "atribut substantival genitival",
+      "complement direct"
+    ],
+    "correctIndex": 1,
+    "explanation": "Răspunde la „cui îi place?” și stă în dativ — complement indirect, dublat de „îi”. Subiectul este „muzica”."
+  },
+  {
+    "id": "s37",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 7,
+    "prompt": "„Mulțumesc cui m-a ajutat.” — propoziția „cui m-a ajutat” este:",
+    "options": [
+      "completivă directă",
+      "atributivă",
+      "subiectivă",
+      "completivă indirectă"
+    ],
+    "correctIndex": 3,
+    "explanation": "Răspunde la „cui mulțumesc?” și ține locul unui complement indirect."
+  },
+  {
+    "id": "s38",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 6,
+    "prompt": "„Citește cu atenție.” — „cu atenție” are funcția sintactică de:",
+    "options": [
+      "complement prepozițional",
+      "atribut substantival prepozițional",
+      "circumstanțial de mod",
+      "circumstanțial de loc"
+    ],
+    "correctIndex": 2,
+    "explanation": "Răspunde la „cum citește?” și arată felul în care se face acțiunea — circumstanțial de mod, exprimat prin substantiv cu prepoziție."
+  },
+  {
+    "id": "s39",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 7,
+    "prompt": "„A lipsit din cauza gripei.” — „din cauza gripei” are funcția sintactică de:",
+    "options": [
+      "circumstanțial de cauză",
+      "circumstanțial de scop",
+      "complement prepozițional",
+      "circumstanțial de timp"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arată motivul absenței, care a existat înaintea ei — circumstanțial de cauză."
+  },
+  {
+    "id": "s40",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 7,
+    "prompt": "„Bunicul a coborât după lemne.” — „după lemne” are funcția sintactică de:",
+    "options": [
+      "circumstanțial de loc",
+      "circumstanțial de timp",
+      "circumstanțial de cauză",
+      "circumstanțial de scop"
+    ],
+    "correctIndex": 3,
+    "explanation": "Răspunde la „cu ce scop a coborât?”: ca să aducă lemne. Aici „după” nu arată nici locul, nici timpul."
+  },
+  {
+    "id": "s41",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 8,
+    "prompt": "„Când am ajuns, ploua.” — propoziția „Când am ajuns” este:",
+    "options": [
+      "atributivă",
+      "circumstanțială de timp",
+      "completivă directă",
+      "circumstanțială de cauză"
+    ],
+    "correctIndex": 1,
+    "explanation": "Determină verbul „ploua” și răspunde la „când?” — circumstanțială de timp. Ar fi atributivă după un substantiv: „ziua când am ajuns”."
+  },
+  {
+    "id": "s42",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 8,
+    "prompt": "„Deși era obosit, a continuat.” — propoziția „Deși era obosit” este:",
+    "options": [
+      "circumstanțială concesivă",
+      "circumstanțială de cauză",
+      "circumstanțială condițională",
+      "circumstanțială de scop"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arată un obstacol care ar fi putut împiedica acțiunea, dar nu a împiedicat-o — concesivă. Se introduce prin „deși”, „chiar dacă”, „cu toate că”."
+  },
+  {
+    "id": "s43",
+    "category": "sintaxa",
+    "topic": "circumstantialele",
+    "grade": 8,
+    "prompt": "„Dacă se oprește ploaia, ieșim cu bicicletele.” — propoziția „Dacă se oprește ploaia” este:",
+    "options": [
+      "circumstanțială concesivă",
+      "completivă directă",
+      "circumstanțială condițională",
+      "circumstanțială de cauză"
+    ],
+    "correctIndex": 2,
+    "explanation": "Arată condiția de care depinde ieșirea."
+  },
+  {
+    "id": "s45",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "Câte propoziții are fraza „Știu că vii și mă bucur.”?",
+    "options": [
+      "două",
+      "trei",
+      "patru",
+      "una"
+    ],
+    "correctIndex": 1,
+    "explanation": "Predicatele sunt „știu”, „vii” și „mă bucur” — trei predicate, trei propoziții."
+  },
+  {
+    "id": "s46",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "Câte propoziții are fraza „Ana și Radu citesc și scriu.”?",
+    "options": [
+      "una",
+      "trei",
+      "patru",
+      "două"
+    ],
+    "correctIndex": 3,
+    "explanation": "Predicatele sunt „citesc” și „scriu”. Primul „și” leagă două subiecte, al doilea leagă două propoziții."
+  },
+  {
+    "id": "s47",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "Câte propoziții are fraza „Îmi place să alerg, să înot și să citesc.”?",
+    "options": [
+      "patru",
+      "trei",
+      "două",
+      "cinci"
+    ],
+    "correctIndex": 0,
+    "explanation": "Predicatele sunt „îmi place”, „să alerg”, „să înot”, „să citesc”. Conjunctivul este mod personal, deci fiecare formă este predicat."
+  },
+  {
+    "id": "s48",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "„A învățat mult, deci va reuși.” — ce raport există între cele două propoziții?",
+    "options": [
+      "coordonare conclusivă",
+      "coordonare copulativă",
+      "coordonare adversativă",
+      "subordonare"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Deci” introduce concluzia trasă din prima propoziție — coordonare conclusivă, ca „așadar” și „prin urmare”."
+  },
+  {
+    "id": "s49",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "Care este propoziția principală din fraza „Copilul care plânge s-a pierdut.”?",
+    "options": [
+      "„care plânge”",
+      "„Copilul s-a pierdut”",
+      "„Copilul care plânge”",
+      "„care plânge s-a pierdut”"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subordonata atributivă „care plânge” stă în interiorul principalei și o taie în două. Scoate subordonata și citește ce rămâne."
+  },
+  {
+    "id": "s50",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "„M-a întrebat unde locuiesc.” — elementul de relație din frază este:",
+    "options": [
+      "„unde”, prepoziție",
+      "„m-”, pronume personal",
+      "„unde”, adverb relativ",
+      "fraza nu are element de relație"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Unde” leagă subordonata de regentă și este adverb relativ. Are și funcție sintactică în subordonată, spre deosebire de o conjuncție."
+  },
+  {
+    "id": "s51",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "„Fie vii cu noi, fie rămâi acasă.” — ce raport există între propoziții?",
+    "options": [
+      "coordonare adversativă",
+      "coordonare copulativă",
+      "coordonare conclusivă",
+      "coordonare disjunctivă"
+    ],
+    "correctIndex": 3,
+    "explanation": "Propozițiile se exclud una pe alta: ori una, ori cealaltă — coordonare disjunctivă, prin „fie... fie”, „sau”, „ori”."
+  },
+  {
+    "id": "s52",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 8,
+    "prompt": "Prin care enunț se obține corect expansiunea atributului din „Am citit cartea primită de la Ana.”?",
+    "options": [
+      "Am citit cartea când am primit-o de la Ana.",
+      "Am citit că am primit cartea de la Ana.",
+      "Am citit cartea pe care am primit-o de la Ana.",
+      "Am citit cartea Anei."
+    ],
+    "correctIndex": 2,
+    "explanation": "Expansiunea transformă o parte de propoziție într-o subordonată de același fel: atributul „primită de la Ana” devine atributiva „pe care am primit-o de la Ana”."
+  },
+  {
+    "id": "s53",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 6,
+    "prompt": "„Mâine începe vacanța.” — după scopul comunicării, enunțul este:",
+    "options": [
+      "interogativ",
+      "exclamativ",
+      "imperativ",
+      "asertiv"
+    ],
+    "correctIndex": 3,
+    "explanation": "Transmite o informație și se încheie cu punct: enunț asertiv."
+  },
+  {
+    "id": "s54",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 5,
+    "prompt": "„Deschide, te rog, geamul!” — după scopul comunicării, enunțul este:",
+    "options": [
+      "imperativ",
+      "asertiv",
+      "interogativ",
+      "eliptic"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exprimă o rugăminte, cu verbul la imperativ: enunț imperativ."
+  },
+  {
+    "id": "s55",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 5,
+    "prompt": "„Ce repede a trecut vara!” — după scopul comunicării, enunțul este:",
+    "options": [
+      "interogativ",
+      "imperativ",
+      "asertiv",
+      "exclamativ"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Ce” arată aici intensitatea unui sentiment, nu cere un răspuns: enunț exclamativ."
+  },
+  {
+    "id": "s56",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 7,
+    "prompt": "Care enunț conține o construcție pasivă?",
+    "options": [
+      "Irina a trimis scrisoarea.",
+      "Scrisoarea a fost trimisă de Irina.",
+      "Irina a fost la poștă.",
+      "Scrisoarea era lungă."
+    ],
+    "correctIndex": 1,
+    "explanation": "Subiectul „scrisoarea” suferă acțiunea, iar verbul este format din „a fi” și participiul „trimisă”. În „Irina a fost la poștă” nu există participiu după „a fost”."
+  },
+  {
+    "id": "s57",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 7,
+    "prompt": "Care este forma pasivă a enunțului „Elevii au plantat copacii.”?",
+    "options": [
+      "Elevii plantaseră copacii.",
+      "Copacii erau în curte.",
+      "Copacii au fost plantați de elevi.",
+      "Elevii sunt cei care au plantat copacii."
+    ],
+    "correctIndex": 2,
+    "explanation": "Complementul direct „copacii” devine subiect, iar cine face acțiunea apare după „de”."
+  },
+  {
+    "id": "s58",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 8,
+    "prompt": "„Fratele meu, cred, a uitat de întâlnire.” — cuvântul „cred” este:",
+    "options": [
+      "o apoziție",
+      "un vocativ",
+      "o construcție incidentă",
+      "un termen al unei enumerații"
+    ],
+    "correctIndex": 2,
+    "explanation": "Este un comentariu al vorbitorului, strecurat în enunț și izolat prin virgule. Dacă îl scoți, enunțul rămâne întreg."
+  },
+  {
+    "id": "s59",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 8,
+    "prompt": "„Mâine, zice bunica, vine zăpada.” — de ce stă „zice bunica” între virgule?",
+    "options": [
+      "este o apoziție",
+      "este un vocativ",
+      "este o construcție incidentă",
+      "este o subordonată atributivă"
+    ],
+    "correctIndex": 2,
+    "explanation": "Arată cine a spus vorbele redate și întrerupe enunțul: construcție incidentă, izolată prin virgule."
+  },
+  {
+    "id": "s60",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 7,
+    "prompt": "Care enunț conține o construcție impersonală?",
+    "options": [
+      "Ea pleacă mereu devreme.",
+      "Plecăm devreme de acasă.",
+      "Pleacă mai devreme!",
+      "E bine să pleci devreme."
+    ],
+    "correctIndex": 3,
+    "explanation": "„E bine” nu arată o persoană care face acțiunea. La fel: „trebuie”, „se pare”, „e ușor”."
+  },
+  {
+    "id": "s61",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 5,
+    "prompt": "Care propoziție este simplă?",
+    "options": [
+      "Câinele latră tare.",
+      "Câinele vecinului latră.",
+      "Noaptea latră câinele.",
+      "Câinele latră."
+    ],
+    "correctIndex": 3,
+    "explanation": "Propoziția simplă are doar subiect și predicat. Celelalte au și un atribut sau un circumstanțial."
+  },
+  {
+    "id": "s62",
+    "category": "sintaxa",
+    "topic": "enuntul",
+    "grade": 6,
+    "prompt": "„— Unde pleci? — La bibliotecă.” — al doilea enunț este:",
+    "options": [
+      "eliptic",
+      "interogativ",
+      "exclamativ",
+      "imperativ"
+    ],
+    "correctIndex": 0,
+    "explanation": "Predicatul „plec” lipsește, dar se înțelege din întrebare: enunț eliptic."
+  },
+  {
+    "id": "s63",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "„A închis cartea, a stins lampa, a adormit.” — cum sunt legate propozițiile?",
+    "options": [
+      "prin juxtapunere",
+      "prin conjuncții coordonatoare",
+      "prin conjuncții subordonatoare",
+      "prin pronume relative"
+    ],
+    "correctIndex": 0,
+    "explanation": "Între propoziții nu există cuvinte de legătură, doar virgule: coordonare prin juxtapunere."
+  },
+  {
+    "id": "s64",
+    "category": "sintaxa",
+    "topic": "fraza",
+    "grade": 7,
+    "prompt": "În care frază propozițiile sunt coordonate prin juxtapunere?",
+    "options": [
+      "Plouă, fulgeră, tună.",
+      "Plouă și tună.",
+      "Plouă, deci rămânem acasă.",
+      "Rămânem acasă, fiindcă plouă."
+    ],
+    "correctIndex": 0,
+    "explanation": "Juxtapunerea leagă propozițiile numai prin punctuație. „Și” și „deci” sunt conjuncții coordonatoare, „fiindcă” este subordonatoare."
+  },
+  {
+    "id": "s65",
+    "category": "sintaxa",
+    "topic": "complementele",
+    "grade": 7,
+    "prompt": "„Pe Maria am văzut-o ieri.” — în „văzut-o”, forma „-o”:",
+    "options": [
+      "este articol nehotărât",
+      "reia complementul direct „pe Maria”",
+      "este numeral cardinal",
+      "reia subiectul propoziției"
+    ],
+    "correctIndex": 1,
+    "explanation": "„-o” este pronume personal și reia complementul așezat înaintea verbului. Rămâne un singur complement direct, spus de două ori."
+  },
+  {
+    "id": "v01",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 5,
+    "prompt": "Care este sinonimul potrivit pentru cuvântul „a rosti” din enunțul „A rostit cuvintele rar”?",
+    "options": [
+      "a asculta",
+      "a pronunța",
+      "a scrie",
+      "a tăcea"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sinonimele au sens asemănător și pot fi înlocuite în context: „a pronunțat cuvintele rar” păstrează sensul. Sinonimia se verifică întotdeauna în context, nu în abstract."
+  },
+  {
+    "id": "v02",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 5,
+    "prompt": "Care este antonimul cuvântului „harnic”?",
+    "options": [
+      "silitor",
+      "obosit",
+      "vrednic",
+      "leneș"
+    ],
+    "correctIndex": 3,
+    "explanation": "Antonimele au sens opus: harnic ≠ leneș. „Silitor” și „vrednic” sunt sinonime cu „harnic”, iar „obosit” denumește o stare, nu opusul hărniciei."
+  },
+  {
+    "id": "v03",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 6,
+    "prompt": "„Somnul de noapte” și „somnul din Dunăre” — ce relație există între cele două cuvinte „somn”?",
+    "options": [
+      "sunt sinonime",
+      "sunt antonime",
+      "sunt omonime",
+      "sunt paronime"
+    ],
+    "correctIndex": 2,
+    "explanation": "Omonimele au formă identică, dar sensuri complet diferite și origini diferite: „somn” (starea de a dormi) și „somn” (pește)."
+  },
+  {
+    "id": "v04",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 7,
+    "prompt": "„Vrem să prevenim accidentele.” / „Cafeaua provine din Africa.” — „a preveni” și „a proveni” sunt:",
+    "options": [
+      "paronime",
+      "omonime",
+      "sinonime",
+      "cuvinte polisemantice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Au forme aproape identice și sensuri diferite: „a preveni” înseamnă a avertiza sau a evita, „a proveni” înseamnă a-și avea originea."
+  },
+  {
+    "id": "v05",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 5,
+    "prompt": "În care enunț cuvântul „gură” este folosit cu un sens secundar?",
+    "options": [
+      "S-a spălat pe gură.",
+      "Gura râului s-a lărgit.",
+      "A deschis gura să vorbească.",
+      "Are o rană la gură."
+    ],
+    "correctIndex": 1,
+    "explanation": "„Gura râului” este locul de vărsare, numit așa prin asemănare: sens secundar. În celelalte enunțuri, cuvântul are sensul de bază, partea corpului."
+  },
+  {
+    "id": "v06",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 6,
+    "prompt": "„A pus farfuria pe masă.” / „Familia s-a strâns la masă.” — cuvântul „masă” este:",
+    "options": [
+      "omonim",
+      "paronim",
+      "monosemantic",
+      "polisemantic"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sensurile se leagă între ele: de la mobilă s-a ajuns la mâncarea servită pe ea — cuvânt polisemantic. Atenție, „masă” cu sensul de mulțime („o masă de oameni”) vine din alt cuvânt latinesc și este omonim cu acesta, nu un sens înrudit."
+  },
+  {
+    "id": "v07",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 6,
+    "prompt": "Cuvântul „prietenos” este format prin:",
+    "options": [
+      "derivare cu prefix",
+      "derivare cu sufix",
+      "compunere",
+      "conversiune"
+    ],
+    "correctIndex": 1,
+    "explanation": "La cuvântul de bază „prieten” s-a adăugat sufixul „-os”."
+  },
+  {
+    "id": "v08",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 6,
+    "prompt": "Cuvântul „nedrept” este format prin:",
+    "options": [
+      "derivare cu prefix",
+      "derivare cu sufix",
+      "compunere prin alăturare",
+      "conversiune"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cuvântul de bază „drept” s-a adăugat prefixul negativ „ne-”, la început — derivare cu prefix."
+  },
+  {
+    "id": "v09",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "Cuvântul „bunăvoință” este format prin:",
+    "options": [
+      "derivare",
+      "compunere prin alăturare",
+      "conversiune",
+      "compunere prin contopire"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Bună” și „voință” s-au unit într-un singur cuvânt, scris fără cratimă."
+  },
+  {
+    "id": "v10",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "„Curioșii s-au strâns la poartă.” — prin ce procedeu a devenit „curioșii” substantiv?",
+    "options": [
+      "derivare cu sufix",
+      "compunere",
+      "conversiune",
+      "abreviere"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adjectivul „curios” a primit articol și ține locul unui substantiv. Și-a schimbat valoarea, nu forma de bază."
+  },
+  {
+    "id": "v11",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "Care serie conține numai cuvinte din familia lexicală a lui „floare”?",
+    "options": [
+      "floare, trandafir, lalea, crin",
+      "floare, grădină, buchet, vază",
+      "floare, florar, înflori, floricică",
+      "floare, petală, tulpină, frunză"
+    ],
+    "correctIndex": 2,
+    "explanation": "Familia lexicală cuprinde cuvintele obținute prin derivare, compunere sau conversiune de la același cuvânt de bază. Celelalte serii sunt câmpuri lexicale — cuvinte din același domeniu, dar fără înrudire de formă."
+  },
+  {
+    "id": "v12",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 6,
+    "prompt": "Seria „caiet, penar, ghiozdan, manual” formează:",
+    "options": [
+      "o familie lexicală",
+      "o serie de sinonime",
+      "o serie de omonime",
+      "un câmp lexical"
+    ],
+    "correctIndex": 3,
+    "explanation": "Câmpul lexical grupează cuvinte care denumesc realități din același domeniu — aici, rechizitele școlare. Ele nu provin din același cuvânt de bază, deci nu sunt o familie lexicală."
+  },
+  {
+    "id": "v13",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 7,
+    "prompt": "Care dintre enunțuri conține un pleonasm?",
+    "options": [
+      "A urcat sus pe deal.",
+      "A urcat pe deal.",
+      "A coborât în vale.",
+      "A privit spre deal."
+    ],
+    "correctIndex": 0,
+    "explanation": "Pleonasmul repetă inutil o informație: „a urca” înseamnă deja „a merge în sus”, deci „sus” e de prisos. La fel: „a coborî jos”, „averse de ploaie”."
+  },
+  {
+    "id": "v14",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "Cuvântul „floarea-soarelui” este:",
+    "options": [
+      "derivat cu prefix",
+      "compus prin alăturare",
+      "obținut prin conversiune",
+      "compus prin abreviere"
+    ],
+    "correctIndex": 1,
+    "explanation": "Două cuvinte cu înțeles propriu au fost legate prin cratimă și denumesc o singură plantă."
+  },
+  {
+    "id": "v15",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 7,
+    "prompt": "„A investi bani” și „a învesti un ministru în funcție” — „a investi” și „a învesti” sunt:",
+    "options": [
+      "sinonime",
+      "paronime",
+      "omonime",
+      "antonime"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diferă printr-un singur sunet și au sensuri diferite: a plasa bani, respectiv a acorda oficial o funcție."
+  },
+  {
+    "id": "v16",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 6,
+    "prompt": "Care este sinonimul neologic al verbului „a începe”?",
+    "options": [
+      "a finaliza",
+      "a iniția",
+      "a întrerupe",
+      "a amâna"
+    ],
+    "correctIndex": 1,
+    "explanation": "„A iniția” înseamnă „a începe, a pune în mișcare” și este un cuvânt intrat mai recent în limbă. „A finaliza” este antonim."
+  },
+  {
+    "id": "v17",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 5,
+    "prompt": "Care este antonimul adjectivului „generos”?",
+    "options": [
+      "darnic",
+      "bogat",
+      "politicos",
+      "zgârcit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Generosul dă cu ușurință, zgârcitul nu dă. „Darnic” este sinonim, iar „bogat” arată ce ai, nu ce dai."
+  },
+  {
+    "id": "v18",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 5,
+    "prompt": "Care este sinonimul substantivului „prăpastie”?",
+    "options": [
+      "abis",
+      "câmpie",
+      "potecă",
+      "culme"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Abis” și „prăpastie” denumesc un loc foarte adânc, cu pereți abrupți. „Culme” indică, dimpotrivă, punctul cel mai înalt."
+  },
+  {
+    "id": "v19",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 6,
+    "prompt": "Care pereche este formată din antonime?",
+    "options": [
+      "a privi — a se uita",
+      "a accepta — a refuza",
+      "curaj — îndrăzneală",
+      "drum — cale"
+    ],
+    "correctIndex": 1,
+    "explanation": "A accepta înseamnă a spune da, a refuza înseamnă a spune nu. Celelalte perechi sunt formate din sinonime."
+  },
+  {
+    "id": "v20",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 6,
+    "prompt": "„A înotat în lac.” / „A dat cu lac pe ușă.” — ce relație există între cele două cuvinte „lac”?",
+    "options": [
+      "sunt sensuri ale aceluiași cuvânt",
+      "sunt sinonime",
+      "sunt paronime",
+      "sunt omonime"
+    ],
+    "correctIndex": 3,
+    "explanation": "Întinderea de apă și substanța lucioasă nu au nicio legătură de sens, deși se scriu și se rostesc la fel — omonime."
+  },
+  {
+    "id": "v21",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 6,
+    "prompt": "Ce înseamnă expresia „a-și lua inima în dinți”?",
+    "options": [
+      "a se înfuria",
+      "a se îmbolnăvi",
+      "a-și face curaj",
+      "a vorbi fără rost"
+    ],
+    "correctIndex": 2,
+    "explanation": "Se spune despre cineva care învinge teama și face un lucru greu. La examen, sensul unei expresii se caută în context, nu cuvânt cu cuvânt."
+  },
+  {
+    "id": "v22",
+    "category": "vocabular",
+    "topic": "sinonime-antonime",
+    "grade": 7,
+    "prompt": "În care pereche cuvintele evidențiate sunt omonime?",
+    "options": [
+      "„bancă” din parc / „bancă” unde ții banii",
+      "„gura” omului / „gura” peșterii",
+      "„drum” lung / „cale” lungă",
+      "zi „senină” / zi „înnorată”"
+    ],
+    "correctIndex": 0,
+    "explanation": "Banca de șezut și banca unde se păstrează banii au sensuri fără legătură azi — omonime. „Gura” omului și a peșterii țin de același cuvânt polisemantic."
+  },
+  {
+    "id": "v23",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 6,
+    "prompt": "Care cuvânt completează corect enunțul „Medicul i-a ___ un tratament.”?",
+    "options": [
+      "proscris",
+      "transcris",
+      "prescris",
+      "subscris"
+    ],
+    "correctIndex": 2,
+    "explanation": "„A prescrie” înseamnă „a recomanda un tratament”. Paronimul lui, „a proscrie”, înseamnă „a alunga, a interzice”."
+  },
+  {
+    "id": "v24",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 7,
+    "prompt": "Care cuvânt completează corect enunțul „Basmul este un text ___.”?",
+    "options": [
+      "literar",
+      "literal",
+      "litoral",
+      "lateral"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Literar” ține de literatură. „Literal” înseamnă „cuvânt cu cuvânt”, iar „litoral” denumește țărmul mării."
+  },
+  {
+    "id": "v25",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 7,
+    "prompt": "Care enunț NU conține un pleonasm?",
+    "options": [
+      "A revenit din nou acasă.",
+      "A coborât jos în pivniță.",
+      "Conviețuiesc împreună de ani buni.",
+      "A revenit acasă după o lună."
+    ],
+    "correctIndex": 3,
+    "explanation": "„A reveni” conține deja ideea de „din nou”, „a coborî” pe cea de „jos”, iar „a conviețui” pe cea de „împreună”."
+  },
+  {
+    "id": "v26",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 6,
+    "prompt": "Care cuvânt completează corect enunțul „Am avut o petrecere ___, doar noi și bunicii.”?",
+    "options": [
+      "familiară",
+      "familială",
+      "familiarizată",
+      "faimoasă"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Familial” înseamnă „care ține de familie”. „Familiar” înseamnă „cunoscut, obișnuit”: „o voce familiară”."
+  },
+  {
+    "id": "v27",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 5,
+    "prompt": "În care enunț cuvântul „cap” este folosit cu un sens secundar?",
+    "options": [
+      "Mă doare capul.",
+      "Și-a pus căciula pe cap.",
+      "A dat din cap că da.",
+      "Stătea în capul mesei."
+    ],
+    "correctIndex": 3,
+    "explanation": "„Capul mesei” este locul de la extremitatea ei: sens secundar. În celelalte enunțuri este vorba despre partea corpului."
+  },
+  {
+    "id": "v28",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 6,
+    "prompt": "Cuvântul „străbunic” este format prin:",
+    "options": [
+      "derivare cu prefix",
+      "derivare cu sufix",
+      "compunere prin contopire",
+      "conversiune"
+    ],
+    "correctIndex": 0,
+    "explanation": "La cuvântul de bază „bunic” s-a adăugat prefixul „stră-”, ca în „strămoș”, „străvechi”."
+  },
+  {
+    "id": "v29",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "Cuvântul „a îmbogăți” este format prin:",
+    "options": [
+      "derivare doar cu prefix",
+      "derivare cu prefix și sufix",
+      "derivare doar cu sufix",
+      "compunere prin contopire"
+    ],
+    "correctIndex": 1,
+    "explanation": "La „bogat” s-au adăugat în același timp prefixul „îm-” și sufixul „-i”, cu schimbarea lui „t” în „ț”."
+  },
+  {
+    "id": "v30",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "„Binele învinge întotdeauna.” — prin ce mijloc a devenit „binele” substantiv?",
+    "options": [
+      "derivare cu sufix",
+      "compunere",
+      "conversiune",
+      "derivare cu prefix"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adverbul „bine” a primit articol și a trecut în altă clasă gramaticală — conversiune. „-le” este articol hotărât, nu sufix."
+  },
+  {
+    "id": "v31",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 6,
+    "prompt": "Care dintre cuvinte este format prin compunere?",
+    "options": [
+      "bunătate",
+      "bunăstare",
+      "bunicuță",
+      "îmbunătățire"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Bunăstare” unește două cuvinte care există și singure: „bună” și „stare”. Celelalte sunt derivate, cu sufixe și prefixe."
+  },
+  {
+    "id": "v32",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 7,
+    "prompt": "„Și-a adus aminte de mine.” — „și-a adus aminte” este:",
+    "options": [
+      "o îmbinare liberă de cuvinte",
+      "un cuvânt compus",
+      "un cuvânt derivat",
+      "o locuțiune verbală"
+    ],
+    "correctIndex": 3,
+    "explanation": "Grupul are un singur înțeles, „și-a amintit”, și se comportă ca un verb: locuțiune verbală."
+  },
+  {
+    "id": "v33",
+    "category": "vocabular",
+    "topic": "imbogatirea-vocabularului",
+    "grade": 8,
+    "prompt": "Prin care mijloc a intrat în română cuvântul „laptop”?",
+    "options": [
+      "derivare cu sufix",
+      "împrumut lexical",
+      "conversiune",
+      "compunere prin alăturare"
+    ],
+    "correctIndex": 1,
+    "explanation": "A fost luat din engleză. Împrumutul este mijlocul extern de îmbogățire a vocabularului; derivarea, compunerea și conversiunea sunt interne."
+  },
+  {
+    "id": "v34",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 6,
+    "prompt": "În care enunț cuvântul „rădăcină” are sens figurat?",
+    "options": [
+      "Am scos rădăcina plantei din ghiveci.",
+      "Rădăcina stejarului a ridicat asfaltul.",
+      "Am pus în supă o rădăcină de țelină.",
+      "Invidia era rădăcina certurilor lor."
+    ],
+    "correctIndex": 3,
+    "explanation": "Invidia nu are rădăcini adevărate: cuvântul este folosit expresiv, cu înțelesul de „cauză ascunsă”."
+  },
+  {
+    "id": "v35",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 6,
+    "prompt": "În care enunț adjectivul „rece” are sens figurat?",
+    "options": [
+      "Ne-a răspuns cu o voce rece.",
+      "Apa izvorului era rece.",
+      "Pe deal bătea un vânt rece.",
+      "Am băut un ceai rece."
+    ],
+    "correctIndex": 0,
+    "explanation": "Vocea nu are temperatură: „rece” înseamnă aici „lipsită de prietenie”."
+  },
+  {
+    "id": "v36",
+    "category": "vocabular",
+    "topic": "paronime-pleonasm",
+    "grade": 7,
+    "prompt": "„Piciorul mesei s-a rupt.” — cuvântul „picior” este folosit cu:",
+    "options": [
+      "sensul de bază",
+      "un sens opus celui de bază",
+      "un sens secundar",
+      "un sens fără legătură cu cel de bază"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sensul de bază este partea corpului. „Piciorul mesei” este un sens secundar, apărut prin asemănare și trecut în dicționar."
+  },
+  {
+    "id": "v37",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 7,
+    "prompt": "Cuvântul „cucuruz”, folosit în unele zone ale țării pentru „porumb”, este:",
+    "options": [
+      "un arhaism",
+      "un neologism",
+      "un termen științific",
+      "un regionalism"
+    ],
+    "correctIndex": 3,
+    "explanation": "Este folosit doar într-o parte a țării: regionalism."
+  },
+  {
+    "id": "v38",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 7,
+    "prompt": "„Logofătul a adus hrisovul domnitorului.” — cuvintele „logofăt” și „hrisov” sunt:",
+    "options": [
+      "regionalisme",
+      "arhaisme",
+      "neologisme",
+      "cuvinte din argou"
+    ],
+    "correctIndex": 1,
+    "explanation": "Denumesc o funcție și un act din trecut, care nu mai există azi: arhaisme."
+  },
+  {
+    "id": "v39",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 7,
+    "prompt": "Cuvintele „mouse”, „weekend” și „marketing” sunt:",
+    "options": [
+      "arhaisme",
+      "împrumuturi din engleză",
+      "regionalisme",
+      "cuvinte derivate cu sufix"
+    ],
+    "correctIndex": 1,
+    "explanation": "Au intrat în română din engleză: împrumuturi lexicale."
+  },
+  {
+    "id": "v40",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 8,
+    "prompt": "„A fost un party very nice, cu toți friends.” — cel care vorbește așa folosește:",
+    "options": [
+      "jargon",
+      "limbaj popular",
+      "limbaj științific",
+      "arhaisme"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amestecă fără nevoie cuvinte străine, ca să pară la modă: jargon."
+  },
+  {
+    "id": "v41",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 8,
+    "prompt": "Cum se numește limbajul prin care un grup restrâns vrea să nu fie înțeles de ceilalți?",
+    "options": [
+      "jargon",
+      "argou",
+      "limbă standard",
+      "limbaj popular"
+    ],
+    "correctIndex": 1,
+    "explanation": "Argoul ascunde înțelesul față de cei din afara grupului. Jargonul vrea, mai degrabă, să impresioneze."
+  },
+  {
+    "id": "v42",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 8,
+    "prompt": "„Fotosinteză”, „clorofilă” și „stomată” aparțin limbajului:",
+    "options": [
+      "popular",
+      "argotic",
+      "științific",
+      "regional"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sunt termeni din biologie, cu un înțeles exact."
+  },
+  {
+    "id": "v43",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 7,
+    "prompt": "Care enunț se potrivește într-o cerere adresată școlii?",
+    "options": [
+      "Îmi dați și mie liber vineri?",
+      "Aș cam vrea să lipsesc vineri, se poate?",
+      "Vă rog să îmi aprobați învoirea de vineri.",
+      "Vineri nu vin, să știți și dumneavoastră."
+    ],
+    "correctIndex": 2,
+    "explanation": "O cerere folosește limba standard, o formulă de politețe și o rugăminte clară."
+  },
+  {
+    "id": "v44",
+    "category": "vocabular",
+    "topic": "registre",
+    "grade": 7,
+    "prompt": "„Bunicuțo, ce prăjiturele bune ai făcut!” — diminutivele exprimă:",
+    "options": [
+      "afecțiune",
+      "ironie",
+      "teamă",
+      "supărare"
+    ],
+    "correctIndex": 0,
+    "explanation": "„Bunicuțo” și „prăjiturele” arată aici dragostea, nu mărimea. În alt context, un diminutiv poate fi și ironic."
+  },
+  {
+    "id": "f01",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Câte litere și câte sunete are cuvântul „ceapă”?",
+    "options": [
+      "5 litere, 4 sunete",
+      "5 litere, 5 sunete",
+      "4 litere, 5 sunete",
+      "5 litere, 3 sunete"
+    ],
+    "correctIndex": 0,
+    "explanation": "Literele sunt c, e, a, p, ă. Grupul „ce” notează un singur sunet, [č], deci „e” nu se pronunță separat: c-e-a-p-ă = [ča-pă], 4 sunete."
+  },
+  {
+    "id": "f02",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "În cuvântul „gheață”, grupul de litere „ghe”:",
+    "options": [
+      "notează trei sunete distincte",
+      "formează un diftong",
+      "formează un hiat",
+      "notează un singur sunet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Grupurile „ghe” și „ghi” notează un singur sunet, [g]. La fel, „che/chi” notează [k]. Literele „h” și „e/i” nu se pronunță separat."
+  },
+  {
+    "id": "f03",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Câte sunete notează litera „x” în cuvântul „examen”?",
+    "options": [
+      "unul singur",
+      "două: [cs]",
+      "două: [gz]",
+      "niciunul"
+    ],
+    "correctIndex": 2,
+    "explanation": "În „examen”, „x” se pronunță [gz]. În alte cuvinte notează [cs]: „taxi”, „excursie”. Litera „x” notează întotdeauna două sunete."
+  },
+  {
+    "id": "f04",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 5,
+    "prompt": "Care dintre următoarele cuvinte conține un diftong?",
+    "options": [
+      "poet",
+      "aer",
+      "seară",
+      "alee"
+    ],
+    "correctIndex": 2,
+    "explanation": "În „seară”, „ea” este diftong: o vocală și o semivocală rostite în aceeași silabă (sea-ră). În „poet”, „aer” și „alee” vocalele alăturate se despart în silabe diferite — hiat."
+  },
+  {
+    "id": "f05",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 5,
+    "prompt": "Cuvântul „leoaică” conține:",
+    "options": [
+      "un diftong",
+      "un triftong",
+      "un hiat",
+      "doar vocale în hiat"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Oai” este triftong: două semivocale și o vocală rostite în aceeași silabă (le-oai-că). Triftongul cere trei sunete vocalice într-o singură silabă."
+  },
+  {
+    "id": "f06",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 5,
+    "prompt": "În cuvântul „poezie”, secvența „oe” formează:",
+    "options": [
+      "un diftong",
+      "un triftong",
+      "un grup de consoane",
+      "un hiat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cele două vocale se rostesc în silabe diferite: po-e-zi-e — hiat. Diftongul ar cere ca ambele să stea în aceeași silabă."
+  },
+  {
+    "id": "f07",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "Câte silabe are cuvântul „aeroport”?",
+    "options": [
+      "patru",
+      "trei",
+      "cinci",
+      "două"
+    ],
+    "correctIndex": 0,
+    "explanation": "a-e-ro-port: patru silabe. Vocalele „a” și „e” alăturate formează hiat, deci intră în silabe diferite."
+  },
+  {
+    "id": "f08",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "Cum se desparte corect în silabe cuvântul „obiect”?",
+    "options": [
+      "o-bi-ect",
+      "ob-iect",
+      "o-biect",
+      "obi-ect"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Ie” formează diftong și rămâne în aceeași silabă: o-biect. O consoană între două vocale trece la silaba următoare."
+  },
+  {
+    "id": "f09",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "Cum se desparte în silabe cuvântul „arbore”?",
+    "options": [
+      "ar-bo-re",
+      "a-rbo-re",
+      "arb-o-re",
+      "ar-bor-e"
+    ],
+    "correctIndex": 0,
+    "explanation": "Când între vocale sunt două consoane, prima rămâne la silaba dinainte și a doua trece la următoarea: ar-bo-re."
+  },
+  {
+    "id": "f10",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "Care este despărțirea corectă a cuvântului „inspector”?",
+    "options": [
+      "ins-pec-tor",
+      "i-nspec-tor",
+      "insp-ec-tor",
+      "in-spec-tor"
+    ],
+    "correctIndex": 3,
+    "explanation": "La trei consoane între vocale, prima rămâne la silaba dinainte și celelalte două trec la următoarea: in-spec-tor. Apoi „ct” se desparte după regula celor două consoane."
+  },
+  {
+    "id": "f11",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 5,
+    "prompt": "Ce fel de sunet este „i” din cuvântul „iarnă”?",
+    "options": [
+      "vocală",
+      "semivocală",
+      "consoană",
+      "nu se pronunță"
+    ],
+    "correctIndex": 1,
+    "explanation": "În „iarnă”, „i” face parte din diftongul „ia” și se sprijină pe vocala „a” — este semivocală. Ar fi vocală dacă ar forma singur o silabă: „i-nel”."
+  },
+  {
+    "id": "f12",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Câte vocale are limba română?",
+    "options": [
+      "cinci",
+      "opt",
+      "zece",
+      "șapte"
+    ],
+    "correctIndex": 3,
+    "explanation": "Limba română are șapte vocale: a, ă, â/î, e, i, o, u. „â” și „î” notează același sunet, scris diferit după poziția din cuvânt."
+  },
+  {
+    "id": "f13",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "În cuvântul „lupi”, litera „i” de la final:",
+    "options": [
+      "este „i” final, care nu formează silabă",
+      "este vocală și formează silabă",
+      "este semivocală și formează diftong",
+      "notează două sunete"
+    ],
+    "correctIndex": 0,
+    "explanation": "La final de cuvânt, după consoană, „i” este șoptit și nu formează silabă: „lupi” are o singură silabă. Se aude plin abia în forma articulată: „lupii” (lu-pii)."
+  },
+  {
+    "id": "f14",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 5,
+    "prompt": "Care cuvânt conține un hiat?",
+    "options": [
+      "deal",
+      "beau",
+      "ideal",
+      "soare"
+    ],
+    "correctIndex": 2,
+    "explanation": "În „ideal”, „e” și „a” se rostesc în silabe diferite: i-de-al — hiat. „Deal” și „soare” conțin diftongi, iar „beau” conține triftongul „eau”."
+  },
+  {
+    "id": "f15",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "Accentul în limba română:",
+    "options": [
+      "cade întotdeauna pe ultima silabă",
+      "este liber: poate cădea pe silabe diferite",
+      "cade întotdeauna pe prima silabă",
+      "cade întotdeauna pe silaba a doua"
+    ],
+    "correctIndex": 1,
+    "explanation": "Accentul românesc este liber (mobil) și uneori deosebește sensuri: „véselă” (adjectiv, bucuroasă) — „vesélă” (vasele de bucătărie), „cópii” (duplicate, de la „copie”) — „copíi” (copiii, de la „copil”)."
+  },
+  {
+    "id": "f16",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Câte litere și câte sunete are cuvântul „chibrit”?",
+    "options": [
+      "7 litere, 7 sunete",
+      "7 litere, 5 sunete",
+      "6 litere, 6 sunete",
+      "7 litere, 6 sunete"
+    ],
+    "correctIndex": 3,
+    "explanation": "În „chibrit”, „i” se aude ca vocală (chi-brit), așa că doar „ch” notează un singur sunet: [k], i, b, r, i, t — 6 sunete."
+  },
+  {
+    "id": "f17",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Câte litere și câte sunete are cuvântul „geam”?",
+    "options": [
+      "4 litere, 3 sunete",
+      "4 litere, 4 sunete",
+      "3 litere, 4 sunete",
+      "4 litere, 2 sunete"
+    ],
+    "correctIndex": 0,
+    "explanation": "Grupul „ge” urmat de vocală notează un singur sunet: [ǧ], a, m — 3 sunete."
+  },
+  {
+    "id": "f18",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Care cuvânt are tot atâtea sunete câte litere?",
+    "options": [
+      "ceas",
+      "taxi",
+      "masă",
+      "gheață"
+    ],
+    "correctIndex": 2,
+    "explanation": "„Masă”: 4 litere, 4 sunete. „Ceas” are 4 litere și 3 sunete, „taxi” 4 litere și 5 sunete, iar „gheață” 6 litere și 4 sunete."
+  },
+  {
+    "id": "f19",
+    "category": "fonetica",
+    "topic": "sunete-si-litere",
+    "grade": 5,
+    "prompt": "Câte litere și câte sunete are cuvântul „xilofon”?",
+    "options": [
+      "7 litere, 7 sunete",
+      "8 litere, 7 sunete",
+      "7 litere, 8 sunete",
+      "7 litere, 6 sunete"
+    ],
+    "correctIndex": 2,
+    "explanation": "Litera „x” notează două sunete, aici [cs], deci sunetele sunt cu unul mai multe decât literele."
+  },
+  {
+    "id": "f20",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 5,
+    "prompt": "Conțin diftong ambele cuvinte din seria:",
+    "options": [
+      "„poet”, „seară”",
+      "„soare”, „mâine”",
+      "„alee”, „iarnă”",
+      "„aer”, „noapte”"
+    ],
+    "correctIndex": 1,
+    "explanation": "Soa-re și mâi-ne au câte un diftong. „Poet” (po-et), „alee” (a-le-e) și „aer” (a-er) conțin hiat. Verifică mereu ambele cuvinte din serie."
+  },
+  {
+    "id": "f21",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 6,
+    "prompt": "Conțin hiat ambele cuvinte din seria:",
+    "options": [
+      "„cais”, „soare”",
+      "„teatru”, „floare”",
+      "„iarnă”, „aer”",
+      "„poezie”, „zoologie”"
+    ],
+    "correctIndex": 3,
+    "explanation": "Po-e-zi-e și zo-o-lo-gi-e au vocale alăturate în silabe diferite. „Soare”, „floare” și „iarnă” conțin diftongi."
+  },
+  {
+    "id": "f22",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 6,
+    "prompt": "Care dintre cuvinte conține un hiat?",
+    "options": [
+      "cooperare",
+      "fiică",
+      "piatră",
+      "iepure"
+    ],
+    "correctIndex": 0,
+    "explanation": "Co-o-pe-ra-re: cei doi „o” cad în silabe diferite, deci sunt în hiat. „Fii-că”, „pia-tră” și „ie-pu-re” conțin diftongi."
+  },
+  {
+    "id": "f23",
+    "category": "fonetica",
+    "topic": "diftong-triftong-hiat",
+    "grade": 6,
+    "prompt": "„Ploaie” conține:",
+    "options": [
+      "un triftong",
+      "un diftong și un hiat",
+      "doi diftongi",
+      "un hiat"
+    ],
+    "correctIndex": 2,
+    "explanation": "Se desparte ploa-ie: „oa” în prima silabă și „ie” în a doua. Triftongul ar cere ca toate cele trei sunete să stea în aceeași silabă, ca în „leoaică”."
+  },
+  {
+    "id": "f24",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "Cum se desparte corect în silabe cuvântul „acru”?",
+    "options": [
+      "ac-ru",
+      "acr-u",
+      "nu se desparte",
+      "a-cru"
+    ],
+    "correctIndex": 3,
+    "explanation": "Când a doua consoană este „r” sau „l”, iar prima este b, c, d, f, g, h, p, t sau v, amândouă trec la silaba următoare: a-cru, co-dru, ta-blă."
+  },
+  {
+    "id": "f25",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 6,
+    "prompt": "Cum se desparte corect în silabe cuvântul „construcție”?",
+    "options": [
+      "con-struc-ți-e",
+      "cons-truc-ți-e",
+      "con-struc-ție",
+      "cons-tru-cți-e"
+    ],
+    "correctIndex": 0,
+    "explanation": "La patru consoane între vocale („nstr”), prima rămâne, celelalte trei trec: con-struc-ți-e. La final, „i” și „e” sunt în hiat."
+  },
+  {
+    "id": "f26",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 5,
+    "prompt": "În care cuvânt accentul cade pe ultima silabă?",
+    "options": [
+      "carte",
+      "frumos",
+      "masă",
+      "pasăre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Se rostește fru-MOS, dar CAR-te, MA-să, PA-să-re. Rostește cuvântul ca și cum ai striga pe cineva: silaba lungită este cea accentuată."
+  },
+  {
+    "id": "f27",
+    "category": "fonetica",
+    "topic": "despartirea-in-silabe",
+    "grade": 6,
+    "prompt": "Cum se desparte corect în silabe cuvântul „somptuos”?",
+    "options": [
+      "som-ptu-os",
+      "somp-tu-os",
+      "sompt-u-os",
+      "somp-tuos"
+    ],
+    "correctIndex": 1,
+    "explanation": "Grupul „mpt” este o excepție: primele două consoane rămân la silaba dinainte. „U” și „o” sunt în hiat, deci se despart."
+  },
+  {
+    "id": "o01",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„Copiii ___ dus la munte.” — forma corectă este:",
+    "options": [
+      "sau",
+      "sa-u",
+      "s-au",
+      "s-a"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pronumele „se” + auxiliarul „au”, rostite împreună: s-au dus. „Sau” este conjuncția care arată alegerea: „ceai sau lapte”."
+  },
+  {
+    "id": "o02",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„Sora ___ mai mică învață la aceeași școală.” — forma corectă este:",
+    "options": [
+      "sa",
+      "s-a",
+      "să",
+      "s-ar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arată posesia: sora sa = sora lui sau a ei. „S-a” apare doar înaintea unui verb: „s-a supărat”."
+  },
+  {
+    "id": "o03",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„___ văzut pe Andrei ieri?” — forma corectă este:",
+    "options": [
+      "Lai",
+      "La-i",
+      "L-ai-i",
+      "L-ai"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pronumele „îl” + auxiliarul „ai”, rostite împreună. Proba: pune altă persoană — „L-am văzut”."
+  },
+  {
+    "id": "o04",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„Nu ___ spus nimeni adevărul.” — forma corectă este:",
+    "options": [
+      "ia",
+      "i-ea",
+      "ea",
+      "i-a"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pronumele „îi” + auxiliarul „a”. „Ia” este verbul „a lua”: „Ia cartea!”, iar „ea” este pronume personal."
+  },
+  {
+    "id": "o05",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„___ umbrela, că plouă!” — forma corectă este:",
+    "options": [
+      "Ia",
+      "I-a",
+      "Ea",
+      "Iea"
+    ],
+    "correctIndex": 0,
+    "explanation": "Este verbul „a lua” la imperativ, un singur cuvânt. Proba: îl poți înlocui cu „prinde” sau „apucă”."
+  },
+  {
+    "id": "o06",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„Toți ___ din clasa noastră au venit.” — forma corectă este:",
+    "options": [
+      "copii",
+      "copiii",
+      "copi",
+      "copii-i"
+    ],
+    "correctIndex": 1,
+    "explanation": "Primul „i” ține de cuvânt, al doilea arată pluralul, al treilea este articolul hotărât. După „toți” substantivul este articulat: toți copiii."
+  },
+  {
+    "id": "o07",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„___ atent la drum!” — forma corectă este:",
+    "options": [
+      "Fi",
+      "Fiii",
+      "Fii",
+      "Fi-i"
+    ],
+    "correctIndex": 2,
+    "explanation": "Imperativul afirmativ al verbului „a fi”, la singular, se scrie cu doi „i”. „Fiii” înseamnă „băieții cuiva”."
+  },
+  {
+    "id": "o08",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 6,
+    "prompt": "„Nu ___ supărat pe mine!” — forma corectă este:",
+    "options": [
+      "fii",
+      "fiii",
+      "fi",
+      "fi-i"
+    ],
+    "correctIndex": 2,
+    "explanation": "Imperativul negativ folosește infinitivul: nu fi, nu face, nu zice. Cu doi „i” se scrie doar forma afirmativă: „Fii calm!”."
+  },
+  {
+    "id": "o09",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 6,
+    "prompt": "„Nu am ___ îndoială.” — forma corectă este:",
+    "options": [
+      "nici o",
+      "nicio",
+      "nici-o",
+      "ni-cio"
+    ],
+    "correctIndex": 1,
+    "explanation": "Adjectivul pronominal negativ se scrie într-un cuvânt: nicio îndoială, niciun motiv. Separat se scrie doar când „nici” e conjuncție: „nici o soră, nici două”."
+  },
+  {
+    "id": "o10",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„S-a oprit ___ sat de munte.” — forma corectă este:",
+    "options": [
+      "într-un",
+      "întrun",
+      "între-un",
+      "în-trun"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prepoziția „întru” și-a pierdut vocala finală, iar cratima îi ține locul: într-un, într-o, dintr-un, printr-o."
+  },
+  {
+    "id": "o11",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„___ cartea înapoi, te rog!” — forma corectă este:",
+    "options": [
+      "Dămi",
+      "Dăm-i",
+      "Dă mi",
+      "Dă-mi"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verbul „dă” + pronumele „mi”, rostite împreună. „Dăm-i” ar însemna „să îi dăm noi”."
+  },
+  {
+    "id": "o12",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 5,
+    "prompt": "„Mâine ___ ploua toată ziua.” — forma corectă este:",
+    "options": [
+      "v-a",
+      "vă",
+      "va",
+      "v-ar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Este auxiliarul viitorului: va ploua. „V-a” conține pronumele „vă”: „v-a spus” (vouă)."
+  },
+  {
+    "id": "o13",
+    "category": "ortografie",
+    "topic": "ortograme",
+    "grade": 7,
+    "prompt": "„Am mers ___ râului.” — forma corectă este:",
+    "options": [
+      "dealungul",
+      "de-a lungul",
+      "de a lungul",
+      "de-alungul"
+    ],
+    "correctIndex": 1,
+    "explanation": "Locuțiunea se scrie cu o singură cratimă, după „de”: de-a lungul, de-a dreptul, de-a latul."
+  },
+  {
+    "id": "o14",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 5,
+    "prompt": "Care enunț este punctat corect?",
+    "options": [
+      "Andrei, deschide fereastra!",
+      "Andrei deschide fereastra, te rog.",
+      "Andrei deschide, fereastra!",
+      "Deschide fereastra Andrei!"
+    ],
+    "correctIndex": 0,
+    "explanation": "Numele strigat este în vocativ și se desparte întotdeauna prin virgulă de restul enunțului, oriunde ar sta. În „Andrei deschide fereastra, te rog”, chemarea nu este despărțită."
+  },
+  {
+    "id": "o15",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 5,
+    "prompt": "Ce semn de punctuație stă la începutul fiecărei replici dintr-un dialog?",
+    "options": [
+      "cratima",
+      "punctul și virgula",
+      "două puncte",
+      "linia de dialog"
+    ],
+    "correctIndex": 3,
+    "explanation": "Linia de dialog este mai lungă decât cratima și arată că vorbește altcineva. Două puncte se pun înaintea replicii, după cuvintele povestitorului."
+  },
+  {
+    "id": "o16",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 6,
+    "prompt": "Între care elemente NU se pune niciodată virgulă?",
+    "options": [
+      "între termenii unei enumerații fără „și”",
+      "între subiect și predicat",
+      "înainte de „dar”",
+      "între vocativ și restul enunțului"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subiectul și predicatul formează un întreg: „Colegii mei din bancă au plecat”, fără virgulă, oricât de lung ar fi subiectul."
+  },
+  {
+    "id": "o17",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 6,
+    "prompt": "Care enunț este punctat corect?",
+    "options": [
+      "A venit, dar n-a stat mult.",
+      "A venit dar, n-a stat mult.",
+      "A venit dar n-a stat mult.",
+      "A venit dar n-a stat, mult."
+    ],
+    "correctIndex": 0,
+    "explanation": "Înaintea conjuncțiilor adversative „dar”, „iar”, „însă”, „ci” se pune virgulă, niciodată după ele."
+  },
+  {
+    "id": "o18",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 6,
+    "prompt": "„Radu, vecinul meu, cântă la chitară.” — ce rol au virgulele?",
+    "options": [
+      "izolează un vocativ",
+      "despart termenii unei enumerații",
+      "despart două propoziții",
+      "izolează o apoziție"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Vecinul meu” explică cine este Radu — apoziție, izolată prin virgule. Radu nu este strigat, deci nu e vocativ."
+  },
+  {
+    "id": "o19",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 5,
+    "prompt": "„Am cumpărat mere, pere și prune.” — ce rol are virgula?",
+    "options": [
+      "izolează o explicație",
+      "marchează o chemare",
+      "desparte termenii unei enumerații",
+      "desparte subiectul de predicat"
+    ],
+    "correctIndex": 2,
+    "explanation": "Merele, perele și prunele sunt înșirate. Între ultimii doi termeni, „și” ține locul virgulei."
+  },
+  {
+    "id": "o20",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 6,
+    "prompt": "„Aș vrea să-ți spun, dar...” — ce rol au punctele de suspensie?",
+    "options": [
+      "arată că gândul a rămas neterminat",
+      "anunță o enumerare",
+      "marchează o întrebare",
+      "încheie o explicație completă"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vorbitorul se oprește înainte să-și termine ideea, din ezitare sau emoție. La examen, spune și ce stare sugerează întreruperea."
+  },
+  {
+    "id": "o21",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 6,
+    "prompt": "Am recitit „Amintiri din copilărie”. — ce rol au ghilimelele?",
+    "options": [
+      "redau o replică",
+      "arată ironia",
+      "semnalează un cuvânt greșit",
+      "marchează titlul unei opere"
+    ],
+    "correctIndex": 3,
+    "explanation": "Titlul unei opere citate într-un enunț se pune între ghilimele. Ele mai pot marca un citat sau un cuvânt folosit ironic."
+  },
+  {
+    "id": "o22",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 6,
+    "prompt": "Mama a spus: „Vino mai repede!” — ce rol au cele două puncte?",
+    "options": [
+      "introduc o enumerare",
+      "introduc o explicație",
+      "anunță vorbirea directă",
+      "arată o pauză lungă"
+    ],
+    "correctIndex": 2,
+    "explanation": "După un verb de declarație („a spus”, „a întrebat”), două puncte anunță cuvintele exacte ale cuiva."
+  },
+  {
+    "id": "o23",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 7,
+    "prompt": "În „mi-a spus”, cratima arată:",
+    "options": [
+      "despărțirea în silabe",
+      "rostirea împreună a două cuvinte",
+      "legătura dintre părțile unui cuvânt compus",
+      "lipsa unui sunet din rostirea unui singur cuvânt"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Mi” și „a” sunt două cuvinte rostite într-o singură silabă. Această explicație, în aceste cuvinte, este cea cerută la examen."
+  },
+  {
+    "id": "o24",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 5,
+    "prompt": "Care scriere este corectă?",
+    "options": [
+      "Am înotat în Marea neagră.",
+      "Am înotat în Marea Neagră.",
+      "Am înotat în marea Neagră.",
+      "Am înotat în marea neagră."
+    ],
+    "correctIndex": 1,
+    "explanation": "Numele geografice compuse se scriu cu majusculă la toate cuvintele importante: Marea Neagră, Munții Carpați, Delta Dunării."
+  },
+  {
+    "id": "o25",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 6,
+    "prompt": "„Fata ___ i-am dat cartea este colega mea.” — forma corectă este:",
+    "options": [
+      "cărei",
+      "căruia",
+      "căreia",
+      "care"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pronumele relativ stă în dativ și se acordă cu „fata”: feminin singular, „căreia”. „Cărei” se folosește doar lângă un substantiv: „cărei fete?”."
+  },
+  {
+    "id": "o26",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 6,
+    "prompt": "„Elevii ___ le-am vorbit au înțeles.” — forma corectă este:",
+    "options": [
+      "căror",
+      "căruia",
+      "care",
+      "cărora"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dativ plural: elevii cărora le-am vorbit. „Care le-am vorbit” este greșeala cea mai frecventă din vorbirea zilnică."
+  },
+  {
+    "id": "o27",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 6,
+    "prompt": "„Cartea ___ am citit-o m-a impresionat.” — forma corectă este:",
+    "options": [
+      "pe care",
+      "care",
+      "cu care",
+      "ce care"
+    ],
+    "correctIndex": 0,
+    "explanation": "Relativul este complement direct în subordonată („am citit cartea”), deci are nevoie de „pe”: cartea pe care am citit-o."
+  },
+  {
+    "id": "o28",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 7,
+    "prompt": "„Ana vrea să ___ succes.” — forma corectă este:",
+    "options": [
+      "aibe",
+      "aibă",
+      "aivă",
+      "are"
+    ],
+    "correctIndex": 1,
+    "explanation": "Conjunctivul verbului „a avea”, persoana a III-a, este „să aibă”, la singular și la plural."
+  },
+  {
+    "id": "o29",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 6,
+    "prompt": "„Mirosul ___ proaspete umple casa.” — forma corectă este:",
+    "options": [
+      "pâinii",
+      "pâinei",
+      "pâini",
+      "pâinei-i"
+    ],
+    "correctIndex": 0,
+    "explanation": "Genitivul singular feminin se formează de la plural: două pâini — pâinii. La fel: două inimi — inimii, două cărți — cărții."
+  },
+  {
+    "id": "o30",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 6,
+    "prompt": "„Copiii ___ prin curte.” — forma corectă este:",
+    "options": [
+      "alergă",
+      "alerg",
+      "aleargă",
+      "alerga"
+    ],
+    "correctIndex": 2,
+    "explanation": "La prezent, persoana a III-a, „a alerga” are „ea” în rădăcină: el aleargă, ei aleargă."
+  },
+  {
+    "id": "o31",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 5,
+    "prompt": "„Au venit doi ___ în vizită.” — forma corectă este:",
+    "options": [
+      "miniștrii",
+      "ministri",
+      "ministrii",
+      "miniștri"
+    ],
+    "correctIndex": 3,
+    "explanation": "Plural nearticulat: doi miniștri. Cu doi „i” apare doar forma articulată: „miniștrii au plecat”."
+  },
+  {
+    "id": "o32",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 6,
+    "prompt": "„Toți ___ echipei au fost prezenți.” — forma corectă este:",
+    "options": [
+      "membrii",
+      "membri",
+      "membriii",
+      "membrei"
+    ],
+    "correctIndex": 0,
+    "explanation": "După „toți”, substantivul este articulat: toți membrii. Nearticulat ar fi „doi membri”."
+  },
+  {
+    "id": "o33",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 7,
+    "prompt": "Care enunț este corect?",
+    "options": [
+      "Unul dintre elevi au întârziat.",
+      "Unul dintre elev a întârziat.",
+      "Unul dintre elevi a întârziat.",
+      "Unii dintre elevi a întârziat."
+    ],
+    "correctIndex": 2,
+    "explanation": "Subiectul este „unul”, la singular, deci și verbul stă la singular. „Elevi” nu dă acordul, chiar dacă e mai aproape de verb."
+  },
+  {
+    "id": "o34",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 7,
+    "prompt": "„Echipa de fotbaliști ___ meciul.” — forma corectă este:",
+    "options": [
+      "au câștigat",
+      "am câștigat",
+      "ai câștigat",
+      "a câștigat"
+    ],
+    "correctIndex": 3,
+    "explanation": "Verbul se acordă cu subiectul „echipa”, la singular, nu cu „fotbaliști”."
+  },
+  {
+    "id": "o35",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 7,
+    "prompt": "Care enunț este corect?",
+    "options": [
+      "Am decât zece lei.",
+      "Nu am decât zece lei.",
+      "Am decât doar zece lei.",
+      "Nu am decât numai zece lei."
+    ],
+    "correctIndex": 1,
+    "explanation": "„Decât” cere un verb la forma negativă. În propoziția afirmativă se folosește „doar” sau „numai”: „Am doar zece lei”."
+  },
+  {
+    "id": "o36",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 8,
+    "prompt": "„___ elev, am învățat să fiu ordonat.” — forma corectă este:",
+    "options": [
+      "Ca și",
+      "Ca",
+      "Ca și un",
+      "Decât"
+    ],
+    "correctIndex": 1,
+    "explanation": "„Ca” înseamnă aici „în calitate de”. Adaosul lui „și” este o greșeală de exprimare; „ca și” este corect doar în comparații."
+  },
+  {
+    "id": "o37",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 7,
+    "prompt": "„Dimineața am lucrat în grădină; seara, am citit până târziu.” — ce rol are semnul „;”?",
+    "options": [
+      "desparte două propoziții cu idei de sine stătătoare",
+      "anunță o enumerație",
+      "izolează o apoziție",
+      "marchează vorbirea directă"
+    ],
+    "correctIndex": 0,
+    "explanation": "Punctul și virgula arată o pauză mai mare decât virgula și mai mică decât punctul."
+  },
+  {
+    "id": "o38",
+    "category": "ortografie",
+    "topic": "punctuatia",
+    "grade": 8,
+    "prompt": "„Filmul, trebuie să recunosc, m-a surprins.” — ce rol au virgulele?",
+    "options": [
+      "izolează o apoziție",
+      "izolează un vocativ",
+      "despart termenii unei enumerații",
+      "izolează o construcție incidentă"
+    ],
+    "correctIndex": 3,
+    "explanation": "„Trebuie să recunosc” este un comentariu al vorbitorului și poate fi scos din enunț."
+  },
+  {
+    "id": "o39",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 7,
+    "prompt": "„Ana ___ și-a recunoscut greșeala.” — forma corectă este:",
+    "options": [
+      "însuși",
+      "însămi",
+      "însăși",
+      "înșiși"
+    ],
+    "correctIndex": 2,
+    "explanation": "Adjectivul de întărire se acordă cu „Ana”: persoana a III-a, feminin, singular."
+  },
+  {
+    "id": "o40",
+    "category": "ortografie",
+    "topic": "forme-corecte",
+    "grade": 7,
+    "prompt": "„Noi ___ am construit adăpostul, a spus Radu, arătând spre frații lui.” — forma corectă este:",
+    "options": [
+      "înșivă",
+      "înșiși",
+      "înșine",
+      "însumi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Persoana I plural, masculin: noi înșine. La feminin: noi însene."
+  },
+  {
+    "id": "t01",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "Cum se numește vocea care povestește întâmplările într-un text narativ?",
+    "options": [
+      "autor",
+      "personaj principal",
+      "cititor",
+      "narator"
+    ],
+    "correctIndex": 3,
+    "explanation": "Naratorul există doar în text. Autorul este omul real care a scris cartea — la examen, confuzia dintre ei costă puncte."
+  },
+  {
+    "id": "t02",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "Autorul unui text este:",
+    "options": [
+      "persoana reală care l-a scris",
+      "vocea care povestește întâmplările",
+      "cel mai important personaj",
+      "persoana care citește textul"
+    ],
+    "correctIndex": 0,
+    "explanation": "Autorul semnează opera și trăiește în afara ei. Întâmplările sunt povestite de narator, o voce creată de autor."
+  },
+  {
+    "id": "t03",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 6,
+    "prompt": "„Am intrat în curte și m-am oprit lângă fântână.” — naratorul povestește:",
+    "options": [
+      "la persoana a II-a",
+      "la persoana a III-a",
+      "la persoana I",
+      "fără persoană precizată"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mărcile sunt verbele „am intrat”, „m-am oprit”. Un narator la persoana I ia de obicei parte la întâmplări, deci este și personaj."
+  },
+  {
+    "id": "t04",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "„Casa era mică, cu ferestre albastre și pridvor larg.” — ce mod de expunere este folosit?",
+    "options": [
+      "narațiunea",
+      "dialogul",
+      "descrierea",
+      "monologul"
+    ],
+    "correctIndex": 2,
+    "explanation": "Se prezintă însușirile unui loc: domină substantivele, adjectivele și verbele la imperfect — descriere."
+  },
+  {
+    "id": "t05",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "„A luat cheia, a deschis poarta și a fugit.” — ce mod de expunere este folosit?",
+    "options": [
+      "descrierea",
+      "dialogul",
+      "monologul",
+      "narațiunea"
+    ],
+    "correctIndex": 3,
+    "explanation": "Acțiunile se succed în timp, iar verbele la perfect compus duc povestea înainte — narațiune."
+  },
+  {
+    "id": "t06",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "Care este ordinea momentelor subiectului?",
+    "options": [
+      "intriga, expozițiunea, desfășurarea acțiunii, punctul culminant, deznodământul",
+      "expozițiunea, intriga, desfășurarea acțiunii, punctul culminant, deznodământul",
+      "expozițiunea, desfășurarea acțiunii, intriga, deznodământul, punctul culminant",
+      "expozițiunea, intriga, punctul culminant, desfășurarea acțiunii, deznodământul"
+    ],
+    "correctIndex": 1,
+    "explanation": "Întâi afli unde, când și cine (expozițiunea), apoi ce tulbură liniștea (intriga), ce urmează, momentul de maximă tensiune și finalul."
+  },
+  {
+    "id": "t07",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "Intriga este momentul în care:",
+    "options": [
+      "apare întâmplarea ce declanșează acțiunea",
+      "tensiunea atinge punctul cel mai înalt",
+      "sunt prezentate locul, timpul și personajele",
+      "se află cum se încheie întâmplările"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fără intrigă nu ar exista poveste: ea strică echilibrul din expozițiune și pune personajele în mișcare."
+  },
+  {
+    "id": "t08",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 6,
+    "prompt": "„Nicu și-a rupt pâinea în două și i-a întins jumătate străinului.” — trăsătura personajului reiese:",
+    "options": [
+      "direct, din spusele naratorului",
+      "indirect, din faptele lui",
+      "direct, din spusele altui personaj",
+      "din autocaracterizare"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nimeni nu spune „Nicu era generos”: tu înțelegi asta din ce face. Este caracterizare indirectă, prin fapte."
+  },
+  {
+    "id": "t09",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 6,
+    "prompt": "„— Nicu e cel mai cinstit om din sat, a zis bunicul.” — personajul este caracterizat:",
+    "options": [
+      "direct, de narator",
+      "indirect, prin fapte",
+      "indirect, prin limbaj",
+      "direct, de alt personaj"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trăsătura este numită pe față („cinstit”), iar cel care o numește este bunicul, un personaj — caracterizare directă."
+  },
+  {
+    "id": "t10",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 5,
+    "prompt": "„Seara, la marginea pădurii, s-a aprins un foc.” — „la marginea pădurii” este:",
+    "options": [
+      "un indice spațial",
+      "un indice temporal",
+      "un personaj",
+      "un mod de expunere"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arată unde se petrece întâmplarea — indice spațial. Indicele temporal din enunț este „seara”."
+  },
+  {
+    "id": "t11",
+    "category": "text",
+    "topic": "textul-narativ",
+    "grade": 7,
+    "prompt": "Ce specie literară este un text epic scurt, cu un singur episod și puține personaje?",
+    "options": [
+      "romanul",
+      "balada",
+      "schița",
+      "basmul"
+    ],
+    "correctIndex": 2,
+    "explanation": "Schița surprinde un singur moment din viața personajelor. Romanul are mai multe fire narative, balada este în versuri, iar basmul are elemente supranaturale."
+  },
+  {
+    "id": "t12",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 5,
+    "prompt": "„Vântul șoptește printre ramuri.” — ce figură de stil recunoști?",
+    "options": [
+      "comparație",
+      "enumerație",
+      "personificare",
+      "repetiție"
+    ],
+    "correctIndex": 2,
+    "explanation": "Vântul primește o acțiune omenească: șoptește — personificare."
+  },
+  {
+    "id": "t13",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 5,
+    "prompt": "„Norii pluteau ca niște corăbii.” — ce figură de stil recunoști în „ca niște corăbii”?",
+    "options": [
+      "personificare",
+      "comparație",
+      "enumerație",
+      "hiperbolă"
+    ],
+    "correctIndex": 1,
+    "explanation": "Doi termeni, „norii” și „corăbii”, sunt apropiați prin cuvântul „ca”."
+  },
+  {
+    "id": "t14",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 5,
+    "prompt": "„o liniște adâncă și rece” — ce figură de stil formează cuvintele „adâncă” și „rece”?",
+    "options": [
+      "comparație",
+      "personificare",
+      "repetiție",
+      "epitet dublu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Două adjective dau substantivului „liniște” însușiri neobișnuite, expresive — epitet dublu."
+  },
+  {
+    "id": "t15",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 5,
+    "prompt": "„Cădeau frunze, castane, crengi, stropi de ploaie.” — ce figură de stil recunoști?",
+    "options": [
+      "enumerație",
+      "comparație",
+      "personificare",
+      "hiperbolă"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mai mulți termeni de același fel sunt înșirați pentru a crea o imagine bogată — enumerație."
+  },
+  {
+    "id": "t16",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 6,
+    "prompt": "„Striga de se cutremurau munții.” — ce figură de stil recunoști?",
+    "options": [
+      "comparație",
+      "enumerație",
+      "repetiție",
+      "hiperbolă"
+    ],
+    "correctIndex": 3,
+    "explanation": "Puterea strigătului este exagerată intenționat, ca să impresioneze — hiperbolă."
+  },
+  {
+    "id": "t17",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 7,
+    "prompt": "„Toamna, pictor desculț, trecea prin livadă.” — ce figură de stil este „pictor desculț”, pus în locul toamnei?",
+    "options": [
+      "comparație",
+      "metaforă",
+      "repetiție",
+      "enumerație"
+    ],
+    "correctIndex": 1,
+    "explanation": "Toamna este numită „pictor desculț” fără niciun cuvânt de comparație: metaforă."
+  },
+  {
+    "id": "t18",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 5,
+    "prompt": "Cum se numește un rând dintr-o poezie?",
+    "options": [
+      "strofă",
+      "rimă",
+      "vers",
+      "măsură"
+    ],
+    "correctIndex": 2,
+    "explanation": "Versul este rândul, strofa este grupul de versuri, rima este potrivirea sunetelor de la final, iar măsura numărul de silabe."
+  },
+  {
+    "id": "t19",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 5,
+    "prompt": "Cum se numește strofa alcătuită din patru versuri?",
+    "options": [
+      "catren",
+      "terțet",
+      "distih",
+      "monovers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distihul are două versuri, terțetul trei, catrenul patru, iar monoversul unul singur."
+  },
+  {
+    "id": "t20",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 6,
+    "prompt": "Dacă primul vers rimează cu al treilea și al doilea cu al patrulea, rima este:",
+    "options": [
+      "împerecheată",
+      "îmbrățișată",
+      "încrucișată",
+      "albă"
+    ],
+    "correctIndex": 2,
+    "explanation": "Schema este a-b-a-b — rimă încrucișată. Împerecheată este a-a-b-b, iar îmbrățișată a-b-b-a."
+  },
+  {
+    "id": "t21",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 6,
+    "prompt": "Măsura unui vers înseamnă:",
+    "options": [
+      "numărul cuvintelor lui",
+      "numărul silabelor lui",
+      "potrivirea sunetelor finale",
+      "numărul versurilor din strofă"
+    ],
+    "correctIndex": 1,
+    "explanation": "Se numără silabele, așa cum se rostesc. Potrivirea sunetelor finale este rima."
+  },
+  {
+    "id": "t22",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 6,
+    "prompt": "Cum se numește vocea care exprimă sentimentele într-o poezie?",
+    "options": [
+      "naratorul",
+      "autorul",
+      "personajul",
+      "eul liric"
+    ],
+    "correctIndex": 3,
+    "explanation": "În textul liric vorbește eul liric. Naratorul povestește întâmplări și aparține textului narativ."
+  },
+  {
+    "id": "t23",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 7,
+    "prompt": "Care vers conține o marcă a prezenței eului liric?",
+    "options": [
+      "Mi-e dor de codrul verde",
+      "Codrul doarme sub zăpadă",
+      "Luna trece peste sat",
+      "Frunzele cad pe alee"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pronumele de persoana I „mi” arată că eul liric vorbește despre sine. Mărcile sunt pronumele, adjectivele posesive și verbele de persoana I."
+  },
+  {
+    "id": "t24",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 5,
+    "prompt": "Care dintre următoarele este un text nonliterar?",
+    "options": [
+      "un basm",
+      "o poezie",
+      "un articol de enciclopedie",
+      "o schiță"
+    ],
+    "correctIndex": 2,
+    "explanation": "Articolul de enciclopedie informează cu date exacte. Celelalte sunt texte literare: pornesc de la imaginație și urmăresc să emoționeze."
+  },
+  {
+    "id": "t25",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 6,
+    "prompt": "„Înghețul crapă stânca deoarece apa își mărește volumul când devine gheață.” — tiparul textual este:",
+    "options": [
+      "narativ",
+      "dialogat",
+      "descriptiv",
+      "explicativ"
+    ],
+    "correctIndex": 3,
+    "explanation": "Textul răspunde la întrebarea „de ce?” și leagă o cauză de un efect prin „deoarece” — tipar explicativ."
+  },
+  {
+    "id": "t26",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 8,
+    "prompt": "„Cred că lectura ne ajută. În primul rând, ne îmbogățește vocabularul.” — tiparul textual este:",
+    "options": [
+      "argumentativ",
+      "narativ",
+      "descriptiv",
+      "dialogat"
+    ],
+    "correctIndex": 0,
+    "explanation": "Există o opinie („cred că”) și un argument introdus printr-un conector („în primul rând”) — tipar argumentativ."
+  },
+  {
+    "id": "t27",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 8,
+    "prompt": "Cum se numește opinia pe care o susții într-un text argumentativ?",
+    "options": [
+      "exemplu",
+      "teză",
+      "conector",
+      "rezumat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Teza este părerea de la care pornești. Argumentele o susțin, exemplele le ilustrează, iar concluzia o întărește."
+  },
+  {
+    "id": "t28",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 8,
+    "prompt": "În textul argumentativ, cuvinte ca „deoarece”, „în primul rând”, „așadar” sunt:",
+    "options": [
+      "figuri de stil",
+      "indici spațiali",
+      "didascalii",
+      "conectori"
+    ],
+    "correctIndex": 3,
+    "explanation": "Leagă ideile între ele și arată ordinea și logica lor. La compunere, conectorii te ajută să obții punctul pentru coerență."
+  },
+  {
+    "id": "t29",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 5,
+    "prompt": "„Prietenia”, „copilăria” și „natura” pot fi, într-un text:",
+    "options": [
+      "teme",
+      "figuri de stil",
+      "indici temporali",
+      "moduri de expunere"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tema este aspectul general despre care vorbește textul și se numește prin unul sau două cuvinte. Mesajul este ceea ce transmite textul despre temă."
+  },
+  {
+    "id": "t30",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 6,
+    "prompt": "Ideea principală a unui fragment este:",
+    "options": [
+      "prima propoziție a fragmentului",
+      "ce spune esențial fragmentul, pe scurt",
+      "cea mai lungă propoziție din fragment",
+      "titlul întregului text"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ideea principală se formulează cu propriile cuvinte. Dacă o elimini, fragmentul își pierde sensul."
+  },
+  {
+    "id": "t31",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 7,
+    "prompt": "În textul dramatic, indicațiile autorului despre gesturi, decor și ton se numesc:",
+    "options": [
+      "replici",
+      "acte",
+      "didascalii",
+      "strofe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Didascaliile stau de obicei în paranteze sau cu litere înclinate și nu se rostesc pe scenă."
+  },
+  {
+    "id": "t32",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 7,
+    "prompt": "Un text dramatic este scris, în primul rând, pentru a fi:",
+    "options": [
+      "recitat ca poezie",
+      "jucat pe scenă",
+      "citit la știri",
+      "memorat pe strofe"
+    ],
+    "correctIndex": 1,
+    "explanation": "Este alcătuit din replici și didascalii, împărțit în acte și scene, și prinde viață în spectacol."
+  },
+  {
+    "id": "t33",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 6,
+    "prompt": "Un orar, un tabel și o hartă sunt:",
+    "options": [
+      "texte discontinue",
+      "texte dramatice",
+      "texte literare",
+      "texte lirice"
+    ],
+    "correctIndex": 0,
+    "explanation": "Informația nu este așezată în fraze legate, ci în coloane, simboluri sau desene. Le citești căutând, nu de la cap la coadă."
+  },
+  {
+    "id": "t34",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 7,
+    "prompt": "Ce NU trebuie să apară într-un rezumat?",
+    "options": [
+      "întâmplările importante",
+      "personajele principale",
+      "replici reproduse în vorbire directă",
+      "ordinea în care se petrec faptele"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rezumatul transformă dialogul în vorbire indirectă, se scrie la persoana a III-a și nu conține păreri sau citate."
+  },
+  {
+    "id": "t35",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 6,
+    "prompt": "„Vâjâie vântul prin văi vechi.” — repetarea sunetului „v” este:",
+    "options": [
+      "o comparație",
+      "o hiperbolă",
+      "o aliterație",
+      "o antiteză"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aliterația repetă aceleași sunete ca să imite sau să sugereze ceva: aici, șuieratul vântului."
+  },
+  {
+    "id": "t36",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 6,
+    "prompt": "„Plouă, plouă, plouă peste sat.” — ce figură de stil recunoști?",
+    "options": [
+      "repetiție",
+      "enumerație",
+      "antiteză",
+      "hiperbolă"
+    ],
+    "correctIndex": 0,
+    "explanation": "Același cuvânt este reluat, ca să se simtă că ploaia nu se mai oprește. Enumerația înșiră termeni diferiți."
+  },
+  {
+    "id": "t37",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 7,
+    "prompt": "„Unul avea tot, celălalt nu avea nimic.” — ce figură de stil recunoști?",
+    "options": [
+      "comparație",
+      "antiteză",
+      "aliterație",
+      "personificare"
+    ],
+    "correctIndex": 1,
+    "explanation": "Două situații opuse sunt puse față în față: „tot” și „nimic”."
+  },
+  {
+    "id": "t38",
+    "category": "text",
+    "topic": "textul-liric",
+    "grade": 7,
+    "prompt": "În care exemplu recunoști o antiteză?",
+    "options": [
+      "Gerul mușca din obraji.",
+      "Casa era caldă ca un cuib.",
+      "Ger, vânt, zăpadă, întuneric.",
+      "Afară era ger, înăuntru era vară."
+    ],
+    "correctIndex": 3,
+    "explanation": "„Ger” și „vară”, „afară” și „înăuntru” se opun. Celelalte exemple sunt personificare, comparație și enumerație."
+  },
+  {
+    "id": "t39",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 6,
+    "prompt": "„— De când pictați? — De la șase ani. — Ce v-a învățat pictura? — Răbdarea.” — fragmentul este, cel mai probabil, dintr-un:",
+    "options": [
+      "basm",
+      "articol de dicționar",
+      "interviu",
+      "jurnal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cineva pune întrebări despre viața și munca altcuiva: interviul este un text dialogat nonliterar."
+  },
+  {
+    "id": "t40",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 5,
+    "prompt": "Ce apare într-o scrisoare, dar nu este nevoie să apară într-un jurnal?",
+    "options": [
+      "data",
+      "persoana I",
+      "povestirea unor întâmplări",
+      "formula de adresare"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scrisoarea are un destinatar („Dragă Ioana,”). Jurnalul este scris pentru sine."
+  },
+  {
+    "id": "t41",
+    "category": "text",
+    "topic": "tipare-textuale",
+    "grade": 6,
+    "prompt": "„— Vin mâine, a spus Dan.” — în vorbire indirectă, enunțul devine:",
+    "options": [
+      "Dan a spus că vine a doua zi.",
+      "Dan a spus: „Vin mâine.”",
+      "Dan a spus că vin mâine.",
+      "Vin mâine, spune Dan."
+    ],
+    "correctIndex": 0,
+    "explanation": "Apare „că”, verbul trece la persoana a III-a, iar „mâine” devine „a doua zi”."
+  }
+]

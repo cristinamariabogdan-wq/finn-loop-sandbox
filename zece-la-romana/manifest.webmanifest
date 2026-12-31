@@ -1,0 +1,17 @@
+{
+  "name": "Zece la română",
+  "short_name": "Zece",
+  "description": "Antrenament pentru Evaluarea Națională la limba română.",
+  "lang": "ro",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfdff",
+  "theme_color": "#23418f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

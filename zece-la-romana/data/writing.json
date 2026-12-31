@@ -1,0 +1,269 @@
+[
+  {
+    "id": "sc-tipar",
+    "title": "O trăsătură a tiparului textual",
+    "itemLabel": "ca itemul 6 din Partea I",
+    "source": {
+      "model": "model-1",
+      "texts": [
+        0
+      ]
+    },
+    "item": {
+      "id": "sc-tipar-1",
+      "type": "open",
+      "points": 6,
+      "minSentences": 2,
+      "prompt": "Precizează, în minimum două enunțuri, o trăsătură a tiparului textual narativ, identificată în textul „Zmeul lui Matei”, ilustrând-o cu o secvență relevantă.",
+      "criteria": [
+        {
+          "label": "Ai numit o trăsătură a tiparului narativ",
+          "points": 2
+        },
+        {
+          "label": "Ai ilustrat-o cu o secvență potrivită din text",
+          "points": 2
+        },
+        {
+          "label": "Ortografie și punctuație: cel mult o greșeală",
+          "points": 1
+        },
+        {
+          "label": "Ai scris minimum două enunțuri",
+          "points": 1
+        }
+      ],
+      "model": "O trăsătură a tiparului textual narativ este prezența unui narator care povestește întâmplările la persoana a III-a. Aceasta se observă în secvența „Matei a alergat prin iarba udă, cu zmeul după el”, unde naratorul relatează fapta personajului."
+    },
+    "steps": [
+      "O trăsătură a tiparului textual narativ este...",
+      "Aceasta se observă în secvența „...”, unde..."
+    ],
+    "lesson": "tipare-textuale"
+  },
+  {
+    "id": "sc-compara",
+    "title": "Compararea a două texte",
+    "itemLabel": "ca itemul 7 din Partea I",
+    "source": {
+      "model": "model-1",
+      "texts": [
+        0,
+        1
+      ]
+    },
+    "item": {
+      "id": "sc-compara-1",
+      "type": "open",
+      "points": 6,
+      "minWords": 30,
+      "prompt": "Compară, în minimum 30 de cuvinte, felul în care este prezentată înălțarea zmeielor în cele două texte, valorificând câte o secvență relevantă din fiecare text.",
+      "criteria": [
+        {
+          "label": "Ai precizat o asemănare sau o deosebire",
+          "points": 2
+        },
+        {
+          "label": "Ai prezentat textul A, cu o secvență potrivită",
+          "points": 1
+        },
+        {
+          "label": "Ai prezentat textul B, cu o secvență potrivită",
+          "points": 1
+        },
+        {
+          "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+          "points": 1,
+          "gated": true
+        },
+        {
+          "label": "Ai scris minimum 30 de cuvinte",
+          "points": 1,
+          "auto": "words",
+          "gated": true
+        }
+      ],
+      "model": "Între cele două texte există o deosebire. În textul A, înălțarea zmeului este o clipă trăită alături de bunic: „au ținut zmeul împreună, fără să spună nimic”. În textul B, ea devine un concurs public, în care „zmeul care rezistă cel mai mult timp în aer primește premiul publicului”."
+    },
+    "steps": [
+      "Între cele două texte există o asemănare / o deosebire.",
+      "În textul A, ... , așa cum reiese din secvența „...”.",
+      "În textul B, în schimb, ... „...”."
+    ],
+    "lesson": "tipare-textuale"
+  },
+  {
+    "id": "sc-motiveaza",
+    "title": "Un răspuns motivat",
+    "itemLabel": "ca itemul 8 din Partea I",
+    "source": {
+      "model": "model-2",
+      "texts": [
+        1
+      ]
+    },
+    "item": {
+      "id": "sc-motiveaza-1",
+      "type": "open",
+      "points": 6,
+      "minWords": 50,
+      "maxWords": 100,
+      "prompt": "Crezi că un club de lectură îi poate face pe elevi să citească mai mult? Motivează, în 50-100 de cuvinte, răspunsul la întrebarea dată, valorificând textul „Clubul de lectură”.",
+      "criteria": [
+        {
+          "label": "Ai răspuns la întrebare",
+          "points": 1
+        },
+        {
+          "label": "Ai motivat răspunsul",
+          "points": 1
+        },
+        {
+          "label": "Ai valorificat textul",
+          "points": 2,
+          "partial": true
+        },
+        {
+          "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+          "points": 1,
+          "gated": true
+        },
+        {
+          "label": "Te-ai încadrat în 50-100 de cuvinte",
+          "points": 1,
+          "auto": "words",
+          "gated": true
+        }
+      ],
+      "model": "Consider că un club de lectură îi poate face pe elevi să citească mai mult, deoarece lectura devine o activitate împărtășită cu prietenii. Potrivit textului, cartea discutată este „aleasă prin vot de participanți”, așa că fiecare are un cuvânt de spus și este curios să afle continuarea. În plus, întâlnirile au loc în fiecare joi, iar un obicei păstrat săptămână de săptămână se transformă ușor în plăcere. Prin urmare, clubul poate apropia de cărți chiar și un elev care citește rar."
+    },
+    "steps": [
+      "Consider că..., deoarece...",
+      "Potrivit textului, „...”, ceea ce arată că...",
+      "În plus, ...",
+      "Prin urmare, ..."
+    ],
+    "lesson": "tipare-textuale"
+  },
+  {
+    "id": "sc-asociaza",
+    "title": "Asocierea cu un text citit",
+    "itemLabel": "ca itemul 9 din Partea I",
+    "source": {
+      "model": "model-2",
+      "texts": [
+        0
+      ]
+    },
+    "item": {
+      "id": "sc-asociaza-1",
+      "type": "open",
+      "points": 6,
+      "minWords": 50,
+      "maxWords": 100,
+      "prompt": "Asociază textul „Cartea cu colțul îndoit” cu un text literar studiat la clasă sau citit ca lectură suplimentară, prezentând, în 50-100 de cuvinte, o valoare comună, prin referire la câte o secvență relevantă din fiecare text.",
+      "criteria": [
+        {
+          "label": "Ai numit o valoare din textul dat",
+          "points": 1
+        },
+        {
+          "label": "Ai precizat titlul și autorul unui text literar potrivit",
+          "points": 1
+        },
+        {
+          "label": "Ai prezentat valoarea comună, cu câte o secvență din fiecare text",
+          "points": 2,
+          "partial": true
+        },
+        {
+          "label": "Exprimare, ortografie, punctuație: cel mult o greșeală",
+          "points": 1,
+          "gated": true
+        },
+        {
+          "label": "Te-ai încadrat în 50-100 de cuvinte",
+          "points": 1,
+          "auto": "words",
+          "gated": true
+        }
+      ],
+      "model": "O valoare comună textului „Cartea cu colțul îndoit” și romanului „Matilda” de Roald Dahl este dragostea pentru lectură. Ana este atât de absorbită de poveste, încât nu observă că „afară începuse să ningă”. În mod asemănător, Matilda merge singură, de foarte mică, la bibliotecă și citește, una după alta, cărțile recomandate de bibliotecară. Pentru amândouă, biblioteca este un loc sigur, iar cărțile le deschid o lume mai mare decât cea de acasă."
+    },
+    "steps": [
+      "O valoare comună textului „...” și ... de ... este...",
+      "În textul dat, ... „...”.",
+      "În mod asemănător, în ..., ...",
+      "Pentru amândoi / amândouă, ..."
+    ],
+    "lesson": "textul-narativ"
+  },
+  {
+    "id": "sc-zmeul",
+    "title": "Compunere: „Zmeul lui Matei”",
+    "itemLabel": "ca Subiectul al II-lea",
+    "source": {
+      "model": "model-1",
+      "texts": [
+        0
+      ]
+    },
+    "item": {
+      "id": "sc-zmeul-1",
+      "type": "essay",
+      "points": 20,
+      "minWords": 150,
+      "kind": "narativ",
+      "prompt": "Scrie un text de minimum 150 de cuvinte, în care să prezinți o semnificație sau un mesaj al textului „Zmeul lui Matei”.",
+      "bullets": [
+        "precizează mesajul textului, prin referire la temă",
+        "prezintă două elemente specifice textului narativ prin care se construiește mesajul",
+        "interpretează două secvențe din text, relevante pentru mesaj",
+        "menționează o emoție sau un sentiment al unui personaj și justifică-ți alegerea"
+      ],
+      "model": "Textul „Zmeul lui Matei” are ca temă copilăria și transmite mesajul că bucuriile mari se nasc atunci când cineva drag ne este alături.\n\nUn prim element specific textului narativ este relația dintre personaje. Bunicul vorbește puțin, dar este mereu aproape: privește cerul, dă sfaturi și, la momentul potrivit, îi pune băiatului „mâna peste mână”. Astfel, sprijinul lui se vede în fapte, nu în cuvinte. Al doilea element este acțiunea, construită pe încercări. De două ori zmeul cade, iar abia a treia oară se ridică, ceea ce arată că reușita cere răbdare.\n\nO secvență relevantă este „vântul a intrat sub ea ca o palmă caldă”. Comparația sugerează că natura însăși îl ajută pe Matei, cu blândețe. O altă secvență importantă este cea din final, în care băiatul așază zmeul la loc „ca pe un lucru viu”. Zmeul păstrează amintirea dimineții petrecute împreună.\n\nEmoția pe care o trăiește Matei este teama de eșec: când hârtia se izbește de pământ, „i se strânge inima”. De aceea, bucuria zborului este cu atât mai mare.\n\nAșadar, textul arată că nu zmeul contează, ci omul lângă care îl ții."
+    },
+    "steps": [
+      "Introducere: Textul „...” are ca temă ... și transmite mesajul că ...",
+      "Cuprins 1: Un prim element specific textului narativ este ... Al doilea element este ...",
+      "Cuprins 2: O secvență relevantă este „...”, care sugerează ... O altă secvență este „...”.",
+      "Cuprins 3: Sentimentul personajului este ..., deoarece ...",
+      "Încheiere: Așadar, ..."
+    ],
+    "lesson": "textul-narativ"
+  },
+  {
+    "id": "sc-cartea",
+    "title": "Compunere: „Cartea cu colțul îndoit”",
+    "itemLabel": "ca Subiectul al II-lea",
+    "source": {
+      "model": "model-2",
+      "texts": [
+        0
+      ]
+    },
+    "item": {
+      "id": "sc-cartea-1",
+      "type": "essay",
+      "points": 20,
+      "minWords": 150,
+      "kind": "narativ",
+      "prompt": "Scrie un text de minimum 150 de cuvinte, în care să prezinți o semnificație sau un mesaj al textului „Cartea cu colțul îndoit”.",
+      "bullets": [
+        "precizează mesajul textului, prin referire la temă",
+        "prezintă două elemente specifice textului narativ prin care se construiește mesajul",
+        "interpretează două secvențe din text, relevante pentru mesaj",
+        "menționează o emoție sau un sentiment al unui personaj și justifică-ți alegerea"
+      ],
+      "model": "Textul „Cartea cu colțul îndoit” are ca temă lectura și transmite mesajul că o carte îi leagă între ei pe oameni care nu s-au întâlnit niciodată.\n\nUn prim element specific textului narativ este spațiul. Biblioteca miroase „a hârtie caldă și a lemn vechi”, iar lămpile aruncă „cercuri galbene”. Este un loc ocrotitor, opus frigului de afară, în care Ana se poate cufunda în poveste. Al doilea element este personajul principal, caracterizat indirect. Ana citește aceeași pagină de trei ori și nu observă ninsoarea, semn că este sensibilă și atentă.\n\nO secvență relevantă este cea în care hârtia păstrează urma îndoiturii „ca pe o cicatrice”. Comparația sugerează că și cărțile poartă amintirea celor care le-au citit. O altă secvență importantă este finalul: Ana „a îndoit la rândul ei colțul paginii următoare”. Prin acest gest, fata lasă un semn pentru un cititor viitor și continuă povestea.\n\nSentimentul Anei este fascinația, deoarece uită de timp și de vreme și nu se poate despărți de volum.\n\nAșadar, textul arată că fiecare cititor adaugă ceva cărții pe care o ține în mână."
+    },
+    "steps": [
+      "Introducere: Textul „...” are ca temă ... și transmite mesajul că ...",
+      "Cuprins 1: Un prim element specific textului narativ este ... Al doilea element este ...",
+      "Cuprins 2: O secvență relevantă este „...”, care sugerează ... O altă secvență este „...”.",
+      "Cuprins 3: Sentimentul personajului este ..., deoarece ...",
+      "Încheiere: Așadar, ..."
+    ],
+    "lesson": "textul-narativ"
+  }
+]
